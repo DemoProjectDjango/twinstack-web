@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
+import { BUY_CREDITS_HREF, OUT_OF_CREDITS_OUTPUT } from "@/lib/claude";
 import { COPY_PROGRESS_EVENT, COPY_STOP_EVENT, type CopyProgress } from "@/lib/copy-website";
 import { api, workspacePath } from "@/lib/site-api";
 import { attachmentUrl, type AssistantAction } from "@/lib/assistant-api";
@@ -477,7 +479,7 @@ function CopyPrototype({ action, building }: { action: AssistantAction; building
 }
 
 export function ActionCard({ id }: { id: string }) {
-  const { actions, working, apply, retry, skip, keep, throwAway, turn, applyingAll } = useAssistant();
+  const { actions, working, apply, retry, skip, keep, throwAway, turn, applyingAll, send } = useAssistant();
   const { busy: siteBusy, editFile, showSection, showOnSite, overview } = useSite();
   const action = actions[id];
   if (!action) return null;
@@ -534,6 +536,16 @@ export function ActionCard({ id }: { id: string }) {
             </Button>
           </>
         )}
+        {action.status === "applied" && !busy && action.tool === "copy_website" && (
+          <Button
+            variant="primary"
+            className="text-xs"
+            disabled={siteBusy || Boolean(turn)}
+            onClick={() => void send("Review the copied site fully and suggest the best upgrades for it: what would make it clearly better than the original for this business.")}
+          >
+            Get upgrade ideas
+          </Button>
+        )}
         {action.status === "ready" && !busy && action.tool === "copy_website" && (
           <>
             <Button variant="primary" className="text-xs" disabled={siteBusy} onClick={() => void keep(action)}>
@@ -578,6 +590,11 @@ export function ActionCard({ id }: { id: string }) {
         })()}
         {(action.status === "failed" || interrupted) && !busy && (
           <>
+            {action.status === "failed" && OUT_OF_CREDITS_OUTPUT.test(action.result ?? "") && (
+              <Link href={BUY_CREDITS_HREF} className="rounded-md bg-zinc-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-zinc-700 dark:bg-white dark:text-zinc-900">
+                Buy credits
+              </Link>
+            )}
             <Button className="text-xs" onClick={() => void retry(action)}>
               Try again
             </Button>

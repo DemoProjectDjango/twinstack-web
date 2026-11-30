@@ -20,6 +20,7 @@ import {
 } from "@/lib/site-api";
 import { confirmModal } from "@/lib/confirm";
 import { HeaderFooterPreview } from "./HeaderFooterPreview";
+import { RealChromePreview } from "./RealChromePreview";
 import { JobLog } from "./JobLog";
 import { ProposalReview } from "./ProposalReview";
 import { useAutoApply } from "./assistant/AssistantProvider";
@@ -168,6 +169,8 @@ export function HeaderFooterPanel() {
     }
   }
 
+  const [restoring, setRestoring] = useState(false);
+
   async function installTemplates() {
     const ok = await confirmModal(
       "This replaces templates/partials/header.html, templates/partials/footer.html and scripts/lib/content.js with the template's versions. Changes you made to those files by hand are lost (you can undo them on the Publish screen before publishing). Continue?",
@@ -177,9 +180,10 @@ export function HeaderFooterPanel() {
     setInstalling(true);
     setError(null);
     try {
+      // The owner chose this here, so a copied or AI-designed header and footer may be replaced.
       const result = await api<{ written: string[]; status: WorkspaceStatus }>(workspacePath(owner, repo, "/install/header-footer"), {
         method: "POST",
-        body: {},
+        body: { replaceDesigned: true },
       });
       setInstalled(result.written);
       setStatus(result.status);
@@ -218,14 +222,31 @@ export function HeaderFooterPanel() {
         ))}
       </datalist>
 
-      <div className="sticky top-16 z-10 flex flex-wrap items-center gap-3 rounded-lg border border-zinc-200 bg-background/95 px-4 py-2.5 backdrop-blur dark:border-zinc-800">
+      {/* Stays in its place (it never floats over what's being edited); with unsaved changes a small
+          strip in the bottom-right corner, above the AI box, keeps Save in reach wherever the page is. */}
+      {dirty && (
+        <div className="fixed bottom-24 right-4 z-30 flex max-w-[calc(100vw-2rem)] flex-wrap items-center gap-2 rounded-lg border border-amber-300 bg-background px-3 py-2 shadow-lg dark:border-amber-800 sm:right-6">
+          <span className="text-sm font-medium">Unsaved changes</span>
+          <Button disabled={disabled} onClick={discard}>
+            Discard
+          </Button>
+          <Button variant="primary" disabled={disabled || busy} onClick={save}>
+            {saving ? "Saving…" : "Save"}
+          </Button>
+        </div>
+      )}
+      <div className="flex flex-wrap items-center gap-3 rounded-lg border border-zinc-200 bg-background px-4 py-2.5 dark:border-zinc-800">
         <p className="mr-auto text-sm">
           {dirty ? (
             <span className="font-medium">You have unsaved changes.</span>
           ) : saved ? (
             <span className="text-green-700 dark:text-green-400">Saved. Edit site shows it by itself.</span>
           ) : (
-            <span className="text-zinc-500">Edit below or click any part of the preview. Changes show in the preview straight away.</span>
+            <span className="text-zinc-500">
+              {copied || designedHeader || designedFooter
+                ? "Change the menu, button, logo and copyright below, then save."
+                : "Edit below or click any part of the preview. Changes show in the preview straight away."}
+            </span>
           )}
         </p>
         {saved && !dirty && <Button onClick={() => showSection("home")}>See it on Edit site</Button>}
@@ -250,8 +271,8 @@ export function HeaderFooterPanel() {
       <Section
         title="Preview"
         description={
-          designedHeader || designedFooter
-            ? "What the menu and footer hold, in the template's colours rather than the AI's design (Edit site shows the real look). Links to pages the site doesn't have yet are struck through: the build leaves them out until those pages exist."
+          copied || designedHeader || designedFooter
+            ? "Your header and footer exactly as visitors see them, from your site's latest preview."
             : "An approximation in the template's colours. Links to pages the site doesn't have yet are struck through: the build leaves them out until those pages exist."
         }
       >
@@ -265,19 +286,61 @@ export function HeaderFooterPanel() {
             ]}
           />
         </div>
-        <HeaderFooterPreview
-          navigation={draft}
-          info={info}
-          brand={brand}
-          pageIndex={index}
-          device={device}
-          styled={styled}
-          selected={selected}
-          onSelect={select}
-        />
+        {copied || designedHeader || designedFooter ? (
+          <RealChromePreview device={device} />
+        ) : (
+          <HeaderFooterPreview
+            navigation={draft}
+            info={info}
+            brand={brand}
+            pageIndex={index}
+            device={device}
+            styled={styled}
+            selected={selected}
+            onSelect={select}
+          />
+        )}
       </Section>
 
       <ClaudeDesign designed={designedHeader || designedFooter} dirty={dirty} />
+
+      {info.replacedDesigned && info.replacedDesigned.length > 0 && (
+        <Notice tone="warning">
+          <p className="font-medium">Your header and footer were replaced by the standard ones</p>
+          <p className="mt-1 text-sm">
+            Your published site has your own {info.replacedDesigned.length === 2 ? "header and footer" : info.replacedDesigned[0].includes("header") ? "header" : "footer"} (copied from a website or designed by the AI),
+            but they were swapped for the standard ones here and that isn&apos;t published yet. Bring them back so the preview matches your live site.
+          </p>
+          <Button
+            variant="primary"
+            className="mt-2"
+            disabled={restoring}
+            onClick={async () => {
+              setRestoring(true);
+              setError(null);
+              try {
+                // The editor may be busy for a moment (its own preview build, an update installing itself).
+                for (let attempt = 0; ; attempt++) {
+                  try {
+                    setStatus(await api<WorkspaceStatus>(workspacePath(owner, repo, "/discard"), { method: "POST", body: { paths: info.replacedDesigned } }));
+                    break;
+                  } catch (err) {
+                    if (attempt >= 20 || !(err instanceof ApiError && err.status === 409 && /busy/i.test(err.message))) throw err;
+                    await new Promise((r) => setTimeout(r, 1500));
+                  }
+                }
+                await load();
+              } catch (err) {
+                setError(err);
+              } finally {
+                setRestoring(false);
+              }
+            }}
+          >
+            {restoring ? "Bringing them back…" : "Bring back your header and footer"}
+          </Button>
+        </Notice>
+      )}
 
       {copied ? (
         <Notice>

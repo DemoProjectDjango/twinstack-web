@@ -25,11 +25,13 @@ import {
   PUBLISHING_FILES,
   checkDomain,
   enablePages,
+  ensurePublished,
   getPublishing,
   normalizeDomain,
   setDomain,
   setHttps,
   startDeploy,
+  watchDeploy,
 } from "../publishing.js";
 import { requireAuth, requireGithub } from "../session.js";
 import { getNextSteps, sampleContent } from "../next-steps.js";
@@ -86,9 +88,10 @@ import { APPEARANCE_MARKER, HEADER_FOOTER_FILES, HEADER_FOOTER_MARKERS, getNavig
 import { SEO_FILES, SEO_MARKERS, installSeo, readSeo } from "../seo.js";
 import { readCheckReport } from "../site-check.js";
 import { readMissingPages } from "../missing-pages.js";
-import { editPreviewText, stylePreviewText } from "../text-edit.js";
+import { editPreviewText, replacePreviewImage, stylePreviewText } from "../text-edit.js";
 import { claudeResolver, getUpdateStatus, siteUpdateSteps, undoSiteUpdate } from "../site-update.js";
 import { readTemplateFile, templateToken } from "../sites.js";
+import { copyToolsStep, updateCopyTools } from "../copy-tools.js";
 import { listVersions, restoreVersion } from "../versions.js";
 import {
   WorkspaceError,
@@ -170,6 +173,8 @@ workspacesRouter.post(
     if (branch !== undefined && typeof branch !== "string") throw new WorkspaceError("Invalid branch name.", 400);
     const accessToken = await getAccessToken(req, res);
     const result = await commitAndPush({ key, accessToken, user: req.user.github, message: message.trim(), mode, branch });
+    // Straight to the live branch: make sure GitHub really deploys it.
+    if (mode === "direct" && result.commit) watchDeploy(accessToken, repoName(req), result.commit);
     siteIdFor(key).then(noteSetupPublished, () => {});
     res.json({ ...result, status: await getStatus(key) });
   }),
@@ -293,6 +298,9 @@ async function pageFields(key, input) {
   return { title: fields.title || null, url: fields.url || null };
 }
 
+// Commands that run the site's page writer with the AI (see the route below).
+const TOOLS_FIRST = new Set(["page-edit", "page-generate", "chrome-design", "page-convert"]);
+
 workspacesRouter.post(
   "/:owner/:repo/commands/:command",
   handle(async (req, res) => {
@@ -316,6 +324,17 @@ workspacesRouter.post(
       } catch (err) {
         if (!(err instanceof ClaudeAccessError)) throw err;
         return res.status(err.status).json({ error: err.code, message: err.message });
+      }
+    }
+
+    // The AI's page and header-and-footer writer is the site's own script: bring it up to the
+    // template's newest (design rules, edits in place for long pages) first, so a site made before a
+    // fix gets it without installing the site update. At most every few minutes; never blocks.
+    if (TOOLS_FIRST.has(name)) {
+      try {
+        await updateCopyTools(key, templateToken(req.user, await getAccessToken(req, res)));
+      } catch {
+        // The site's current tools still work.
       }
     }
 
@@ -355,7 +374,7 @@ workspacesRouter.post(
           env = jobEnv(claude.apiKey, model);
         }
         if (first) env.TWINSTACK_EFFORT = FIRST_DESIGN_EFFORT;
-        reviews = designReviews(name, first);
+        reviews = designReviews(name, first, input?.instruction);
         if (reviews) {
           env.TWINSTACK_DESIGN_REVIEW = String(reviews);
           env.TWINSTACK_REVIEW_MODEL = REVIEW_MODEL;
@@ -521,6 +540,19 @@ workspacesRouter.post(
   }),
 );
 
+/* A picture clicked in the preview, swapped for one from the site's files or a new upload (text-edit.js). No AI, no credits. */
+
+workspacesRouter.post(
+  "/:owner/:repo/pages/image",
+  handle(async (req, res) => {
+    const key = keyFor(req);
+    const { address, before, after, index, count } = req.body ?? {};
+    const { file } = await replacePreviewImage(key, { address, before, after, index: Number(index) || 0, count: Number(count) || 1 });
+    if (file) await logOwnerEdit(key, { command: "owner:edit-image", file, instruction: "The owner changed a picture on the site", point: `${logQuote(before, 80)} → ${logQuote(after, 80)}` });
+    res.json({ file, status: await getStatus(key), history: await undoState(key) });
+  }),
+);
+
 /* The preview's style bar: bold/italic/underline on picked words, or a text's alignment or colour (text-edit.js). No AI, no credits. */
 
 workspacesRouter.post(
@@ -633,6 +665,8 @@ workspacesRouter.post(
   handle(async (req, res) => {
     const key = keyFor(req);
     const result = await importZip(key, req.body ?? {});
+    // The pages are brought in next, with the newest converter.
+    await updateCopyTools(key, templateToken(req.user, await getAccessToken(req, res)));
     await logOwnerEdit(key, { command: "owner:files", file: "static/", instruction: `The owner uploaded a website as a zip: ${result.pages.length} pages and ${result.files} files` });
     res.json({ ...result, status: await getStatus(key) });
   }),
@@ -642,6 +676,7 @@ workspacesRouter.post(
   "/:owner/:repo/original-pages/prepare",
   handle(async (req, res) => {
     const key = keyFor(req);
+    await updateCopyTools(key, templateToken(req.user, await getAccessToken(req, res)));
     const prepared = await prepareOriginalPage(key, req.body?.file);
     res.json({ ...prepared, status: await getStatus(key) });
   }),
@@ -667,6 +702,7 @@ workspacesRouter.post(
     // design belong to someone.
     if (req.body?.permission !== true) throw new WorkspaceError("Confirm that the website is yours or that you have permission to copy it.", 400);
     const maxPages = Math.min(MAX_PAGES, Math.max(1, Number(req.body?.maxPages) || DEFAULT_PAGES));
+    const accessToken = await getAccessToken(req, res);
     const release = acquire(key, "copying a website");
     try {
       const job = startJob({
@@ -674,7 +710,7 @@ workspacesRouter.post(
         userId: req.user.id,
         command: "copy-website",
         label: "Copy a website",
-        steps: [copyWebsiteStep(key, { url, maxPages })],
+        steps: [copyToolsStep(key, templateToken(req.user, accessToken)), copyWebsiteStep(key, { url, maxPages })],
         cwd: workspaceDir(key),
         env: jobEnv(null, null),
         release,
@@ -693,6 +729,7 @@ workspacesRouter.post(
     const key = keyFor(req);
     const id = String(req.body?.id ?? "");
     if (!/^\d{2}$/.test(id)) throw new WorkspaceError("Which copied page?", 400);
+    await updateCopyTools(key, templateToken(req.user, await getAccessToken(req, res)));
     const prepared = await prepareCopiedPage(key, id);
     res.json({ ...prepared, status: await getStatus(key) });
   }),
@@ -897,7 +934,9 @@ workspacesRouter.get(
   "/:owner/:repo/publishing",
   handle(async (req, res) => {
     keyFor(req);
-    res.json(await getPublishing(await getAccessToken(req, res), repoName(req)));
+    const accessToken = await getAccessToken(req, res);
+    // A site that was never published (its first deploy never ran) is started here, so it goes live.
+    res.json(await ensurePublished(accessToken, repoName(req), await getPublishing(accessToken, repoName(req))));
   }),
 );
 
@@ -1281,8 +1320,19 @@ workspacesRouter.post(
   handle(async (req, res) => {
     const key = keyFor(req);
     const accessToken = await getAccessToken(req, res);
+    // A header or footer copied from a website or designed by the AI (data-designed) is the owner's:
+    // only Look & logo's own "go back to the standard ones" (replaceDesigned) may replace it. Any
+    // other tools update leaves it as it is.
+    const designed = new Set();
+    if (req.body?.replaceDesigned !== true) {
+      for (const file of ["templates/partials/header.html", "templates/partials/footer.html"]) {
+        const current = await readFile(path.join(workspaceDir(key), file), "utf8").catch(() => "");
+        if (/\sdata-designed\s*=/.test(current)) designed.add(file);
+      }
+    }
     const files = {};
     for (const file of HEADER_FOOTER_FILES) {
+      if (designed.has(file)) continue;
       const content = await readTemplateFile(req.user, accessToken, file);
       const marker = HEADER_FOOTER_MARKERS[file] ?? APPEARANCE_MARKER;
       if (content === null || !content.includes(marker)) {

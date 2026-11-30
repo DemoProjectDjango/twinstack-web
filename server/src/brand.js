@@ -93,11 +93,51 @@ const IMG_SRC = /<img\b[^>]*?\bsrc\s*=\s*(["'])([^"']+)\1[^>]*>/i;
 export function headerLogoOf(header) {
   const designed = /data-designed\s*=\s*["'](claude|copied)["']/i.exec(header)?.[1] ?? null;
   if (!designed) return null;
-  const nav = header.search(/<nav\b|<ul\b/i);
-  const img = IMG_SRC.exec(nav > 0 ? header.slice(0, nav) : header) ?? IMG_SRC.exec(header);
+  // The logo: a picture marked as one (its class, alt text or file name says "logo"), else one inside
+  // a link to the homepage, else the first picture before the menu, else the first picture.
+  const visible = header.replace(/<template\b[\s\S]*?<\/template\s*>/gi, "");
+  const pictures = [...visible.matchAll(/<img\b[^>]*?\bsrc\s*=\s*(["'])([^"']+)\1[^>]*>/gi)];
+  const nav = visible.search(/<nav\b|<ul\b/i);
+  const homeLink = (m) => {
+    const before = visible.slice(0, m.index);
+    const a = before.lastIndexOf("<a ");
+    return a >= 0 && before.lastIndexOf("</a>") < a && /\bhref\s*=\s*["'](?:\/|\/index\.html|\{\{[^}]*\}\}\/?|https?:\/\/[^"'/]+\/?)["']/i.test(before.slice(a, a + 300));
+  };
+  const img =
+    pictures.find((m) => /logo/i.test(m[0])) ??
+    pictures.find(homeLink) ??
+    pictures.find((m) => nav < 0 || m.index < nav) ??
+    pictures[0];
   if (!img) return null;
   const alt = /\balt\s*=\s*(["'])([^"']*)\1/i.exec(img[0])?.[2] ?? "";
   return { src: img[2], alt, designed };
+}
+
+/**
+ * Makes Look & logo's logo the one a copied header draws, while the site has none of its own
+ * (`brand.logo` empty): a copied header shows its picture by itself, but a header designed later
+ * (a redesign, "Design with the AI") reads `site.brand.logo`, and without this it would show the
+ * placeholder name instead of the business's logo. For a caller that already holds the workspace's
+ * lock (the copy's finish, a command's prepare). Returns the logo it set, or null. Never throws.
+ */
+export async function adoptHeaderLogo(dir) {
+  try {
+    const header = await fs.readFile(path.join(dir, HEADER), "utf8").catch(() => "");
+    const logo = headerLogoOf(header);
+    if (logo?.designed !== "copied") return null;
+    const src = decodeURIComponent(logo.src.split(/[?#]/)[0]);
+    if (!BRAND_IMAGE.test(src) || src.split("/").includes("..") || !existsSync(path.join(dir, src.slice(1)))) return null;
+    const { text, data } = await readConfig(dir);
+    if (typeof data.brand?.logo === "string" && data.brand.logo.trim()) return null;
+    const brand = { ...(data.brand ?? {}), logo: src };
+    const merged = Object.fromEntries(Object.entries(data).map(([k, v]) => [k, k === "brand" ? brand : v]));
+    if (!("brand" in data)) merged.brand = brand;
+    const newline = text.includes("\r\n") ? "\r\n" : "\n";
+    await fs.writeFile(path.join(dir, CONFIG), `${JSON.stringify(merged, null, 2)}\n`.replace(/\n/g, newline));
+    return src;
+  } catch {
+    return null;
+  }
 }
 
 /** A site address or a web address for an image in a partial ("{{ site.url }}/…" and data: aren't). */
