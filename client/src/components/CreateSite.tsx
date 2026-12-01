@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { repoNameFor, type Repo } from "@/lib/repos";
 import { setPendingSetup, type SetupAnswers } from "@/lib/setup";
 import { markSiteEntry } from "@/lib/site-entry";
+import { ApiError } from "@/lib/site-api";
 import { SetupFlow } from "./setup/SetupFlow";
 import { Button, Details, Spinner, inputClass } from "./site/ui";
 
@@ -118,7 +119,13 @@ export function CreateSite({ template, login, onCreated, onCancel }: { template:
 
   /** Makes the site (with the setup's answers when starting fresh) and opens it. */
   async function create(setup: SetupAnswers | null) {
-    setAsking(false);
+    // With setup answers, the questions stay mounted (hidden) while the site is made, so a failure
+    // goes back to the step the owner was on, with the error there (SetupFlow's finish shows it).
+    const fail = (message: string, code?: string) => {
+      if (!setup) return setStatus({ state: "error", reauth: code === "reauth_required", message });
+      setStatus({ state: "idle" });
+      throw new ApiError(message, 0, code);
+    };
     setStage(0);
     setStatus({ state: "working" });
     try {
@@ -138,13 +145,10 @@ export function CreateSite({ template, login, onCreated, onCancel }: { template:
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         const reauth = data.error === "reauth_required";
-        return setStatus({
-          state: "error",
-          reauth,
-          message: reauth
-            ? (data.message ?? "Your GitHub access has expired.")
-            : (data.message ?? data.error ?? "Creating the site didn't work. Try again."),
-        });
+        return fail(
+          reauth ? (data.message ?? "Your GitHub access has expired.") : (data.message ?? data.error ?? "Creating the site didn't work. Try again."),
+          data.error,
+        );
       }
       setStatus({ state: "done", repo: data.repo });
       onCreated(data.repo);
@@ -152,8 +156,9 @@ export function CreateSite({ template, login, onCreated, onCancel }: { template:
       if (setup) setPendingSetup(data.repo.owner, data.repo.name, setup);
       markSiteEntry(data.repo.owner, data.repo.name);
       router.push(`/sites/${encodeURIComponent(data.repo.owner)}/${encodeURIComponent(data.repo.name)}`);
-    } catch {
-      setStatus({ state: "error", message: "Network error. The site may still have been created: refresh this page to check." });
+    } catch (err) {
+      if (err instanceof ApiError) throw err;
+      fail("Network error. The site may still have been created: refresh this page to check.");
     }
   }
 
@@ -221,10 +226,12 @@ export function CreateSite({ template, login, onCreated, onCancel }: { template:
             })}
           </ol>
         </div>
-      ) : asking ? (
+      ) : null}
+      {asking ? (
         // The setup questions, in this same window so its look doesn't change after the name.
         // The title and the steps' progress stay in view; the step itself scrolls (SetupFlow).
-        <div className="flex max-h-[calc(100dvh-2rem-2px)] flex-col px-6 pt-6">
+        // Hidden, not unmounted, while the site is made, so a failure returns to the same step.
+        <div className={`${working ? "hidden" : "flex"} max-h-[calc(100dvh-2rem-2px)] flex-col px-6 pt-6`}>
           <div className="flex shrink-0 items-start gap-3">
             <div>
               <h2 id={`${nameId}-title`} className="text-lg font-semibold">
@@ -255,7 +262,7 @@ export function CreateSite({ template, login, onCreated, onCancel }: { template:
             />
           </div>
         </div>
-      ) : (
+      ) : working ? null : (
         <form onSubmit={submit} className="space-y-5 p-6">
           <div className="flex items-start gap-3">
             <div>
