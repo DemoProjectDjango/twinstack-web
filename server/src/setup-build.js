@@ -56,9 +56,24 @@ export async function prepareBuild(key, plan) {
     }
   }
   if (plan.navigation) await applyNavigation(key, plan.navigation).catch((err) => console.error(`Couldn't set up the header and footer of ${key}:`, err.message));
+  if (kit && plan.kitLook) await applyKitLook(key, plan.kitLook).catch((err) => console.error(`Couldn't set the ${plan.kit} kit's colour and button on ${key}:`, err.message));
   if (kit) await addKitMenu(key, kit.pages.filter((p) => p.menu), Boolean(plan.navigation), overview.features.pageMenus).catch((err) => console.error(`Couldn't add the kit's pages to the menu of ${key}:`, err.message));
   await fs.writeFile(path.join(workspaceDir(key), BUILD_PLAN), JSON.stringify(saved));
   return saved;
+}
+
+/**
+ * A kit's own header button and accent colour (site-setup.js's kitLook) for a setup that sent no
+ * header-and-footer choices; otherwise they're already in its `navigation`.
+ */
+async function applyKitLook(key, { accent, button, initial, iconGiven }) {
+  if (button) {
+    const { navigation, version, supportsAppearance } = await getNavigation(key);
+    const next = { ...navigation, header: { ...navigation.header, cta: button } };
+    if (!supportsAppearance) delete next.appearance;
+    await saveNavigation(key, next, version);
+  }
+  if (accent) await applyAccent(key, accent, initial, "mark", iconGiven === true);
 }
 
 /**

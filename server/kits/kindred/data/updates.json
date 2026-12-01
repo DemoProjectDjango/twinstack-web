@@ -1,0 +1,8 @@
+{
+  "_comment": "News from your featured appeal, newest first. Shown on the appeal's own page.",
+  "items": [
+    { "date": "27 November", "text": "The first 150 warm packs went out this week, driven round by eleven volunteers in their own cars.", "sample": true },
+    { "date": "20 November", "text": "A local bakery will give us bread for the lunch club every Tuesday until March.", "sample": true },
+    { "date": "2 November", "text": "The winter appeal opens with a target of £50,000, our biggest yet.", "sample": true }
+  ]
+}

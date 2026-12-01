@@ -1,0 +1,13 @@
+{
+  "_comment": "Your giving links and what each amount pays for. url is your online giving page and monthlyUrl your page for regular gifts; leave either empty to send people to Contact instead.",
+  "label": "Give now",
+  "url": "",
+  "monthlyLabel": "Give monthly",
+  "monthlyUrl": "",
+  "items": [
+    { "amount": "£10", "provides": "A hot two-course lunch and a cup of tea for four neighbours at our lunch club.", "sample": true },
+    { "amount": "£25", "provides": "A warm pack, delivered to the door: a blanket, gloves, a flask and a hot meal voucher.", "sample": true },
+    { "amount": "£50", "provides": "A week of breakfasts for a whole class, before the school bell goes.", "sample": true },
+    { "amount": "£100", "provides": "A heating top-up for a household that can't afford to turn the heating on.", "sample": true }
+  ]
+}

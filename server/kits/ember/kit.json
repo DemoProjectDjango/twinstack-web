@@ -1,0 +1,162 @@
+{
+  "id": "ember",
+  "version": 2,
+  "label": "Ember",
+  "description": "A candlelit, editorial site for a wood-fired restaurant: an arched hero, a printed menu card, private dining and reservations, with its own header and footer.",
+  "category": "Restaurant",
+  "tags": [
+    "restaurant",
+    "food",
+    "dining",
+    "bistro",
+    "wood-fired",
+    "menu",
+    "reservations",
+    "private dining",
+    "wine bar"
+  ],
+  "free": true,
+  "accent": "#b4532a",
+  "button": {
+    "label": "Book a table",
+    "url": "/reservations.html"
+  },
+  "sample": {
+    "name": "Ember & Oak",
+    "description": "A small wood-fired kitchen cooking what the season brings, with natural wine and a seat for everyone."
+  },
+  "pages": [
+    {
+      "file": "home.md",
+      "url": "/",
+      "title": "Home"
+    },
+    {
+      "file": "menu.md",
+      "url": "/menu.html",
+      "title": "Menu",
+      "menu": true
+    },
+    {
+      "file": "story.md",
+      "url": "/story.html",
+      "title": "Our story",
+      "menu": true
+    },
+    {
+      "file": "private-dining.md",
+      "url": "/private-dining.html",
+      "title": "Private dining",
+      "menu": true
+    },
+    {
+      "file": "reservations.md",
+      "url": "/reservations.html",
+      "title": "Reservations",
+      "menu": true
+    },
+    {
+      "file": "contact.md",
+      "url": "/contact.html",
+      "title": "Visit us",
+      "menu": true
+    }
+  ],
+  "data": [
+    "copy.json",
+    "smallplates.json",
+    "mains.json",
+    "desserts.json",
+    "drinks.json",
+    "press.json",
+    "team.json",
+    "occasions.json",
+    "values.json"
+  ],
+  "fill": {
+    "copy.json": [
+      "eyebrow",
+      "heroLine",
+      "introTitle",
+      "introText",
+      "signatureTitle",
+      "signatureText",
+      "storyTitle",
+      "story1",
+      "story2",
+      "story3",
+      "menuIntro",
+      "menuNote",
+      "privateTitle",
+      "privateText",
+      "bookTitle",
+      "bookText",
+      "closingTitle",
+      "signatureRing",
+      "sourcingTitle",
+      "sourcingText",
+      "drinksTitle"
+    ],
+    "smallplates.json": [
+      "name",
+      "detail"
+    ],
+    "mains.json": [
+      "name",
+      "detail"
+    ],
+    "desserts.json": [
+      "name",
+      "detail"
+    ],
+    "drinks.json": [
+      "name",
+      "detail"
+    ],
+    "occasions.json": [
+      "title",
+      "summary"
+    ],
+    "values.json": [
+      "title",
+      "text"
+    ],
+    "team.json": [
+      "role"
+    ]
+  },
+  "photos": [
+    {
+      "file": "hero.webp",
+      "label": "The big photo at the top of your homepage (your oven, kitchen or a dish)"
+    },
+    {
+      "file": "dish.webp",
+      "label": "Your signature dish, on the homepage and the menu"
+    },
+    {
+      "file": "room.webp",
+      "label": "Your dining room, on the homepage and Visit us"
+    },
+    {
+      "file": "kitchen.webp",
+      "label": "Your cooks at work, on Our story"
+    },
+    {
+      "file": "table.webp",
+      "label": "A table set for a party, on Private dining"
+    },
+    {
+      "file": "bread.webp",
+      "label": "Something you bake or a second dish, on the homepage"
+    },
+    {
+      "file": "wine.webp",
+      "label": "Drinks or your bar, on the menu and Reservations"
+    },
+    {
+      "file": "market.webp",
+      "label": "Your produce or suppliers, on Our story"
+    }
+  ]
+}

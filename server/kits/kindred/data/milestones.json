@@ -1,0 +1,10 @@
+{
+  "_comment": "Moments in your story, oldest first, on About us.",
+  "items": [
+    { "year": "2011", "text": "Six neighbours start a soup lunch in a borrowed church hall. Fourteen people come.", "sample": true },
+    { "year": "2014", "text": "The first winter appeal pays for 200 warm packs.", "sample": true },
+    { "year": "2017", "text": "Breakfast clubs open in two primary schools.", "sample": true },
+    { "year": "2020", "text": "The Friday lifeline begins, calling neighbours who live alone.", "sample": true },
+    { "year": "2024", "text": "Volunteers pass eighty and the lunch club opens a second day.", "sample": true }
+  ]
+}

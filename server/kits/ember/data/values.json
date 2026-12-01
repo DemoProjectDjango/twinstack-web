@@ -1,0 +1,20 @@
+{
+  "_comment": "What the kitchen believes in, shown on Our story.",
+  "items": [
+    {
+      "title": "Fire first",
+      "text": "Almost everything passes through the oven or over the embers.",
+      "sample": true
+    },
+    {
+      "title": "Close to home",
+      "text": "Most of what we cook is grown or landed within a couple of hours of the door.",
+      "sample": true
+    },
+    {
+      "title": "Nothing wasted",
+      "text": "Bones become stock, stale bread becomes crumbs, peelings feed the garden.",
+      "sample": true
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "_comment": "Short quotes from partners and the people they work with.",
+  "items": [
+    { "quote": "Five years of funding meant we could hire a mechanic instead of waiting for the next project to arrive.", "name": "Water committee chair", "place": "Kitgum District", "sample": true },
+    { "quote": "The bursary paid for the bus. The bus is the reason I sat my exams.", "name": "Secondary school student", "place": "Rangpur", "sample": true },
+    { "quote": "They asked what we needed before telling us what they would fund. That is rare.", "name": "Partner director", "place": "Fort Portal", "sample": true }
+  ]
+}

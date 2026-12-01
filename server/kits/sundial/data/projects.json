@@ -1,0 +1,69 @@
+{
+  "_comment": "Finished projects, newest first. The homepage shows the first three. kind, place, system, panels, battery and year are the short facts on each one.",
+  "items": [
+    {
+      "title": "The old dairy farmhouse",
+      "kind": "Home",
+      "place": "Farmhouse, two roof faces",
+      "system": "9.6 kW",
+      "panels": "24 panels",
+      "battery": "13.5 kWh",
+      "year": "2025",
+      "summary": "A big household, two electric cars and a fuse board that needed replacing first.",
+      "challenge": "Two roof faces at different angles, a chimney shading one corner in the afternoon, and wiring from the 1970s.",
+      "solution": "We split the array across both faces with optimisers, replaced the fuse board and fitted a battery in the boot room.",
+      "result": "From spring to autumn the house and both cars run on the roof on most days, with the battery covering the evenings.",
+      "image": "/assets/img/kit/sundial/home.webp",
+      "imageAlt": "A farmhouse with solar panels across its roof in the evening sun",
+      "sample": true
+    },
+    {
+      "title": "Riverside print works",
+      "kind": "Business",
+      "place": "Light-industrial unit",
+      "system": "48 kW",
+      "panels": "112 panels",
+      "battery": "None",
+      "year": "2024",
+      "summary": "Presses that run all day, right when the roof makes the most.",
+      "challenge": "A working factory that couldn't close, and a roof that needed a structural check first.",
+      "solution": "We fitted over three weekends, with a lightweight rail system and the inverters in the old boiler room.",
+      "result": "Most of the daytime load now comes from the roof, and the owners get a report on its output every month.",
+      "image": "/assets/img/kit/sundial/commercial.webp",
+      "imageAlt": "A long industrial building with a large solar array on its roof",
+      "sample": true
+    },
+    {
+      "title": "Hawthorn Lane village hall",
+      "kind": "Community",
+      "place": "Community-owned hall",
+      "system": "12 kW",
+      "panels": "28 panels",
+      "battery": "10 kWh",
+      "year": "2024",
+      "summary": "A hall committee that wanted lower bills and a project the whole village could own.",
+      "challenge": "A tight budget, a grant deadline and a roof that faces east and west instead of south.",
+      "solution": "We split the panels across both faces to spread the output through the day, and helped with the grant application.",
+      "result": "Daytime bookings run on the roof, and the savings now go towards the hall's upkeep.",
+      "image": "/assets/img/kit/sundial/roof.webp",
+      "imageAlt": "Solar panels across the slate roof of a village hall",
+      "sample": true
+    },
+    {
+      "title": "Long Meadow solar garden",
+      "kind": "Environment",
+      "place": "Ground-mounted, grazing meadow",
+      "system": "150 kW",
+      "panels": "330 panels",
+      "battery": "None",
+      "year": "2023",
+      "summary": "A field that now makes clean power and grows wildflowers at the same time.",
+      "challenge": "A landowner who wanted the income without losing the field to weeds and gravel.",
+      "solution": "Panels raised high enough for sheep, a native wildflower mix sown beneath and new hedges planted along the edges.",
+      "result": "The meadow is grazed in winter and flowers in summer, and its power goes to the local network.",
+      "image": "/assets/img/kit/sundial/meadow.webp",
+      "imageAlt": "Ground-mounted solar panels in a field of wildflowers",
+      "sample": true
+    }
+  ]
+}

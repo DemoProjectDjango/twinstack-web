@@ -1,0 +1,9 @@
+{
+  "_comment": "The big numbers under the homepage's opening. Use your own, and only ones you can stand behind.",
+  "items": [
+    { "value": "1,450+", "label": "roofs fitted since we started", "sample": true },
+    { "value": "4.9/5", "label": "average from 600+ customer reviews", "sample": true },
+    { "value": "25 yrs", "label": "panel performance warranty", "sample": true },
+    { "value": "48 h", "label": "from survey to a written quote", "sample": true }
+  ]
+}

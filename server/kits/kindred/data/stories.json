@@ -1,0 +1,8 @@
+{
+  "_comment": "Words from people you help and people who help, with their permission. The first one is shown largest, beside the small photo of someone you help.",
+  "items": [
+    { "quote": "I come for the soup and stay for the company. Tuesday is the day I talk the most all week.", "name": "Joan", "role": "Lunch club regular", "sample": true },
+    { "quote": "When the boiler went in January, the top-up meant my kids slept warm. Nobody made me feel small for asking.", "name": "Kayleigh", "role": "Helped by the winter appeal", "sample": true },
+    { "quote": "I signed up to pack warm bags for one evening. Three winters later I still can't keep away.", "name": "Sam", "role": "Volunteer", "sample": true }
+  ]
+}

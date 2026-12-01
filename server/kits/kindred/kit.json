@@ -1,0 +1,230 @@
+{
+  "id": "kindred",
+  "version": 1,
+  "label": "Kindred",
+  "description": "A warm, people-first site for a community charity or fundraising group: appeals shown as progress rings around real faces, a tap-to-choose gift picker, raffle-ticket totals, events, volunteering and giving, with its own header and footer.",
+  "category": "Nonprofit",
+  "tags": [
+    "charity",
+    "community",
+    "fundraising",
+    "appeal",
+    "donate",
+    "volunteer",
+    "events",
+    "food bank",
+    "foundation",
+    "nonprofit",
+    "local"
+  ],
+  "free": true,
+  "accent": "#b3194a",
+  "button": {
+    "label": "Donate",
+    "url": "/donate.html"
+  },
+  "sample": {
+    "name": "Kindred Community Trust",
+    "description": "We raise money with our neighbours for hot meals, winter help and friendly company for the people on our doorstep."
+  },
+  "pages": [
+    {
+      "file": "home.md",
+      "url": "/",
+      "title": "Home"
+    },
+    {
+      "file": "about.md",
+      "url": "/about.html",
+      "title": "About us",
+      "menu": true
+    },
+    {
+      "file": "appeals.md",
+      "url": "/appeals.html",
+      "title": "Appeals",
+      "menu": true
+    },
+    {
+      "file": "winter-appeal.md",
+      "url": "/winter-appeal.html",
+      "title": "Winter warmth appeal"
+    },
+    {
+      "file": "events.md",
+      "url": "/events.html",
+      "title": "Events",
+      "menu": true
+    },
+    {
+      "file": "volunteer.md",
+      "url": "/volunteer.html",
+      "title": "Volunteer",
+      "menu": true
+    },
+    {
+      "file": "contact.md",
+      "url": "/contact.html",
+      "title": "Contact",
+      "menu": true
+    },
+    {
+      "file": "donate.md",
+      "url": "/donate.html",
+      "title": "Donate"
+    }
+  ],
+  "data": [
+    "copy.json",
+    "appeals.json",
+    "appeal.json",
+    "updates.json",
+    "donate.json",
+    "figures.json",
+    "stories.json",
+    "events.json",
+    "roles.json",
+    "team.json",
+    "milestones.json",
+    "values.json",
+    "spending.json",
+    "ways.json",
+    "questions.json"
+  ],
+  "fill": {
+    "copy.json": [
+      "appealKicker",
+      "heroLine",
+      "heroNote1",
+      "heroNote2",
+      "giveTitle",
+      "giveText",
+      "appealsTitle",
+      "appealsText",
+      "storiesTitle",
+      "figuresTitle",
+      "eventsTitle",
+      "eventsText",
+      "volunteerTitle",
+      "volunteerText",
+      "closingTitle",
+      "closingText",
+      "appealsPageTitle",
+      "appealsPageText",
+      "eventsPageTitle",
+      "eventsPageText",
+      "fundraiseTitle",
+      "fundraiseText",
+      "volunteerPageTitle",
+      "volunteerPageText",
+      "aboutTitle",
+      "aboutText",
+      "story1",
+      "story2",
+      "story3",
+      "valuesTitle",
+      "teamTitle",
+      "donateTitle",
+      "donateText",
+      "monthlyTitle",
+      "monthlyText",
+      "spendingTitle",
+      "spendingText",
+      "contactTitle",
+      "contactText",
+      "helpTitle",
+      "helpText"
+    ],
+    "appeals.json": [
+      "title",
+      "summary",
+      "buys"
+    ],
+    "appeal.json": [
+      "intro",
+      "storyTitle",
+      "story1",
+      "story2",
+      "story3",
+      "buysTitle",
+      "updatesTitle",
+      "closingTitle"
+    ],
+    "donate.json": [
+      "provides"
+    ],
+    "figures.json": [
+      "label"
+    ],
+    "events.json": [
+      "title",
+      "summary"
+    ],
+    "roles.json": [
+      "title",
+      "summary"
+    ],
+    "values.json": [
+      "title",
+      "text"
+    ],
+    "spending.json": [
+      "label"
+    ],
+    "team.json": [
+      "role"
+    ]
+  },
+  "photos": [
+    {
+      "file": "hero.webp",
+      "label": "The big round photo at the top of your homepage: your people together",
+      "prompt": "Warm documentary photo of volunteers and older neighbours sharing a hot lunch at long tables in a bright community hall, people laughing mid-conversation, steam rising from bowls, mixed ages and backgrounds, square composition with the group in the centre. Photographic, natural window light, warm tones, candid, no logos or text."
+    },
+    {
+      "file": "winter.webp",
+      "label": "Your main appeal, on the homepage, Appeals and the appeal's own page",
+      "prompt": "A volunteer in a knitted hat handing a wrapped warm pack with a blanket and flask to an older woman at her front door on a frosty winter morning, both smiling, square composition, faces at eye level. Photographic, soft winter daylight, candid and respectful, no logos or text."
+    },
+    {
+      "file": "neighbour.webp",
+      "label": "Someone you help, in a small circle on the homepage and beside their words",
+      "prompt": "Close portrait of a smiling woman in her late seventies holding a mug of tea at a community lunch club, cardigan and reading glasses, blurred hall behind, square crop with her face centred for a circular frame. Photographic, warm natural light, dignified and candid, no logos or text."
+    },
+    {
+      "file": "helper.webp",
+      "label": "A volunteer at work, in a small circle on the homepage",
+      "prompt": "Young volunteer in an apron carrying a crate of fresh bread and vegetables through a community kitchen, cheerful and mid-stride, square crop with the face centred for a circular frame. Photographic, warm natural light, candid, no logos or text."
+    },
+    {
+      "file": "breakfast.webp",
+      "label": "Your second appeal",
+      "prompt": "Primary school children eating breakfast together at a school breakfast club, bowls of porridge, toast and fruit on the table, a volunteer pouring juice, children shown from a respectful distance, square composition. Photographic, bright morning light, candid and happy, no logos or text."
+    },
+    {
+      "file": "lifeline.webp",
+      "label": "Your third appeal",
+      "prompt": "A volunteer sitting with an older man in his living room, sharing a pot of tea and laughing, armchair and family photos behind them, square composition. Photographic, warm lamp and window light, candid and respectful, no logos or text."
+    },
+    {
+      "file": "volunteers.webp",
+      "label": "Your volunteers together, on the homepage and Volunteer",
+      "prompt": "A group of volunteers of different ages sorting donated blankets, hats and food into labelled boxes on trestle tables in a church hall, busy and good-humoured, wide composition. Photographic, warm natural light, candid documentary style, no logos or text."
+    },
+    {
+      "file": "event.webp",
+      "label": "One of your fundraising events, on Events",
+      "prompt": "A community sponsored walk setting off in a park on a bright winter morning, families, dogs and a pushchair, bunting on the railings and a small cheering crowd, wide composition. Photographic, crisp natural light, joyful and candid, no logos or readable text."
+    },
+    {
+      "file": "kitchen.webp",
+      "label": "Your work up close, on the appeal's own page",
+      "prompt": "Volunteers serving hot soup and bread through a kitchen hatch to a queue of smiling neighbours, steam in the air, hands and faces visible, wide composition. Photographic, warm natural light, candid documentary style, no logos or text."
+    },
+    {
+      "file": "about.webp",
+      "label": "Your team or where it all started, on About us",
+      "prompt": "Small charity team and long-standing volunteers gathered around a big kitchen table with mugs, notebooks and a tin of biscuits, relaxed and laughing, wide composition. Photographic, warm afternoon window light, candid, no logos or text."
+    }
+  ]
+}

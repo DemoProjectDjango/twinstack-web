@@ -1,0 +1,51 @@
+{
+  "_comment": "Your appeals. The first is the featured one: the homepage ring shows its progress and its own page (/winter-appeal.html) reads its title and figures. percent is how far it is to the target (0 to 100) and draws the ring; raised, goal and givers are shown as written. url is where its link goes (hasPage: true when that is a page of its own); id names its place on the Appeals page.",
+  "items": [
+    {
+      "id": "winter-warmth",
+      "title": "Winter warmth appeal",
+      "url": "/winter-appeal.html",
+      "hasPage": true,
+      "tag": "Ends 31 January",
+      "summary": "Hot meals, warm packs and help with heating bills for older neighbours and families who are struggling this winter.",
+      "raised": "£34,180",
+      "goal": "£50,000",
+      "percent": 68,
+      "givers": "412",
+      "buys": "£25 sends a warm pack to someone's door.",
+      "image": "/assets/img/kit/kindred/winter.webp",
+      "imageAlt": "A volunteer handing a warm pack to a neighbour at her front door",
+      "sample": true
+    },
+    {
+      "id": "breakfast-clubs",
+      "title": "Breakfast clubs",
+      "url": "/appeals.html#breakfast-clubs",
+      "tag": "Runs all year",
+      "summary": "A free, filling breakfast before school in three primary schools, so no child starts the day hungry.",
+      "raised": "£12,640",
+      "goal": "£20,000",
+      "percent": 63,
+      "givers": "158",
+      "buys": "£50 pays for a week of breakfasts for a whole class.",
+      "image": "/assets/img/kit/kindred/breakfast.webp",
+      "imageAlt": "Children eating breakfast together at a school breakfast club",
+      "sample": true
+    },
+    {
+      "id": "friday-lifeline",
+      "title": "The Friday lifeline",
+      "url": "/appeals.html#friday-lifeline",
+      "tag": "Runs all year",
+      "summary": "A weekly phone call and a visit from the same friendly volunteer for neighbours who live alone.",
+      "raised": "£6,950",
+      "goal": "£15,000",
+      "percent": 46,
+      "givers": "97",
+      "buys": "£15 covers a volunteer's calls and bus fares for a month.",
+      "image": "/assets/img/kit/kindred/lifeline.webp",
+      "imageAlt": "A volunteer sharing a pot of tea with an older man in his living room",
+      "sample": true
+    }
+  ]
+}

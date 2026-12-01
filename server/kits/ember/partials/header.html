@@ -1,0 +1,77 @@
+<header data-designed="claude" data-scrolled="false" class="site-header group/hdr sticky top-0 z-50 border-b border-[#f1e9dc]/10 bg-[#14100d] text-[#f1e9dc]">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..800,0..100;1,9..144,300..800,0..100&display=swap">
+  {{# if nav.appearance.footer.hasContact }}
+  <div class="hidden max-h-10 overflow-hidden transition-[max-height] duration-300 group-data-[scrolled=true]/hdr:max-h-0 lg:block">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-8 border-b border-dotted border-[#f1e9dc]/15 px-8 py-2.5 text-[0.66rem] font-medium uppercase tracking-[0.3em] text-[#b3a593]">
+      <p class="flex items-center gap-3">{{# if site.contact.hours }}<span aria-hidden="true" class="relative flex size-1.5"><span class="absolute inset-0 animate-ping rounded-full bg-brand opacity-60"></span><span class="relative size-1.5 rounded-full bg-brand"></span></span><span>{{ site.contact.hours }}</span>{{/ if }}</p>
+      <p class="flex items-center gap-6">
+        {{# if site.contact.address }}<span>{{ site.contact.address }}</span>{{/ if }}
+        {{# if site.contact.phone }}<a href="tel:{{ site.contact.phone }}" class="text-[#f1e9dc] no-underline transition-colors hover:text-white">{{ site.contact.phone }}</a>{{/ if }}
+      </p>
+    </div>
+  </div>
+  {{/ if }}
+  <div class="mx-auto flex h-[4.5rem] max-w-7xl items-center gap-6 px-5 sm:px-8">
+    <a href="/" class="group/logo inline-flex min-h-11 shrink-0 items-center gap-3 text-[#f1e9dc] no-underline">
+      {{# if site.brand.logoDark }}<img src="{{ nav.appearance.header.logoOnDark }}" alt="{{ site.brand.logoText }}" class="block h-9 w-auto max-w-48 object-contain">{{ else }}{{# if nav.appearance.header.logoOnLight }}<span class="inline-flex items-center rounded-t-full bg-[#f1e9dc] px-3 pb-1.5 pt-2"><img src="{{ nav.appearance.header.logoOnLight }}" alt="{{ site.brand.logoText }}" class="block h-7 w-auto max-w-44 object-contain"></span>{{ else }}
+      {{# if site.brand.logoMark }}<img src="{{ site.brand.logoMark }}" alt="" width="28" height="28" class="size-7 rounded-t-full object-cover ring-1 ring-[#f1e9dc]/20">{{/ if }}
+      <span class="[font-family:Fraunces,Georgia,serif] text-[1.45rem] italic leading-none tracking-tight [font-variation-settings:'SOFT'_100] transition-colors group-hover/logo:text-white">{{ site.brand.logoText }}</span>{{/ if }}{{/ if }}
+    </a>
+
+    <button type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"
+            class="group/t ml-auto inline-flex min-h-11 items-center gap-3 px-1 text-[#f1e9dc] lg:hidden">
+      <span aria-hidden="true" class="[font-family:Fraunces,Georgia,serif] text-lg italic group-aria-expanded/t:hidden">Menu</span>
+      <span aria-hidden="true" class="hidden [font-family:Fraunces,Georgia,serif] text-lg italic group-aria-expanded/t:inline">Close</span>
+      <span aria-hidden="true" class="relative grid size-9 place-items-center rounded-t-full border border-[#f1e9dc]/30 transition-colors group-aria-expanded/t:border-brand group-aria-expanded/t:bg-brand">
+        <span class="absolute h-px w-3.5 bg-current transition-transform duration-300 -translate-y-[3px] group-aria-expanded/t:translate-y-0 group-aria-expanded/t:rotate-45"></span>
+        <span class="absolute h-px w-3.5 bg-current transition-transform duration-300 translate-y-[3px] group-aria-expanded/t:translate-y-0 group-aria-expanded/t:-rotate-45"></span>
+      </span>
+    </button>
+
+    <nav id="primary-nav" data-open="false" aria-label="Primary"
+         class="ml-auto max-lg:absolute max-lg:inset-x-0 max-lg:top-full max-lg:max-h-[calc(100dvh-4.5rem)] max-lg:overflow-y-auto max-lg:border-t max-lg:border-[#f1e9dc]/10 max-lg:bg-[#14100d] max-lg:px-5 max-lg:pb-10 max-lg:pt-2 max-lg:shadow-[0_30px_60px_-20px_rgb(0_0_0/0.7)] max-lg:data-[open=false]:hidden sm:max-lg:px-8">
+      <ul class="flex items-center gap-0.5 max-lg:flex-col max-lg:items-stretch max-lg:gap-0">
+        {{# each nav.header.items }}
+        <li class="group relative">
+          {{# if url }}<a href="{{ url }}"{{{ ariaCurrent }}}{{ else }}<button type="button" aria-haspopup="true"{{/ if }}
+             class="flex items-baseline gap-1.5 whitespace-nowrap px-2 py-2 [font-family:Fraunces,Georgia,serif] text-[0.98rem] italic xl:px-3 xl:text-[1.06rem] text-[#e3d8c6] no-underline decoration-brand decoration-[1.5px] underline-offset-[10px] transition-colors hover:text-white aria-[current=page]:text-white aria-[current=page]:underline
+                    max-lg:min-h-16 max-lg:items-center max-lg:gap-4 max-lg:border-b max-lg:border-dotted max-lg:border-[#f1e9dc]/20 max-lg:px-0 max-lg:py-3 max-lg:text-[1.9rem] max-lg:leading-none max-lg:not-italic">
+            <span aria-hidden="true" class="text-[0.6rem] font-sans not-italic tracking-[0.2em] text-[#b3a593] max-lg:w-7 max-lg:text-[0.7rem] lg:-translate-y-2">{{ @number }}</span>
+            <span>{{ label }}</span>
+            {{# if hasChildren }}<svg viewBox="0 0 10 6" aria-hidden="true" class="size-2.5 self-center opacity-60 transition-transform group-hover:rotate-180 max-lg:hidden"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>{{/ if }}
+          {{# if url }}</a>{{ else }}</button>{{/ if }}
+          {{# if hasChildren }}
+          <ul class="lg:invisible lg:absolute lg:left-1/2 lg:top-full lg:z-50 lg:min-w-72 lg:-translate-x-1/2 lg:translate-y-2 lg:rounded-t-[2.5rem] lg:border lg:border-[#2a211b]/15 lg:bg-[#f1e9dc] lg:px-3 lg:pb-3 lg:pt-6 lg:opacity-0 lg:shadow-[0_24px_50px_-20px_rgb(0_0_0/0.6)] lg:transition lg:duration-200
+                     lg:group-hover:visible lg:group-hover:translate-y-0 lg:group-hover:opacity-100 lg:group-focus-within:visible lg:group-focus-within:translate-y-0 lg:group-focus-within:opacity-100
+                     max-lg:border-b max-lg:border-dotted max-lg:border-[#f1e9dc]/20 max-lg:py-2 max-lg:pl-11">
+            {{# each children }}
+            <li>
+              <a href="{{ url }}" class="block px-3 py-2.5 text-sm font-medium text-[#2a211b] no-underline transition-colors hover:text-brand max-lg:px-0 max-lg:py-2.5 max-lg:text-base max-lg:text-[#e3d8c6] max-lg:hover:text-white">
+                {{ label }}
+                {{# if description }}<span class="mt-0.5 block text-[0.8rem] font-normal text-[#6b5d50] max-lg:hidden">{{ description }}</span>{{/ if }}
+              </a>
+            </li>
+            {{/ each }}
+          </ul>
+          {{/ if }}
+        </li>
+        {{/ each }}
+        {{# if nav.header.cta }}
+        <li class="max-lg:mt-8 lg:ml-3 xl:ml-5">
+          <a href="{{ nav.header.cta.url }}"
+             class="group/cta inline-flex min-h-11 items-center justify-center gap-3 whitespace-nowrap bg-brand px-4 py-2.5 xl:px-5 text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-white no-underline shadow-[inset_0_0_0_3px_#14100d,inset_0_0_0_4px_rgb(255_255_255/0.45)] transition hover:brightness-110 max-lg:w-full max-lg:py-4">
+            {{ nav.header.cta.label }}<span aria-hidden="true" class="transition-transform group-hover/cta:translate-x-1">→</span>
+          </a>
+        </li>
+        {{/ if }}
+      </ul>
+      {{# if nav.appearance.footer.hasContact }}
+      <div class="mt-10 grid gap-1 text-[0.7rem] uppercase tracking-[0.28em] text-[#b3a593] lg:hidden">
+        {{# if site.contact.hours }}<p>{{ site.contact.hours }}</p>{{/ if }}
+        {{# if site.contact.address }}<p>{{ site.contact.address }}</p>{{/ if }}
+        {{# if site.contact.phone }}<a href="tel:{{ site.contact.phone }}" class="mt-2 [font-family:Fraunces,Georgia,serif] text-2xl normal-case italic tracking-normal text-[#f1e9dc] no-underline">{{ site.contact.phone }}</a>{{/ if }}
+      </div>
+      {{/ if }}
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,15 @@
+{
+  "_comment": "Questions and answers on the FAQ page. topic is the small label beside each question.",
+  "items": [
+    { "topic": "Before you buy", "question": "Do panels work on cloudy days?", "answer": "Yes, just less. Panels run on daylight rather than heat, so they still produce on bright overcast days and do very well on cold, clear ones. We estimate your yearly output from local weather records, not a sunny-day best case.", "sample": true },
+    { "topic": "Before you buy", "question": "Is my roof suitable?", "answer": "Most roofs facing anywhere from east through south to west work well. We check the angle, shade, structure and space at the survey, and we'll tell you plainly if it isn't worth doing.", "sample": true },
+    { "topic": "Before you buy", "question": "How long does it take to pay back?", "answer": "It depends on your roof, your bills and how much of the power you use yourself. Your quote includes a payback estimate worked out from your own usage, not an average.", "sample": true },
+    { "topic": "Installation", "question": "Do I need planning permission?", "answer": "Usually not for a home roof, but there are exceptions for listed buildings, conservation areas and some flat roofs. We check before we quote and handle any application for you.", "sample": true },
+    { "topic": "Installation", "question": "Will I be without power on the day?", "answer": "Only for about an hour, while we connect the system to your fuse board. We'll tell you when, so you can plan around it.", "sample": true },
+    { "topic": "Installation", "question": "What happens to my roof tiles?", "answer": "A few tiles are lifted so the roof hooks can be fixed to the rafters, then put back. Every fixing is sealed, and our roof work is guaranteed.", "sample": true },
+    { "topic": "Batteries", "question": "Do I need a battery?", "answer": "Not always. If someone is home in the day, panels alone may be enough. If your evenings use the most power, a battery usually earns its place. We'll show you both options side by side.", "sample": true },
+    { "topic": "Batteries", "question": "Will a battery keep my lights on in a power cut?", "answer": "It can, if it's fitted with a backup circuit. We'll explain what your setup can run during a cut and for roughly how long.", "sample": true },
+    { "topic": "Aftercare", "question": "What maintenance do panels need?", "answer": "Very little. Rain keeps them mostly clean, and the app warns you if the output drops. We recommend a health check every year or two.", "sample": true },
+    { "topic": "Aftercare", "question": "What if something goes wrong?", "answer": "Call us. The panels, inverter and battery each carry a manufacturer's warranty, and we handle any claim for you, so there's only one number to call.", "sample": true }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "id": "meridian",
+  "version": 2,
+  "label": "Meridian",
+  "description": "A bright, atlas-like site for a foundation or international NGO: a globe and a meridian line through every page, programmes, published figures and giving, with its own header and footer.",
+  "category": "Nonprofit",
+  "tags": [
+    "foundation",
+    "ngo",
+    "charity",
+    "international",
+    "development",
+    "nonprofit",
+    "donate",
+    "impact",
+    "grants",
+    "partners"
+  ],
+  "free": true,
+  "accent": "#c2410c",
+  "button": {
+    "label": "Donate",
+    "url": "/donate.html"
+  },
+  "sample": {
+    "name": "Meridian Foundation",
+    "description": "We fund clean water, schooling and community health with local partners in East Africa and South Asia."
+  },
+  "pages": [
+    {
+      "file": "home.md",
+      "url": "/",
+      "title": "Home"
+    },
+    {
+      "file": "programmes.md",
+      "url": "/programmes.html",
+      "title": "Programmes",
+      "menu": true
+    },
+    {
+      "file": "impact.md",
+      "url": "/impact.html",
+      "title": "Impact",
+      "menu": true
+    },
+    {
+      "file": "about.md",
+      "url": "/about.html",
+      "title": "About",
+      "menu": true
+    },
+    {
+      "file": "get-involved.md",
+      "url": "/get-involved.html",
+      "title": "Get involved",
+      "menu": true
+    },
+    {
+      "file": "contact.md",
+      "url": "/contact.html",
+      "title": "Contact",
+      "menu": true
+    },
+    {
+      "file": "donate.md",
+      "url": "/donate.html",
+      "title": "Donate",
+      "menu": true
+    }
+  ],
+  "data": [
+    "copy.json",
+    "programmes.json",
+    "figures.json",
+    "spending.json",
+    "notes.json",
+    "team.json",
+    "donate.json",
+    "involve.json"
+  ],
+  "fill": {
+    "copy.json": [
+      "kicker",
+      "heroLine",
+      "missionTitle",
+      "missionText",
+      "approach1",
+      "approach2",
+      "approach3",
+      "aboutTitle",
+      "story1",
+      "story2",
+      "involveTitle",
+      "involveText",
+      "donateTitle",
+      "donateText",
+      "closingTitle",
+      "closingText"
+    ],
+    "programmes.json": [
+      "title",
+      "region",
+      "summary"
+    ],
+    "figures.json": [
+      "label"
+    ],
+    "spending.json": [
+      "label"
+    ],
+    "notes.json": [
+      "quote"
+    ],
+    "involve.json": [
+      "title",
+      "summary"
+    ],
+    "donate.json": [
+      "provides"
+    ],
+    "team.json": [
+      "role"
+    ]
+  },
+  "photos": [
+    {
+      "file": "hero.webp",
+      "label": "The wide photo at the top of your homepage",
+      "prompt": "Documentary photo of a community meeting under a large tree in rural East Africa, local leaders and foundation staff seated in a circle with notebooks, warm late-afternoon light, candid, editorial, muted natural colours. Photographic, natural light, no logos or text."
+    },
+    {
+      "file": "field.webp",
+      "label": "A tall photo of your work in the field, on the homepage and Impact",
+      "prompt": "Portrait-format documentary photo of a local field worker talking with a family outside their home in a rural village, respectful eye level, soft daylight, calm and dignified. Photographic, natural light, no logos or text."
+    },
+    {
+      "file": "water.webp",
+      "label": "Your first programme",
+      "prompt": "Women and children collecting clean water from a hand pump at a well-kept village water point in rural Kenya, bright morning light, documentary style. Photographic, natural light, no logos or text."
+    },
+    {
+      "file": "schools.webp",
+      "label": "Your second programme",
+      "prompt": "Secondary school girls in uniform working at desks in a sunlit classroom in northern Bangladesh, focused and smiling, natural window light, documentary style. Photographic, natural light, no logos or text."
+    },
+    {
+      "file": "health.webp",
+      "label": "Your third programme",
+      "prompt": "A community health worker with a medical bag visiting a mother and baby at home in western Uganda, warm interior light, respectful and candid. Photographic, natural light, no logos or text."
+    },
+    {
+      "file": "about.webp",
+      "label": "Your team or partners, on the About page",
+      "prompt": "Small foundation team and local partners standing together outside a modest office after a programme review, relaxed and candid, wide editorial framing, natural light. Photographic, natural light, no logos or text."
+    },
+    {
+      "file": "partners.webp",
+      "label": "People working together, on Get involved and Donate",
+      "prompt": "Diverse partners and volunteers planning around a table covered with maps and notes, hands and faces visible, collaborative mood, soft daylight, square composition. Photographic, natural light, no logos or text."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "_comment": "Small plates on the menu. price is shown as written.",
+  "items": [
+    {
+      "name": "Fire-baked sourdough",
+      "detail": "Cultured butter, flaky salt",
+      "price": "6",
+      "sample": true
+    },
+    {
+      "name": "Charred leek",
+      "detail": "Romesco, toasted hazelnut",
+      "price": "11",
+      "sample": true
+    },
+    {
+      "name": "Burrata",
+      "detail": "Blood orange, fennel pollen, olive oil",
+      "price": "13",
+      "sample": true
+    },
+    {
+      "name": "Grilled squid",
+      "detail": "Smoked paprika, lemon, parsley",
+      "price": "14",
+      "sample": true
+    },
+    {
+      "name": "Beetroot from the embers",
+      "detail": "Whipped feta, dill, walnut",
+      "price": "10",
+      "sample": true
+    }
+  ]
+}

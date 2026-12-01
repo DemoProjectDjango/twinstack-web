@@ -1,0 +1,15 @@
+{
+  "_comment": "Short quotes from guests or reviews. Use real ones only, with who said them.",
+  "items": [
+    {
+      "quote": "The kind of place you plan to visit once and end up calling your local.",
+      "source": "A regular since opening night",
+      "sample": true
+    },
+    {
+      "quote": "That leek. I still think about that leek.",
+      "source": "Guest review",
+      "sample": true
+    }
+  ]
+}

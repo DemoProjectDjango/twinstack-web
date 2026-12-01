@@ -1,0 +1,10 @@
+{
+  "_comment": "The ways people can volunteer with you: when it happens and how much time it takes.",
+  "items": [
+    { "title": "Lunch club cook", "when": "Tuesdays and Thursdays, 10am to 2pm", "commitment": "Once a week", "summary": "Help cook and serve a hot two-course lunch for around forty neighbours, then sit down and eat with them.", "sample": true },
+    { "title": "Friday lifeline caller", "when": "Fridays, from home", "commitment": "An hour a week", "summary": "Phone the same two or three people each week for a chat and a check-in. We'll match you and stay in touch.", "sample": true },
+    { "title": "Warm-pack packer", "when": "Thursday evenings, November to March", "commitment": "Whenever you can", "summary": "Sort donated blankets, hats and flasks into packs ready to go out. Good company and plenty of tea.", "sample": true },
+    { "title": "Driver", "when": "Weekday daytimes", "commitment": "Two or three trips a month", "summary": "Deliver warm packs and food parcels in your own car. We cover your mileage.", "sample": true },
+    { "title": "Event helper", "when": "Weekends, now and then", "commitment": "As often as you like", "summary": "Run a cake stall, sell raffle tickets or cheer on walkers at one of our events.", "sample": true }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "_comment": "The steps from first call to switch-on. start is the week it begins (1 to 6) and weeks how long it lasts, for the homepage's plan; waiting marks a step spent waiting on others.",
+  "items": [
+    { "name": "Survey", "when": "Week 1", "start": 1, "weeks": 1, "detail": "A visit or a video call. We measure the roof, look at the fuse board and ask how your household uses power.", "sample": true },
+    { "name": "Design and fixed quote", "when": "Week 2", "start": 2, "weeks": 1, "detail": "A 3D layout, an estimate of what it will make each year, and a price that lists every part and won't change.", "sample": true },
+    { "name": "Grid and permissions", "when": "Weeks 2–5", "start": 2, "weeks": 4, "waiting": true, "detail": "We apply to connect to the grid and deal with any planning questions while you get on with life.", "sample": true },
+    { "name": "Installation", "when": "Week 6", "start": 6, "weeks": 1, "detail": "Scaffolding goes up the day before. Most homes are fitted in a day, larger roofs in two.", "sample": true },
+    { "name": "Switch-on and handover", "when": "Week 6", "start": 6, "weeks": 1, "detail": "We test everything, set up the app on your phone and leave every certificate and warranty with you.", "sample": true }
+  ]
+}

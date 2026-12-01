@@ -10,7 +10,7 @@ import { normalizeLink } from "./links.js";
 import { kitById, loadKits, sameAddress } from "./kits.js";
 import { prepareBuild } from "./setup-build.js";
 import { fillKit } from "./kit-fill.js";
-import { swapKitPhotos } from "./kit-files.js";
+import { kitAccent, kitButton, swapKitPhotos } from "./kit-files.js";
 import { SETUP_FIRST_WEEK_MS, countKitUses, listKitUses, listSiteSetups, recordKitUse, saveSiteSetup } from "./db.js";
 import { readDataFile, writeDataFile } from "./site-files.js";
 import { getStaticInfo, saveStaticInfo } from "./static-info.js";
@@ -754,6 +754,27 @@ function headerButton(setup, kind) {
   return null;
 }
 
+/**
+ * A starter kit's own accent colour and header button (kit.json → accent, button) in place of the
+ * header-and-footer step's defaults: with a kit the owner never sees that step, so what it sent is
+ * only its defaults. The footer's call-to-action strip, when on, follows the button. Unchanged when
+ * the kit sets neither, or there's no navigation to apply (prepareBuild then uses plan.kitLook).
+ */
+function withKitLook(navigation, kit, name) {
+  if (!navigation) return navigation;
+  const accent = kitAccent(kit);
+  const button = kitButton(kit);
+  return {
+    ...navigation,
+    ...(accent && { accent }),
+    ...(button && {
+      button,
+      footer: { ...navigation.footer, cta: navigation.footer?.cta ? { ...navigation.footer.cta, label: button.label, url: button.url } : navigation.footer?.cta ?? null },
+    }),
+    initial: navigation.initial || (String(name ?? "").match(/[\p{L}\p{N}]/u)?.[0] ?? "").toUpperCase(),
+  };
+}
+
 /** The pages the build makes now (not the homepage), for the menus. */
 const pagesMadeNow = (setup) => setup.pages.filter((p) => p.address !== "/" && (p.action === "create" || p.action === "update" || p.action === "keep"));
 const LEGAL = /privacy|terms|cookie|legal|disclaimer/i;
@@ -901,6 +922,11 @@ export async function saveSetup({ key, siteId, userId = null, body, options = {}
       picture: null,
       chrome: null,
       pages: plan.pages.filter((p) => !kit.pages.some((k) => sameAddress(k.url, p.address))),
+      navigation: withKitLook(plan.navigation, kit, setup.name),
+      // For a setup that sent no header-and-footer choices: prepareBuild applies these by themselves.
+      kitLook: plan.navigation
+        ? null
+        : { accent: kitAccent(kit), button: kitButton(kit), initial: (String(setup.name ?? "").match(/[\p{L}\p{N}]/u)?.[0] ?? "").toUpperCase(), iconGiven: Boolean(setup.favicon || setup.logo) },
     };
   }
   const prepared = await prepareBuild(key, plan);

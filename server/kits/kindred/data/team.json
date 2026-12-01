@@ -1,0 +1,9 @@
+{
+  "_comment": "The people who run the charity. initials are shown in the circle when there's no photo.",
+  "items": [
+    { "name": "Ruth Okafor", "role": "Founder and chair of trustees", "initials": "RO", "sample": true },
+    { "name": "Daniel Price", "role": "Appeals and fundraising", "initials": "DP", "sample": true },
+    { "name": "Meera Shah", "role": "Volunteer coordinator", "initials": "MS", "sample": true },
+    { "name": "Tom Whelan", "role": "Runs the lunch club", "initials": "TW", "sample": true }
+  ]
+}

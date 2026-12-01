@@ -1,0 +1,29 @@
+{
+  "_comment": "Large plates on the menu. price is shown as written.",
+  "items": [
+    {
+      "name": "Whole roast chicken",
+      "detail": "Salsa verde, potatoes in dripping, for two",
+      "price": "48",
+      "sample": true
+    },
+    {
+      "name": "Hake on the bone",
+      "detail": "Brown butter, capers, charred greens",
+      "price": "27",
+      "sample": true
+    },
+    {
+      "name": "Lamb shoulder",
+      "detail": "Slow-cooked overnight, white beans, rosemary",
+      "price": "29",
+      "sample": true
+    },
+    {
+      "name": "Squash and sage flatbread",
+      "detail": "Ricotta, chilli honey",
+      "price": "18",
+      "sample": true
+    }
+  ]
+}

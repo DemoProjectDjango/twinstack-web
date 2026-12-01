@@ -1,0 +1,9 @@
+{
+  "_comment": "Where the money went last year. The percent values should add up to 100.",
+  "items": [
+    { "label": "Grants to partners", "percent": 74, "sample": true },
+    { "label": "Training and technical support", "percent": 12, "sample": true },
+    { "label": "Fundraising", "percent": 8, "sample": true },
+    { "label": "Running the foundation", "percent": 6, "sample": true }
+  ]
+}

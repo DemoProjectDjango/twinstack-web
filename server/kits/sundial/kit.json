@@ -1,0 +1,254 @@
+{
+  "id": "sundial",
+  "version": 1,
+  "label": "Sundial",
+  "description": "A sunlit site for solar installers and green-energy services: a 24-hour output chart in the hero, clock-timed sections, projects as spec sheets, packages and an installation-day timeline, with its own header and footer.",
+  "category": "Energy",
+  "tags": [
+    "solar",
+    "solar panels",
+    "renewable energy",
+    "green energy",
+    "batteries",
+    "ev charging",
+    "installer",
+    "environment",
+    "sustainability",
+    "electrician",
+    "quotes"
+  ],
+  "free": true,
+  "accent": "#1a6644",
+  "button": {
+    "label": "Get a quote",
+    "url": "/contact.html"
+  },
+  "sample": {
+    "name": "Wrenfield Solar",
+    "description": "Solar panels, home batteries and EV chargers, designed and fitted by our own team, with honest numbers and aftercare for as long as it runs."
+  },
+  "pages": [
+    {
+      "file": "home.md",
+      "url": "/",
+      "title": "Home"
+    },
+    {
+      "file": "services.md",
+      "url": "/services.html",
+      "title": "Services",
+      "menu": true
+    },
+    {
+      "file": "projects.md",
+      "url": "/projects.html",
+      "title": "Projects",
+      "menu": true
+    },
+    {
+      "file": "how-it-works.md",
+      "url": "/how-it-works.html",
+      "title": "How it works",
+      "menu": true
+    },
+    {
+      "file": "savings.md",
+      "url": "/savings.html",
+      "title": "Savings",
+      "menu": true
+    },
+    {
+      "file": "about.md",
+      "url": "/about.html",
+      "title": "About",
+      "menu": true
+    },
+    {
+      "file": "faq.md",
+      "url": "/faq.html",
+      "title": "FAQ",
+      "menu": true
+    },
+    {
+      "file": "contact.md",
+      "url": "/contact.html",
+      "title": "Contact",
+      "menu": true
+    }
+  ],
+  "data": [
+    "copy.json",
+    "figures.json",
+    "services.json",
+    "projects.json",
+    "steps.json",
+    "reviews.json",
+    "packages.json",
+    "savings.json",
+    "paying.json",
+    "questions.json",
+    "team.json",
+    "commitments.json",
+    "nature.json"
+  ],
+  "fill": {
+    "copy.json": [
+      "heroKicker",
+      "heroTitle",
+      "heroCaption",
+      "chartCaption",
+      "servicesTitle",
+      "servicesText",
+      "dayTitle",
+      "dayText",
+      "morningTitle",
+      "morningText",
+      "noonTitle",
+      "noonText",
+      "eveningTitle",
+      "eveningText",
+      "projectsTitle",
+      "processTitle",
+      "processText",
+      "reviewsTitle",
+      "closingTitle",
+      "closingText",
+      "servicesHeadline",
+      "servicesIntro",
+      "helperTitle",
+      "helperText",
+      "projectsHeadline",
+      "projectsIntro",
+      "processHeadline",
+      "processIntro",
+      "surveyCaption",
+      "stepsTitle",
+      "installTitle",
+      "installText",
+      "aftercareTitle",
+      "aftercareText",
+      "savingsHeadline",
+      "savingsIntro",
+      "packagesTitle",
+      "packagesNote",
+      "savingsTitle",
+      "savingsText",
+      "priceTitle",
+      "paymentTitle",
+      "aboutHeadline",
+      "aboutIntro",
+      "teamCaption",
+      "story1",
+      "story2",
+      "story3",
+      "pullQuote",
+      "commitmentsTitle",
+      "beyondTitle",
+      "beyondText",
+      "teamTitle",
+      "faqHeadline",
+      "faqIntro",
+      "contactHeadline",
+      "contactIntro",
+      "sendTitle",
+      "nextTitle"
+    ],
+    "figures.json": [
+      "label"
+    ],
+    "services.json": [
+      "name",
+      "summary",
+      "detail"
+    ],
+    "projects.json": [
+      "title",
+      "summary",
+      "challenge",
+      "solution",
+      "result"
+    ],
+    "steps.json": [
+      "name",
+      "detail"
+    ],
+    "packages.json": [
+      "bestFor"
+    ],
+    "savings.json": [
+      "label",
+      "text"
+    ],
+    "paying.json": [
+      "title",
+      "text"
+    ],
+    "questions.json": [
+      "question",
+      "answer"
+    ],
+    "team.json": [
+      "role"
+    ],
+    "commitments.json": [
+      "title",
+      "text"
+    ],
+    "nature.json": [
+      "title",
+      "text"
+    ]
+  },
+  "photos": [
+    {
+      "file": "hero.webp",
+      "label": "The big photo at the top of your homepage (a roof you've fitted, or your team at work)",
+      "prompt": "A solar installer in a white hard hat and gloves fixing a black panel onto a slate roof, seen from slightly above along the slope. Deep-blue morning sky, low sun upper right, rows of panels receding, 35mm documentary style. Keep the person in the middle third with calm sky top-left: phones crop it to 4:3 from about 20% down. Photo-realistic, natural colours, no text, logos, brand badges or number plates."
+    },
+    {
+      "file": "home.webp",
+      "label": "A finished home with panels, on the homepage, Projects and Contact",
+      "prompt": "A family house seen from the front garden at golden hour, all-black panels across the main roof slope, warm low sun from the left, lit windows, tidy lawn and hedge, eye level, no people. Photo-realistic, natural colours, no text, logos, brand badges or number plates."
+    },
+    {
+      "file": "roof.webp",
+      "label": "A close-up of panels on a roof, for Solar panels and a project",
+      "prompt": "Close-up of rows of black monocrystalline panels on a dark slate roof, shot low along the roof so they recede in perspective. Bright midday sky in the top quarter, sun glint on the glass. Photo-realistic, natural colours, no text, logos, brand badges or number plates."
+    },
+    {
+      "file": "team.webp",
+      "label": "Your team or your van, on About",
+      "prompt": "Three installers of mixed ages and genders in work clothes loading ladders and panels into a plain white van on a quiet street early in the morning. Candid, soft low sun, no lettering on the van. The About page crops it very wide (21:9). Photo-realistic, natural colours, no text, logos, brand badges or number plates."
+    },
+    {
+      "file": "battery.webp",
+      "label": "A home battery you've fitted, for Batteries",
+      "prompt": "A sleek white home battery on a light wall in a utility room, an inverter beside it with neat grey conduit, a small green status light, soft side light, straight verticals. Photo-realistic, natural colours, no text, logos, brand badges or number plates."
+    },
+    {
+      "file": "charger.webp",
+      "label": "An electric car charger on a driveway, for EV chargers",
+      "prompt": "A dark grey electric car on a home driveway, plugged into a compact white wall charger on the house. Cable curving neatly, bright afternoon light, hedge and lawn, eye level. Photo-realistic, natural colours, no text, logos, brand badges or number plates."
+    },
+    {
+      "file": "commercial.webp",
+      "label": "A big roof on a business, farm or school",
+      "prompt": "Low drone view of a long farm building or light-industrial unit with its whole roof covered in panels. Green fields and hedgerows around, clear blue sky, late-morning light. Photo-realistic, natural colours, no text, logos, brand badges or number plates."
+    },
+    {
+      "file": "meadow.webp",
+      "label": "Panels in a field, or one of your environmental projects",
+      "prompt": "Ground-mounted panel rows on posts in a summer wildflower meadow (ox-eye daisies, knapweed, buttercups), a few sheep grazing between the rows in the distance, rolling hills, warm soft sun, wide angle. Photo-realistic, natural colours, no text, logos, brand badges or number plates."
+    },
+    {
+      "file": "survey.webp",
+      "label": "A survey: someone measuring or checking a roof, on How it works",
+      "prompt": "A surveyor in a back garden flying a small white drone over a tiled roof, a tablet in the other hand. Clear morning sky, roof and drone in the upper half, candid 35mm. Photo-realistic, natural colours, no text, logos, brand badges or number plates."
+    },
+    {
+      "file": "maintenance.webp",
+      "label": "Cleaning, checking or repairing panels",
+      "prompt": "A technician cleaning panels with a long soft brush on a water-fed pole, droplets sparkling in the sun, close view along the panels, clear sky. Photo-realistic, natural colours, no text, logos, brand badges or number plates."
+    }
+  ]
+}

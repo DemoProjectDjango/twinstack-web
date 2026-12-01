@@ -1,0 +1,8 @@
+{
+  "_comment": "How each £1 was spent last year, on Donate. percent draws each ring (0 to 100); pence is shown as written.",
+  "items": [
+    { "label": "On the ground: meals, warm packs, breakfasts and visits", "pence": "82p", "percent": 82, "sample": true },
+    { "label": "Raising the next pound", "pence": "12p", "percent": 12, "sample": true },
+    { "label": "Keeping the lights on", "pence": "6p", "percent": 6, "sample": true }
+  ]
+}

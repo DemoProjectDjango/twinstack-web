@@ -1,0 +1,9 @@
+{
+  "_comment": "The people behind the business. initials show in place of a photo; since is the year they started.",
+  "items": [
+    { "name": "Dan Okafor", "role": "Founder and lead designer", "initials": "DO", "since": "2012", "sample": true },
+    { "name": "Hannah Reyes", "role": "Electrician and battery specialist", "initials": "HR", "since": "2015", "sample": true },
+    { "name": "Callum Shaw", "role": "Roofer and install lead", "initials": "CS", "since": "2017", "sample": true },
+    { "name": "Mei Lin", "role": "Surveys and customer care", "initials": "ML", "since": "2020", "sample": true }
+  ]
+}

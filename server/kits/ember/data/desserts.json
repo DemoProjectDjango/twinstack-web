@@ -1,0 +1,23 @@
+{
+  "_comment": "Desserts on the menu. price is shown as written.",
+  "items": [
+    {
+      "name": "Burnt honey custard",
+      "detail": "Brown butter shortbread",
+      "price": "9",
+      "sample": true
+    },
+    {
+      "name": "Dark chocolate tart",
+      "detail": "Crème fraîche, sea salt",
+      "price": "9",
+      "sample": true
+    },
+    {
+      "name": "Baked apple",
+      "detail": "Oat crumble, cold cream",
+      "price": "8",
+      "sample": true
+    }
+  ]
+}

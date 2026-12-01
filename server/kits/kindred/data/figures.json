@@ -1,0 +1,9 @@
+{
+  "_comment": "Your headline figures for the year, on the homepage. Keep each value short.",
+  "items": [
+    { "value": "1,920", "label": "hot lunches served", "sample": true },
+    { "value": "640", "label": "warm packs delivered", "sample": true },
+    { "value": "86", "label": "volunteers every week", "sample": true },
+    { "value": "82p", "label": "of every £1 spent on the ground", "sample": true }
+  ]
+}
