@@ -46,7 +46,7 @@ describe("starter kits", () => {
 
   it("lists every kit, free, with its pages and no folder paths", async () => {
     const kits = await listKits();
-    assert.ok(kits.some((k) => k.id === "simple"), "the simple kit is listed");
+    assert.ok(kits.some((k) => k.id === "ember"), "the ember kit is listed");
     for (const kit of kits) {
       assert.equal(kit.free, true);
       assert.equal(kit.dir, undefined);
@@ -74,6 +74,36 @@ describe("starter kits", () => {
     }
   });
 
+  it("a kit's own header and footer keep everything the editor and the site's data need", async () => {
+    // The same parts as the site template's scripts/lib/chrome.js REQUIRED.
+    const NEEDS = {
+      "header.html": ['data-designed="claude"', "nav.header.items", "{{{ ariaCurrent }}}", "children", "nav.header.cta", "data-nav-toggle", 'id="primary-nav"', 'data-open="false"', "nav.appearance.header.logoOn", "site.brand.logoText"],
+      "footer.html": ['data-designed="claude"', "nav.footer", "nav.legal", "site.year", "nav.appearance.footer.copyright", "nav.appearance.footer.logoOn"],
+    };
+    for (const kit of await loadKits()) {
+      const has = Object.keys(NEEDS).filter((name) => existsSync(path.join(kit.dir, "partials", name)));
+      if (!has.length) continue;
+      assert.equal(has.length, 2, `${kit.id} has both partials or neither`);
+      for (const [name, parts] of Object.entries(NEEDS)) {
+        const text = await fs.readFile(path.join(kit.dir, "partials", name), "utf8");
+        for (const part of parts) assert.ok(text.includes(part), `${kit.id}/partials/${name} has ${part}`);
+        assert.doesNotMatch(text, /<(style|script)\b/i, `${kit.id}/partials/${name} uses Tailwind only`);
+      }
+    }
+  });
+
+  it("a kit's own accent colour and header button are valid when it sets them", async () => {
+    const { kitAccent, kitButton } = await import("../src/kit-files.js");
+    for (const kit of await loadKits()) {
+      if (kit.accent !== undefined) assert.ok(kitAccent(kit), `${kit.id}'s accent is a #rrggbb colour`);
+      if (kit.button !== undefined) assert.ok(kitButton(kit), `${kit.id}'s button has a short label and one of its pages' addresses`);
+    }
+    const kit = { pages: [{ url: "/" }, { url: "/donate.html" }] };
+    assert.deepEqual(kitButton({ ...kit, button: { label: "Donate", url: "/donate" } }), { label: "Donate", url: "/donate" });
+    assert.equal(kitButton({ ...kit, button: { label: "Donate", url: "/give.html" } }), null, "a page the kit doesn't have");
+    assert.equal(kitAccent({ accent: "teal" }), null);
+  });
+
   describe("applied to a new site", { skip: !hasTemplate && "no twinstack-site checkout with node_modules beside this repo" }, () => {
     let dir;
     const key = "u1.e1/owner/site";
@@ -81,9 +111,9 @@ describe("starter kits", () => {
       dir = await newSite(key);
     });
 
-    it("replaces the starter homepage and adds the contact page", async () => {
-      const result = await applyKit(key, "simple");
-      assert.deepEqual(result.pages.map((p) => p.file).sort(), ["content/pages/contact.md", "content/pages/home.md"]);
+    it("replaces the starter homepage and adds the other pages", async () => {
+      const result = await applyKit(key, "ember");
+      assert.deepEqual(result.pages.map((p) => p.file).sort(), ["content/pages/contact.md", "content/pages/home.md", "content/pages/menu.md", "content/pages/private-dining.md", "content/pages/reservations.md", "content/pages/story.md"]);
       assert.equal(result.pages.find((p) => p.url === "/contact.html").menu, true);
       const home = await fs.readFile(path.join(dir, "content/pages/home.md"), "utf8");
       assert.match(home, /\{\{ site\.name \}\}/);
@@ -105,12 +135,12 @@ describe("starter kits", () => {
       const contact = await fs.readFile(path.join(dir, "dist/contact.html"), "utf8");
       assert.match(contact, /mailto:hello@example\.com/);
       // Details the owner didn't give are left out, not shown empty.
-      assert.doesNotMatch(contact, /Opening hours/);
+      assert.doesNotMatch(contact, /Hours<\/dt>/);
     });
 
     it("never overwrites a page the owner already has", async () => {
       await fs.writeFile(path.join(dir, "content/pages/contact.md"), "---\ntitle: Contact\nurl: /contact.html\n---\n<section class=\"p-4\">Mine</section>\n");
-      const again = await applyKit(key, "simple");
+      const again = await applyKit(key, "ember");
       assert.deepEqual(again.pages, []);
       assert.match(await fs.readFile(path.join(dir, "content/pages/contact.md"), "utf8"), /Mine/);
     });
@@ -119,10 +149,10 @@ describe("starter kits", () => {
       const kitKey = "u1.e1/owner/kit-only";
       const kitDir = await newSite(kitKey);
       const { saveSetup } = await import("../src/site-setup.js");
-      const body = { name: "Harbour Street Bakery", what: "Fresh bread every morning.", brief: "", type: "generic", by: "keywords", questions: [], answers: {}, skipped: [], pages: [], chrome: "design", chromeChoice: {}, known: [], findings: [], kit: "simple" };
+      const body = { name: "Harbour Street Bakery", what: "Fresh bread every morning.", brief: "", type: "generic", by: "keywords", questions: [], answers: {}, skipped: [], pages: [], chrome: "design", chromeChoice: {}, known: [], findings: [], kit: "ember" };
       const saved = await saveSetup({ key: kitKey, siteId: null, body, options: { chrome: true } });
       assert.equal(saved.build, false, "nothing is left for the AI to build");
-      assert.match(await fs.readFile(path.join(kitDir, "content/pages/home.md"), "utf8"), /What we offer/);
+      assert.match(await fs.readFile(path.join(kitDir, "content/pages/home.md"), "utf8"), /Tonight's small plates/);
       assert.ok(existsSync(path.join(kitDir, "content/pages/contact.md")));
       const nav = JSON.parse(await fs.readFile(path.join(kitDir, "content/data/navigation.json"), "utf8"));
       assert.ok(nav.header.items.some((i) => i.url === "/contact.html"), "Contact is in the header menu");
@@ -195,12 +225,12 @@ describe("starter kit previews", () => {
     const server = app.listen(0);
     const base = `http://127.0.0.1:${server.address().port}/api/kit-preview`;
     try {
-      for (const url of ["/simple", "/simple/", "/simple/contact.html", "/simple/assets/css/main.css", "/simple/thumbnail.png"]) {
+      for (const url of ["/ember", "/ember/", "/ember/contact.html", "/ember/assets/css/main.css", "/ember/thumbnail.png"]) {
         const res = await fetch(base + url);
         assert.equal(res.status, 200, url);
         assert.match(res.headers.get("content-security-policy"), /^sandbox /, url);
       }
-      for (const url of ["/simple/.nojekyll", "/simple/..%2fkit.json", "/simple/missing.html", "/Bad_Kit/x", "/nope/"]) {
+      for (const url of ["/ember/.nojekyll", "/ember/..%2fkit.json", "/ember/missing.html", "/Bad_Kit/x", "/nope/"]) {
         assert.equal((await fetch(base + url)).status, 404, url);
       }
     } finally {

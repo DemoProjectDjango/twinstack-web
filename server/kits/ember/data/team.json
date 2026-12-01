@@ -1,0 +1,23 @@
+{
+  "_comment": "The people behind the restaurant. initials show in place of a photo.",
+  "items": [
+    {
+      "name": "Alex Moreno",
+      "role": "Chef and co-owner",
+      "initials": "AM",
+      "sample": true
+    },
+    {
+      "name": "Jo Whitfield",
+      "role": "Front of house and wine",
+      "initials": "JW",
+      "sample": true
+    },
+    {
+      "name": "Sam Iqbal",
+      "role": "Head baker",
+      "initials": "SI",
+      "sample": true
+    }
+  ]
+}

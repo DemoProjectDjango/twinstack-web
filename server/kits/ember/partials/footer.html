@@ -1,0 +1,62 @@
+<footer data-designed="claude" class="relative isolate overflow-hidden bg-[#14100d] text-[#b3a593]">
+  <div aria-hidden="true" class="mx-auto flex max-w-7xl items-center gap-4 px-5 pt-16 sm:px-8 sm:pt-20">
+    <span class="h-px flex-1 bg-[#f1e9dc]/15"></span>
+    <svg viewBox="0 0 48 30" class="h-6 w-10 text-brand" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 29V17a20 20 0 0 1 40 0v12"/><path d="M12 29V18a12 12 0 0 1 24 0v11"/><path d="M20 29v-6c0-2.2 1.8-4 4-4s4 1.8 4 4v6"/></svg>
+    <span class="h-px flex-1 bg-[#f1e9dc]/15"></span>
+  </div>
+
+  <div class="mx-auto grid max-w-7xl gap-12 px-5 pb-12 pt-14 sm:px-8 md:grid-cols-2 lg:grid-cols-12 lg:gap-10">
+    <div class="flex flex-col gap-6 lg:col-span-4">
+      <a href="/" class="inline-flex min-h-11 w-fit items-center gap-3 text-[#f1e9dc] no-underline">
+        {{# if site.brand.logoDark }}<img src="{{ nav.appearance.footer.logoOnDark }}" alt="{{ site.brand.logoText }}" class="block h-10 w-auto max-w-52 object-contain">{{ else }}{{# if nav.appearance.footer.logoOnLight }}<span class="inline-flex items-center rounded-t-full bg-[#f1e9dc] px-4 pb-2 pt-3"><img src="{{ nav.appearance.footer.logoOnLight }}" alt="{{ site.brand.logoText }}" class="block h-8 w-auto max-w-48 object-contain"></span>{{ else }}
+        {{# if site.brand.logoMark }}<img src="{{ site.brand.logoMark }}" alt="" width="32" height="32" class="size-8 rounded-t-full object-cover ring-1 ring-[#f1e9dc]/20">{{/ if }}
+        <span class="[font-family:Fraunces,Georgia,serif] text-3xl italic leading-none tracking-tight [font-variation-settings:'SOFT'_100]">{{ site.brand.logoText }}</span>{{/ if }}{{/ if }}
+      </a>
+      {{# if nav.appearance.footer.showTagline }}{{# if site.footerTagline }}<p class="max-w-[34ch] [font-family:Fraunces,Georgia,serif] text-lg italic leading-snug text-[#e3d8c6]">{{ site.footerTagline }}{{# if site.foundedYear }} <span class="not-italic text-[#b3a593]">Since {{ site.foundedYear }}.</span>{{/ if }}</p>{{/ if }}{{/ if }}
+      {{# if nav.appearance.footer.showSocial }}{{# if nav.social }}
+      <ul class="flex flex-wrap gap-2" aria-label="Social media">
+        {{# each nav.social }}
+        <li><a href="{{ url }}" target="_blank" rel="noopener" aria-label="{{ label }}" class="inline-flex size-11 items-center justify-center rounded-t-full border border-[#f1e9dc]/20 text-[#e3d8c6] no-underline transition-colors hover:border-brand hover:bg-brand hover:text-white"><svg viewBox="0 0 24 24" aria-hidden="true" class="size-4">{{{ svg }}}</svg></a></li>
+        {{/ each }}
+      </ul>
+      {{/ if }}{{/ if }}
+    </div>
+
+    {{# if nav.appearance.footer.showContact }}{{# if nav.appearance.footer.hasContact }}
+    <div class="lg:col-span-4">
+      <p class="text-[0.66rem] font-semibold uppercase tracking-[0.32em] text-[#f1e9dc]">Find the fire</p>
+      <dl class="mt-5 grid gap-3 text-sm">
+        {{# if site.contact.hours }}<div class="flex items-baseline gap-3"><dt class="shrink-0 uppercase tracking-[0.2em] text-[0.68rem]">Hours</dt><span aria-hidden="true" class="flex-1 border-b border-dotted border-[#f1e9dc]/25"></span><dd class="text-right text-[#e3d8c6]">{{ site.contact.hours }}</dd></div>{{/ if }}
+        {{# if site.contact.address }}<div class="flex items-baseline gap-3"><dt class="shrink-0 uppercase tracking-[0.2em] text-[0.68rem]">Address</dt><span aria-hidden="true" class="flex-1 border-b border-dotted border-[#f1e9dc]/25"></span><dd class="text-right text-[#e3d8c6]">{{ site.contact.address }}</dd></div>{{/ if }}
+        {{# if site.contact.phone }}<div class="flex items-baseline gap-3"><dt class="shrink-0 uppercase tracking-[0.2em] text-[0.68rem]">Telephone</dt><span aria-hidden="true" class="flex-1 border-b border-dotted border-[#f1e9dc]/25"></span><dd><a href="tel:{{ site.contact.phone }}" class="text-[#e3d8c6] no-underline hover:text-white">{{ site.contact.phone }}</a></dd></div>{{/ if }}
+        {{# if site.contact.email }}<div class="flex items-baseline gap-3"><dt class="shrink-0 uppercase tracking-[0.2em] text-[0.68rem]">Email</dt><span aria-hidden="true" class="flex-1 border-b border-dotted border-[#f1e9dc]/25"></span><dd class="min-w-0"><a href="mailto:{{ site.contact.email }}" class="break-all text-[#e3d8c6] no-underline hover:text-white">{{ site.contact.email }}</a></dd></div>{{/ if }}
+        {{# if site.contact.whatsappUrl }}<div class="flex items-baseline gap-3"><dt class="shrink-0 uppercase tracking-[0.2em] text-[0.68rem]">WhatsApp</dt><span aria-hidden="true" class="flex-1 border-b border-dotted border-[#f1e9dc]/25"></span><dd><a href="{{ site.contact.whatsappUrl }}" class="text-[#e3d8c6] no-underline hover:text-white">{{ site.contact.whatsapp }}</a></dd></div>{{/ if }}
+      </dl>
+    </div>
+    {{/ if }}{{/ if }}
+
+    <div class="flex flex-wrap gap-x-14 gap-y-10 lg:col-span-4 lg:justify-end">
+      {{# each nav.footer }}
+      <div>
+        <p class="text-[0.66rem] font-semibold uppercase tracking-[0.32em] text-[#f1e9dc]">{{ title }}</p>
+        <ul class="mt-4 grid gap-1">
+          {{# each links }}
+          <li><a href="{{ url }}"{{# if external }} target="_blank" rel="noopener"{{/ if }} class="inline-flex min-h-9 items-center [font-family:Fraunces,Georgia,serif] text-lg italic text-[#e3d8c6] no-underline decoration-brand underline-offset-4 transition-colors hover:text-white hover:underline">{{ label }}</a></li>
+          {{/ each }}
+        </ul>
+      </div>
+      {{/ each }}
+    </div>
+  </div>
+
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+    <div class="flex flex-col gap-4 border-t border-[#f1e9dc]/15 py-6 text-[0.72rem] tracking-wide sm:flex-row sm:items-center sm:justify-between">
+      <p>© {{ site.year }} {{# if nav.appearance.footer.copyright }}{{ nav.appearance.footer.copyright }}{{ else }}{{ site.name }}. All rights reserved.{{/ if }}</p>
+      <ul class="flex flex-wrap gap-x-6 gap-y-2">
+        {{# each nav.legal }}<li><a href="{{ url }}" class="text-[#b3a593] no-underline transition-colors hover:text-white">{{ label }}</a></li>{{/ each }}
+      </ul>
+    </div>
+  </div>
+
+  <p aria-hidden="true" class="pointer-events-none -mb-[0.24em] select-none overflow-hidden whitespace-nowrap px-3 text-center [font-family:Fraunces,Georgia,serif] text-[clamp(4rem,17vw,15rem)] italic leading-[0.9] tracking-tight text-transparent [-webkit-text-stroke:1px_rgb(241_233_220/0.18)] [font-variation-settings:'SOFT'_100]">{{ site.brand.logoText }}</p>
+</footer>

@@ -1,0 +1,38 @@
+{
+  "_comment": "Starting packages on the Savings page. price is shown as written; featured marks the one most people choose (true or false).",
+  "items": [
+    {
+      "name": "Starter",
+      "bestFor": "Smaller roofs, and households that are home in the day.",
+      "size": "3.6 kW",
+      "panels": "9 panels",
+      "battery": "None",
+      "price": "$7,950",
+      "featured": false,
+      "includes": ["Survey and 3D design", "Panels, inverter and app", "Scaffolding and grid paperwork"],
+      "sample": true
+    },
+    {
+      "name": "Family",
+      "bestFor": "Most family homes, with the evenings covered by a battery.",
+      "size": "5.4 kW",
+      "panels": "13 panels",
+      "battery": "5 kWh",
+      "price": "$12,400",
+      "featured": true,
+      "includes": ["Everything in Starter", "A battery with a backup circuit", "Two years of health checks"],
+      "sample": true
+    },
+    {
+      "name": "All-electric",
+      "bestFor": "Homes with a heat pump, an electric car or both.",
+      "size": "8.1 kW",
+      "panels": "20 panels",
+      "battery": "13.5 kWh",
+      "price": "$18,900",
+      "featured": false,
+      "includes": ["Everything in Family", "A larger 13.5 kWh battery", "A smart EV charger, fitted"],
+      "sample": true
+    }
+  ]
+}

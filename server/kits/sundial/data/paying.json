@@ -1,0 +1,8 @@
+{
+  "_comment": "The ways customers can pay, on the Savings page.",
+  "items": [
+    { "title": "Pay when it's working", "text": "A small deposit to book your date, and the rest once the system is switched on and running.", "sample": true },
+    { "title": "Spread the cost", "text": "Monthly payments over five to ten years, often close to what the system saves on your bills. Ask us for a worked example.", "sample": true },
+    { "title": "Grants and schemes", "text": "Local grants, tax relief or low-interest loans may apply where you live. We'll tell you what's open and help with the forms.", "sample": true }
+  ]
+}

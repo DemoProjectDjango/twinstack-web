@@ -1,0 +1,8 @@
+{
+  "_comment": "Your programmes. region is where it runs, since is the year it began, reach is one short figure.",
+  "items": [
+    { "code": "01", "title": "Clean water", "region": "Rural Kenya and Uganda", "since": "2009", "reach": "212 wells kept running", "summary": "Village committees build, repair and manage their own water points, with funding for spare parts and trained mechanics.", "image": "/assets/img/kit/meridian/water.webp", "imageAlt": "Women collecting water at a village water point", "sample": true },
+    { "code": "02", "title": "Girls in school", "region": "Northern Bangladesh", "since": "2014", "reach": "4,800 girls enrolled", "summary": "Bursaries, safe transport and mentoring so girls stay in school through their final exams.", "image": "/assets/img/kit/meridian/schools.webp", "imageAlt": "Secondary school students working in a classroom", "sample": true },
+    { "code": "03", "title": "Community health", "region": "Western Uganda", "since": "2018", "reach": "96 health workers trained", "summary": "Local health workers trained and paid to visit homes, follow up pregnancies and refer emergencies early.", "image": "/assets/img/kit/meridian/health.webp", "imageAlt": "A community health worker visiting a family at home", "sample": true }
+  ]
+}

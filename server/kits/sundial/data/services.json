@@ -1,0 +1,83 @@
+{
+  "_comment": "What you fit or do. anchor is the address of its section on the Services page (lower case, dashes). size, time and cover are the short facts shown beside it; includes is what comes with it.",
+  "items": [
+    {
+      "anchor": "solar-panels",
+      "name": "Solar panels",
+      "summary": "Panels designed around your roof's shape, pitch and shade, laid out in 3D before anyone climbs a ladder.",
+      "detail": "We measure the roof, look at nearby trees and chimneys, and size the system to what your household actually uses. Standard or all-black panels, on tiles, slate or flat roofs.",
+      "size": "3–16 kW",
+      "time": "1–2 days",
+      "cover": "25-year panels",
+      "includes": ["Survey and 3D roof layout", "Panels, rails and an inverter sized to your use", "Scaffolding, wiring and the grid application", "An app that shows what the roof makes"],
+      "image": "/assets/img/kit/sundial/roof.webp",
+      "imageAlt": "Rows of dark solar panels fitted across a slate roof",
+      "sample": true
+    },
+    {
+      "anchor": "batteries",
+      "name": "Home batteries",
+      "summary": "Store the midday surplus and run your evenings on it, with backup power during a cut where your setup allows.",
+      "detail": "A battery moves sunshine from lunchtime to teatime. We size it from your evening use rather than the biggest box on the shelf, and it can be added to panels you already have.",
+      "size": "5–20 kWh",
+      "time": "Half a day",
+      "cover": "10-year battery",
+      "includes": ["Battery fitted indoors or out", "Works with new or existing panels", "A backup circuit for essentials, where possible", "Set to charge on the cheapest hours in winter"],
+      "image": "/assets/img/kit/sundial/battery.webp",
+      "imageAlt": "A white home battery on a utility room wall beside its inverter",
+      "sample": true
+    },
+    {
+      "anchor": "ev-chargers",
+      "name": "EV chargers",
+      "summary": "Smart chargers that fill the car from the roof first, then from the cheapest hours of the grid.",
+      "detail": "Plug in when you get home and let the charger decide: solar surplus during the day, low-rate hours overnight. Tethered or socket, on the house wall or a post by the drive.",
+      "size": "7 kW home",
+      "time": "3–4 hours",
+      "cover": "3-year charger",
+      "includes": ["Charger, cable run and its own protection", "Solar-surplus charging set up", "Load balancing so nothing trips", "App control and charging history"],
+      "image": "/assets/img/kit/sundial/charger.webp",
+      "imageAlt": "An electric car plugged into a wall charger on a house driveway",
+      "sample": true
+    },
+    {
+      "anchor": "business",
+      "name": "Business & farm roofs",
+      "summary": "Larger systems for offices, farms, schools and workshops, planned around your working day so nothing has to stop.",
+      "detail": "Commercial roofs use most of their power in daylight, so they pay back quickly. We handle the structural survey, the grid connection and any out-of-hours work.",
+      "size": "20–250 kW",
+      "time": "From 3 days",
+      "cover": "25-year panels",
+      "includes": ["Structural and electrical survey", "Grid connection application", "Work planned around your opening hours", "Export metering and monthly reports"],
+      "image": "/assets/img/kit/sundial/commercial.webp",
+      "imageAlt": "A long farm building with a large solar array across its roof",
+      "sample": true
+    },
+    {
+      "anchor": "repairs",
+      "name": "Repairs & health checks",
+      "summary": "Cleaning, bird-proofing, inverter swaps and yearly checks, including on systems we didn't fit.",
+      "detail": "If your output has dropped or the app has gone quiet, we'll find out why. Most visits take a morning and end with a written report.",
+      "size": "Any system",
+      "time": "1–3 hours",
+      "cover": "90-day workmanship",
+      "includes": ["Output checked against what the roof should make", "Panel clean and bird mesh", "Inverter and wiring inspection", "A written report with photos"],
+      "image": "/assets/img/kit/sundial/maintenance.webp",
+      "imageAlt": "A soft brush on a pole cleaning wet solar panels",
+      "sample": true
+    },
+    {
+      "anchor": "community",
+      "name": "Community & nature projects",
+      "summary": "Solar for village halls and schools, and ground-mounted arrays that double as wildflower meadows.",
+      "detail": "We help community groups plan, fund and fit their own systems, and lay out field arrays so the ground beneath them can be grazed or left to flower.",
+      "size": "Halls to fields",
+      "time": "Planned with you",
+      "cover": "25-year panels",
+      "includes": ["Feasibility and funding advice", "Help with community grants", "Meadow seeding and grazing plans", "Open days and school visits"],
+      "image": "/assets/img/kit/sundial/meadow.webp",
+      "imageAlt": "Rows of ground-mounted solar panels in a meadow full of wildflowers",
+      "sample": true
+    }
+  ]
+}

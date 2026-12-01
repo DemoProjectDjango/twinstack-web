@@ -1,0 +1,69 @@
+<footer data-designed="claude" class="relative isolate overflow-hidden bg-[#2a1630] text-[#e8dde4]">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500..700&family=Young+Serif&display=swap">
+  <svg viewBox="0 0 400 400" aria-hidden="true" class="pointer-events-none absolute -bottom-48 -right-48 -z-10 size-[36rem] text-[#ffc79e] opacity-[0.12] sm:-bottom-40 sm:-right-32" fill="none" stroke="currentColor">
+    <circle cx="200" cy="200" r="196" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>
+    <circle cx="200" cy="200" r="160" stroke-width="10" pathLength="100" stroke-dasharray="64 100" stroke-linecap="round" transform="rotate(-90 200 200)"/>
+    <circle cx="200" cy="200" r="128" stroke-width="10" pathLength="100" stroke-dasharray="38 100" stroke-linecap="round" transform="rotate(30 200 200)"/>
+    <circle cx="200" cy="200" r="96" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>
+  </svg>
+
+  <div class="mx-auto max-w-7xl px-5 pt-16 sm:px-8 lg:pt-24">
+    <div class="grid gap-x-10 gap-y-14 md:grid-cols-2 lg:grid-cols-12">
+      <div class="md:col-span-2 lg:col-span-5">
+        <div class="flex flex-wrap items-center gap-x-8 gap-y-5">
+          <a href="/" class="relative m-3 grid size-36 shrink-0 place-items-center rounded-full bg-[#fbf5ec] p-5 text-center text-[#2a1630] no-underline transition-transform hover:-rotate-3 sm:size-40">
+            <svg viewBox="0 0 100 100" aria-hidden="true" class="absolute -inset-3 size-[calc(100%+1.5rem)] -rotate-90"><circle cx="50" cy="50" r="48" fill="none" stroke="#fbf5ec" stroke-opacity="0.16" stroke-width="2.6"/><circle cx="50" cy="50" r="48" fill="none" stroke="#ff8fab" stroke-width="2.6" stroke-linecap="round" pathLength="100" stroke-dasharray="72 100"/></svg>
+            {{# if nav.appearance.footer.logoOnLight }}<img src="{{ nav.appearance.footer.logoOnLight }}" alt="{{ site.brand.logoText }}" class="block max-h-16 w-auto max-w-[82%] object-contain">{{ else }}
+            <span class="flex flex-col items-center gap-2">
+              {{# if site.brand.logoMark }}<img src="{{ site.brand.logoMark }}" alt="" width="36" height="36" class="size-9 rounded-full object-cover">{{/ if }}
+              <span class="[font-family:Young_Serif,Georgia,serif] text-[1.05rem] leading-tight">{{ site.brand.logoText }}</span>
+            </span>{{/ if }}
+          </a>
+          <p class="-rotate-3 [font-family:Caveat,cursive] text-[1.9rem] font-semibold leading-none text-[#ffc79e]">Thank you<br>for being here</p>
+        </div>
+        {{# if nav.appearance.footer.showTagline }}{{# if site.footerTagline }}<p class="mt-10 max-w-[30ch] [font-family:Young_Serif,Georgia,serif] text-[1.55rem] leading-snug text-[#fbf5ec]">{{ site.footerTagline }}{{# if site.foundedYear }} <span class="text-[#cdbfc9]">Since {{ site.foundedYear }}.</span>{{/ if }}</p>{{/ if }}{{/ if }}
+        {{# if nav.appearance.footer.showSocial }}{{# if nav.social }}
+        <ul class="mt-8 flex flex-wrap gap-2.5" aria-label="Social media">
+          {{# each nav.social }}
+          <li><a href="{{ url }}" target="_blank" rel="noopener" aria-label="{{ label }}" class="inline-flex size-11 items-center justify-center rounded-full border-2 border-[#fbf5ec]/25 text-[#fbf5ec] no-underline transition hover:-translate-y-0.5 hover:border-[#ffc79e] hover:bg-[#ffc79e] hover:text-[#2a1630]"><svg viewBox="0 0 24 24" aria-hidden="true" class="size-4">{{{ svg }}}</svg></a></li>
+          {{/ each }}
+        </ul>
+        {{/ if }}{{/ if }}
+      </div>
+
+      {{# if nav.appearance.footer.showContact }}{{# if nav.appearance.footer.hasContact }}
+      <div class="lg:col-span-3 lg:pt-4">
+        <p class="[font-family:Caveat,cursive] text-[1.7rem] font-semibold leading-none text-[#ffc79e]">Find us</p>
+        <ul class="mt-5 grid gap-3.5 text-[0.98rem] leading-snug">
+          {{# if site.contact.phone }}<li><a href="tel:{{ site.contact.phone }}" class="inline-flex min-h-11 items-center font-semibold text-[#fbf5ec] no-underline hover:text-[#ffc79e]">{{ site.contact.phone }}</a></li>{{/ if }}
+          {{# if site.contact.email }}<li><a href="mailto:{{ site.contact.email }}" class="inline-flex min-h-11 items-center break-all font-semibold text-[#fbf5ec] underline decoration-[#fbf5ec]/30 decoration-2 underline-offset-4 hover:text-[#ffc79e] hover:decoration-[#ffc79e]">{{ site.contact.email }}</a></li>{{/ if }}
+          {{# if site.contact.whatsappUrl }}<li><a href="{{ site.contact.whatsappUrl }}" class="inline-flex min-h-11 items-center text-[#fbf5ec] no-underline hover:text-[#ffc79e]">WhatsApp {{ site.contact.whatsapp }}</a></li>{{/ if }}
+          {{# if site.contact.address }}<li class="max-w-[26ch]">{{ site.contact.address }}</li>{{/ if }}
+          {{# if site.contact.hours }}<li class="max-w-[26ch]">{{ site.contact.hours }}</li>{{/ if }}
+        </ul>
+      </div>
+      {{/ if }}{{/ if }}
+
+      <div class="flex flex-wrap gap-x-14 gap-y-10 lg:col-span-4 lg:justify-end lg:pt-4">
+        {{# each nav.footer }}
+        <div class="min-w-40">
+          <p class="[font-family:Caveat,cursive] text-[1.7rem] font-semibold leading-none text-[#ffc79e]">{{ title }}</p>
+          <ul class="mt-4 grid">
+            {{# each links }}
+            <li><a href="{{ url }}"{{# if external }} target="_blank" rel="noopener"{{/ if }} class="group/l inline-flex min-h-11 items-center gap-3 text-[1rem] font-medium text-[#fbf5ec] no-underline hover:text-[#ffc79e]"><span aria-hidden="true" class="h-0.5 w-3 rounded-full bg-[#fbf5ec]/30 transition-all group-hover/l:w-5 group-hover/l:bg-[#ffc79e]"></span>{{ label }}</a></li>
+            {{/ each }}
+          </ul>
+        </div>
+        {{/ each }}
+      </div>
+    </div>
+
+    <div class="mt-16 flex flex-col gap-3 border-t-2 border-dotted border-[#fbf5ec]/20 py-6 text-[0.85rem] text-[#cdbfc9] sm:flex-row sm:items-center sm:justify-between">
+      <p>© {{ site.year }} {{# if nav.appearance.footer.copyright }}{{ nav.appearance.footer.copyright }}{{ else }}{{ site.name }}. All rights reserved.{{/ if }}</p>
+      <ul class="flex flex-wrap items-center gap-x-6">
+        {{# each nav.legal }}<li><a href="{{ url }}" class="inline-flex min-h-11 items-center text-[#cdbfc9] no-underline hover:text-[#fbf5ec]">{{ label }}</a></li>{{/ each }}
+        <li><a href="#main" class="inline-flex min-h-11 items-center gap-2 font-semibold text-[#fbf5ec] no-underline hover:text-[#ffc79e]">Back to top <span aria-hidden="true">↑</span></a></li>
+      </ul>
+    </div>
+  </div>
+</footer>

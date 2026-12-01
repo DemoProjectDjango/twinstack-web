@@ -1,0 +1,9 @@
+{
+  "_comment": "Other ways to give, on Donate. Each one points people to Contact for the details.",
+  "items": [
+    { "title": "Bank transfer", "text": "Give without any fees. Ask us for our bank details and a reference, and we'll thank you by name." },
+    { "title": "By post", "text": "Send a cheque with a note, and tell us if you'd like it to go to a particular appeal." },
+    { "title": "Through your work", "text": "Many employers match what staff raise or give through payroll. Ask yours, and we'll send the paperwork." },
+    { "title": "In your will", "text": "A gift in your will keeps the lunch club cooking for years. We're glad to talk it through, with no obligation." }
+  ]
+}

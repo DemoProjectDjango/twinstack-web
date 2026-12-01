@@ -1,0 +1,23 @@
+{
+  "_comment": "Ways to book the restaurant for a group, shown on Private dining.",
+  "items": [
+    {
+      "title": "The arch table",
+      "guests": "Up to 14 guests",
+      "summary": "A long table in its own alcove, with a feasting menu served family style.",
+      "sample": true
+    },
+    {
+      "title": "The whole room",
+      "guests": "Up to 40 seated, 60 standing",
+      "summary": "Every table is yours for the evening, with a menu planned with the chef.",
+      "sample": true
+    },
+    {
+      "title": "Long lunch",
+      "guests": "Up to 24 guests",
+      "summary": "Weekend lunches for celebrations, with the oven going and no rush to leave.",
+      "sample": true
+    }
+  ]
+}

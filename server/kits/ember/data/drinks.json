@@ -1,0 +1,29 @@
+{
+  "_comment": "A few drinks to show on the menu page. price is shown as written.",
+  "items": [
+    {
+      "name": "House red",
+      "detail": "Light, chilled, from a small grower",
+      "price": "8 / 34",
+      "sample": true
+    },
+    {
+      "name": "Skin-contact white",
+      "detail": "Apricot, black tea, a little grip",
+      "price": "9 / 38",
+      "sample": true
+    },
+    {
+      "name": "Smoked rosemary spritz",
+      "detail": "Vermouth, soda, orange",
+      "price": "10",
+      "sample": true
+    },
+    {
+      "name": "Ginger and lime shrub",
+      "detail": "Alcohol free",
+      "price": "5",
+      "sample": true
+    }
+  ]
+}

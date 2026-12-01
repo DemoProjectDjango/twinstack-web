@@ -1,0 +1,71 @@
+<header data-designed="claude" data-scrolled="false" class="site-header group/hdr sticky top-0 z-50 border-b border-[#0f1d17]/10 bg-white text-[#0f1d17] transition-shadow duration-300 data-[scrolled=true]:shadow-[0_14px_30px_-22px_rgb(15_29_23/0.55)]">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Geist+Mono:wght@400..600&display=swap">
+  <div class="mx-auto flex h-16 max-w-7xl items-center gap-4 px-5 sm:px-8 lg:h-[4.75rem]">
+    <a href="/" class="group/logo flex min-h-11 shrink-0 items-center gap-2.5 text-[#0f1d17] no-underline">
+      {{# if nav.appearance.header.logoOnLight }}<img src="{{ nav.appearance.header.logoOnLight }}" alt="{{ site.brand.logoText }}" class="block h-9 w-auto max-w-52 object-contain">{{ else }}
+      {{# if site.brand.logoMark }}<img src="{{ site.brand.logoMark }}" alt="" width="32" height="32" class="size-8 rounded-[0.55rem] object-cover">{{ else }}<span aria-hidden="true" class="grid size-8 place-items-center rounded-[0.55rem] bg-[#ffc93c]"><svg viewBox="0 0 28 16" class="w-6" fill="none"><path d="M1 14.5h26" stroke="#0f1d17" stroke-width="1.6"/><path d="M4 14.5a10 10 0 0 1 20 0" stroke="#0f1d17" stroke-width="1.6" stroke-dasharray="2 2.4"/><circle cx="14" cy="4.5" r="3.2" fill="#0f1d17"/></svg></span>{{/ if }}
+      <span class="[font-family:Archivo,Geist,sans-serif] [font-stretch:80%] text-[1.32rem] font-extrabold leading-none tracking-[-0.01em]">{{ site.brand.logoText }}</span>{{/ if }}
+    </a>
+
+    <button type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"
+            class="group/t ml-auto inline-flex min-h-11 items-center gap-2.5 rounded-[0.6rem] border border-[#0f1d17]/15 bg-white px-3.5 text-[0.88rem] font-semibold text-[#0f1d17] transition-colors aria-expanded:border-[#ffc93c] aria-expanded:bg-[#ffc93c] lg:hidden">
+      <span aria-hidden="true" class="group-aria-expanded/t:hidden">Menu</span>
+      <span aria-hidden="true" class="hidden group-aria-expanded/t:inline">Close</span>
+      <span aria-hidden="true" class="flex h-3.5 items-end gap-[3px] group-aria-expanded/t:hidden"><span class="h-1.5 w-[3px] rounded-full bg-current"></span><span class="h-3.5 w-[3px] rounded-full bg-current"></span><span class="h-2.5 w-[3px] rounded-full bg-current"></span></span>
+      <svg aria-hidden="true" viewBox="0 0 14 14" class="hidden size-3.5 group-aria-expanded/t:block" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l10 10M12 2 2 12"/></svg>
+    </button>
+
+    <nav id="primary-nav" data-open="false" aria-label="Primary"
+         class="lg:ml-auto max-lg:absolute max-lg:inset-x-0 max-lg:top-full max-lg:max-h-[calc(100dvh-4rem)] max-lg:overflow-y-auto max-lg:border-t max-lg:border-[#0f1d17]/15 max-lg:bg-[#ffc93c] max-lg:px-5 max-lg:pb-10 max-lg:pt-2 max-lg:shadow-[0_30px_50px_-25px_rgb(15_29_23/0.55)] max-lg:data-[open=false]:hidden sm:max-lg:px-8">
+      <ul class="flex items-center gap-0.5 max-lg:flex-col max-lg:items-stretch xl:gap-1">
+        {{# each nav.header.items }}
+        <li class="group relative">
+          {{# if url }}<a href="{{ url }}"{{{ ariaCurrent }}}{{ else }}<button type="button" aria-haspopup="true"{{/ if }}
+             class="relative flex w-full items-center gap-2 whitespace-nowrap rounded-[0.5rem] px-2.5 py-2 text-[0.9rem] font-medium text-[#33413a] no-underline transition-colors hover:bg-[#fff6da] hover:text-[#0f1d17] aria-[current=page]:font-semibold aria-[current=page]:text-[#0f1d17] before:hidden before:size-1.5 before:shrink-0 before:rounded-full before:bg-[#ffc93c] before:shadow-[0_0_0_3px_rgb(255_201_60/0.4)] lg:aria-[current=page]:before:block xl:px-3 xl:text-[0.95rem]
+                    max-lg:min-h-[3.75rem] max-lg:gap-4 max-lg:rounded-none max-lg:border-b max-lg:border-[#0f1d17]/15 max-lg:px-0 max-lg:py-3 max-lg:[font-family:Archivo,Geist,sans-serif] max-lg:[font-stretch:75%] max-lg:text-[2rem] max-lg:font-extrabold max-lg:leading-none max-lg:text-[#0f1d17] max-lg:hover:bg-transparent">
+            <span aria-hidden="true" class="w-9 shrink-0 rounded-[0.35rem] py-1 text-center [font-family:Geist_Mono,ui-monospace,monospace] text-[0.7rem] font-medium tracking-normal text-[#0f1d17]/70 group-has-[[aria-current=page]]:bg-[#0f1d17] group-has-[[aria-current=page]]:text-[#ffc93c] lg:hidden">{{ @padded }}</span>
+            <span>{{ label }}</span>
+            {{# if hasChildren }}<svg viewBox="0 0 10 6" aria-hidden="true" class="size-2.5 opacity-60 transition-transform group-hover:rotate-180 max-lg:hidden"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>{{/ if }}
+          {{# if url }}</a>{{ else }}</button>{{/ if }}
+          {{# if hasChildren }}
+          <ul class="lg:invisible lg:absolute lg:left-0 lg:top-full lg:z-50 lg:mt-2 lg:min-w-72 lg:rounded-[0.9rem] lg:border lg:border-[#0f1d17]/10 lg:bg-white lg:p-2 lg:opacity-0 lg:shadow-[0_24px_50px_-24px_rgb(15_29_23/0.45)] lg:transition lg:duration-150
+                     lg:group-hover:visible lg:group-hover:opacity-100 lg:group-focus-within:visible lg:group-focus-within:opacity-100
+                     max-lg:border-b max-lg:border-[#0f1d17]/15 max-lg:py-2 max-lg:pl-12">
+            {{# each children }}
+            <li>
+              <a href="{{ url }}" class="block rounded-[0.6rem] px-3 py-2.5 text-[0.92rem] font-semibold text-[#0f1d17] no-underline transition-colors hover:bg-[#fff6da] max-lg:px-0 max-lg:text-lg max-lg:hover:bg-transparent">
+                {{ label }}
+                {{# if description }}<span class="mt-0.5 block text-[0.8rem] font-normal text-[#4d5a53] max-lg:hidden">{{ description }}</span>{{/ if }}
+              </a>
+            </li>
+            {{/ each }}
+          </ul>
+          {{/ if }}
+        </li>
+        {{/ each }}
+        {{# if site.contact.phone }}
+        <li class="hidden xl:ml-2 xl:block">
+          <a href="tel:{{ site.contact.phone }}" class="inline-flex min-h-11 items-center gap-2 whitespace-nowrap px-2 [font-family:Geist_Mono,ui-monospace,monospace] text-[0.8rem] font-medium text-[#0f1d17] no-underline transition-colors hover:text-brand">
+            <svg viewBox="0 0 16 16" aria-hidden="true" class="size-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3.5 1.5h2.2l1.1 3.3-1.6 1.1a8.5 8.5 0 0 0 4.9 4.9l1.1-1.6 3.3 1.1v2.2a1.5 1.5 0 0 1-1.6 1.5A12.5 12.5 0 0 1 2 3.1 1.5 1.5 0 0 1 3.5 1.5z"/></svg>{{ site.contact.phone }}
+          </a>
+        </li>
+        {{/ if }}
+        {{# if nav.header.cta }}
+        <li class="max-lg:mt-7 lg:ml-2 xl:ml-2">
+          <a href="{{ nav.header.cta.url }}"
+             class="group/cta inline-flex min-h-11 items-center justify-center gap-2.5 whitespace-nowrap rounded-[0.6rem] bg-brand px-4 text-[0.9rem] font-semibold text-white no-underline shadow-[0_10px_20px_-12px_rgb(15_29_23/0.7)] transition hover:brightness-110 max-lg:min-h-14 max-lg:w-full max-lg:bg-[#0f1d17] max-lg:text-base xl:px-5">
+            <span aria-hidden="true" class="size-2 rounded-full bg-[#ffc93c] shadow-[0_0_0_3px_rgb(255_201_60/0.3)] transition-shadow group-hover/cta:shadow-[0_0_0_5px_rgb(255_201_60/0.35)]"></span>{{ nav.header.cta.label }}
+          </a>
+        </li>
+        {{/ if }}
+      </ul>
+      {{# if nav.appearance.footer.hasContact }}
+      <div class="mt-8 grid gap-1.5 [font-family:Geist_Mono,ui-monospace,monospace] text-[0.8rem] text-[#0f1d17]/80 lg:hidden">
+        {{# if site.contact.hours }}<p>{{ site.contact.hours }}</p>{{/ if }}
+        {{# if site.contact.phone }}<a href="tel:{{ site.contact.phone }}" class="w-fit py-1 font-semibold text-[#0f1d17] no-underline">{{ site.contact.phone }}</a>{{/ if }}
+        {{# if site.contact.email }}<a href="mailto:{{ site.contact.email }}" class="w-fit break-all py-1 text-[#0f1d17] no-underline">{{ site.contact.email }}</a>{{/ if }}
+      </div>
+      {{/ if }}
+    </nav>
+  </div>
+</header>

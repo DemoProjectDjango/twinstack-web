@@ -1,0 +1,10 @@
+{
+  "_comment": "The headline numbers from your last annual review. Replace them with your own.",
+  "year": "2025",
+  "items": [
+    { "value": "38", "label": "local partner organisations", "sample": true },
+    { "value": "1.2m", "label": "people reached last year", "sample": true },
+    { "value": "86%", "label": "of every gift spent on programmes", "sample": true },
+    { "value": "15", "label": "years of continuous funding", "sample": true }
+  ]
+}

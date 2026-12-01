@@ -1,0 +1,13 @@
+{
+  "_comment": "The words on your featured appeal's own page (/winter-appeal.html). Its title and figures come from the first appeal in appeals.json.",
+  "intro": "Last winter we met neighbours choosing between heating and eating. This appeal pays for warm meals, warm packs and help with heating bills until spring.",
+  "storyTitle": "Why this winter matters",
+  "story1": "Every winter our lunch club fills up. People come for a hot meal, and often because their homes are too cold to sit in all day.",
+  "story2": "The appeal does three things. It keeps the lunch club open two days a week, delivers warm packs to people who can't get out, and pays small heating top-ups for households in real trouble.",
+  "story3": "Every pound raised goes to one of those three things. When the target is met, we'll tell you exactly what it paid for.",
+  "quote": "The top-up meant we could put the heating on for the first time since October.",
+  "quoteBy": "A family helped last winter",
+  "buysTitle": "What your gift does",
+  "updatesTitle": "News from the appeal",
+  "closingTitle": "Help us reach the target before the cold sets in."
+}

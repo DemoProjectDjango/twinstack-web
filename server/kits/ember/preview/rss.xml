@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Ember &amp; Oak Blog</title>
+  <link>https://example.com</link>
+  <description>A small wood-fired kitchen cooking what the season brings, with natural wine and a seat for everyone.</description>
+  <language>en</language>
+  <atom:link href="https://example.com/rss.xml" rel="self" type="application/rss+xml"/>
+
+</channel>
+</rss>

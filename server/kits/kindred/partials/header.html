@@ -1,0 +1,64 @@
+<header data-designed="claude" class="sticky top-0 z-50 bg-[#fbf5ec] text-[#2a1630]">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500..700&family=Young+Serif&display=swap">
+  <div class="relative mx-auto flex h-[4.5rem] max-w-7xl items-center gap-4 px-5 sm:px-8 lg:h-20">
+    <a href="/" class="group/logo flex min-h-11 min-w-0 items-center gap-3 text-[#2a1630] no-underline">
+      {{# if nav.appearance.header.logoOnLight }}<img src="{{ nav.appearance.header.logoOnLight }}" alt="{{ site.brand.logoText }}" class="block h-10 w-auto max-w-52 object-contain">{{ else }}
+      {{# if site.brand.logoMark }}<span class="relative grid size-11 shrink-0 place-items-center">
+        <svg viewBox="0 0 44 44" aria-hidden="true" class="absolute inset-0 size-full -rotate-90 transition-transform duration-500 group-hover/logo:rotate-[30deg]"><circle cx="22" cy="22" r="20.5" fill="none" stroke="#2a1630" stroke-opacity="0.12" stroke-width="2.5"/><circle cx="22" cy="22" r="20.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" pathLength="100" stroke-dasharray="72 100" class="text-brand"/></svg>
+        <img src="{{ site.brand.logoMark }}" alt="" width="28" height="28" class="size-7 rounded-full object-cover">
+      </span>{{/ if }}
+      <span class="min-w-0 [font-family:Young_Serif,Georgia,serif] text-[1.12rem] leading-[1.1] tracking-[-0.01em] sm:text-[1.3rem]">{{ site.brand.logoText }}</span>{{/ if }}
+    </a>
+
+    <button type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"
+            class="group/t ml-auto inline-flex min-h-11 shrink-0 items-center gap-2.5 rounded-full border-2 border-[#2a1630] px-4 text-sm font-semibold text-[#2a1630] transition-colors aria-expanded:bg-[#2a1630] aria-expanded:text-[#fbf5ec] lg:hidden">
+      <span aria-hidden="true" class="group-aria-expanded/t:hidden">Menu</span>
+      <span aria-hidden="true" class="hidden group-aria-expanded/t:inline">Close</span>
+      <svg viewBox="0 0 20 20" aria-hidden="true" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M3 6.5c4-1 10-1 14 0" class="origin-center transition-transform duration-300 group-aria-expanded/t:translate-y-[3.5px] group-aria-expanded/t:rotate-45"/>
+        <path d="M3 13.5c4 1 10 1 14 0" class="origin-center transition-transform duration-300 group-aria-expanded/t:-translate-y-[3.5px] group-aria-expanded/t:-rotate-45"/>
+      </svg>
+    </button>
+
+    <nav id="primary-nav" data-open="false" aria-label="Primary"
+         class="lg:ml-auto lg:flex lg:items-center lg:gap-4 xl:gap-6
+                max-lg:absolute max-lg:inset-x-0 max-lg:top-full max-lg:max-h-[calc(100dvh-4.5rem)] max-lg:overflow-y-auto max-lg:border-b-2 max-lg:border-[#2a1630] max-lg:bg-[#fbf5ec] max-lg:px-5 max-lg:pb-8 max-lg:pt-3 max-lg:shadow-[0_24px_40px_-24px_rgb(42_22_48/0.45)] sm:max-lg:px-8 max-lg:data-[open=false]:hidden">
+      <ul class="flex max-lg:flex-col lg:items-center lg:gap-1 xl:gap-2">
+        {{# each nav.header.items }}
+        <li class="group relative max-lg:border-b-2 max-lg:border-dotted max-lg:border-[#2a1630]/20">
+          {{# if url }}<a href="{{ url }}"{{{ ariaCurrent }}}{{ else }}<button type="button" aria-haspopup="true"{{/ if }}
+             class="relative flex w-full items-center justify-between gap-2 whitespace-nowrap px-3.5 text-[0.95rem] font-medium text-[#2a1630] no-underline transition-colors hover:text-brand lg:min-h-11
+                    lg:after:pointer-events-none lg:after:absolute lg:after:-inset-x-0.5 lg:after:inset-y-1 lg:after:-rotate-3 lg:after:rounded-[50%] lg:after:border-2 lg:after:border-brand lg:after:opacity-0 lg:after:transition-opacity lg:hover:after:opacity-30 lg:aria-[current=page]:after:opacity-100
+                    max-lg:min-h-16 max-lg:px-1 max-lg:[font-family:Young_Serif,Georgia,serif] max-lg:text-[1.7rem] max-lg:aria-[current=page]:text-brand">
+            <span>{{ label }}</span>
+            {{# if hasChildren }}<svg viewBox="0 0 10 6" aria-hidden="true" class="size-2.5 shrink-0 opacity-60 transition-transform group-hover:rotate-180 max-lg:hidden"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>{{ else }}<span aria-hidden="true" class="[font-family:Caveat,cursive] text-3xl leading-none text-brand lg:hidden">→</span>{{/ if }}
+          {{# if url }}</a>{{ else }}</button>{{/ if }}
+          {{# if hasChildren }}
+          <ul class="max-lg:pb-4 lg:invisible lg:absolute lg:left-1/2 lg:top-full lg:z-50 lg:w-72 lg:-translate-x-1/2 lg:rounded-3xl lg:border-2 lg:border-[#2a1630] lg:bg-[#fbf5ec] lg:p-2 lg:opacity-0 lg:shadow-[5px_5px_0_#2a1630] lg:transition lg:duration-150
+                     lg:group-hover:visible lg:group-hover:opacity-100 lg:group-focus-within:visible lg:group-focus-within:opacity-100">
+            {{# each children }}
+            <li>
+              <a href="{{ url }}" class="block rounded-2xl px-4 py-3 text-[0.95rem] font-semibold text-[#2a1630] no-underline transition-colors hover:bg-[#f7dfe0] max-lg:px-1 max-lg:py-2.5 max-lg:text-lg max-lg:font-medium">
+                {{ label }}
+                {{# if description }}<span class="mt-0.5 block text-sm font-normal text-[#5f4b5e] max-lg:hidden">{{ description }}</span>{{/ if }}
+              </a>
+            </li>
+            {{/ each }}
+          </ul>
+          {{/ if }}
+        </li>
+        {{/ each }}
+      </ul>
+      {{# if nav.header.cta }}
+      <a href="{{ nav.header.cta.url }}" class="group/cta inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full border-2 border-[#2a1630] bg-brand px-6 text-[0.95rem] font-semibold text-white no-underline shadow-[3px_3px_0_#2a1630] transition hover:-translate-x-px hover:-translate-y-px hover:shadow-[5px_5px_0_#2a1630] max-lg:mt-7 max-lg:flex max-lg:min-h-14 max-lg:w-full max-lg:text-lg">
+        <svg viewBox="0 0 20 20" aria-hidden="true" class="size-4 shrink-0 transition-transform group-hover/cta:scale-110" fill="currentColor"><path d="M10 17.5s-6.8-4.1-6.8-9A3.7 3.7 0 0 1 10 6.1a3.7 3.7 0 0 1 6.8 2.4c0 4.9-6.8 9-6.8 9z"/></svg>
+        {{ nav.header.cta.label }}
+      </a>
+      {{/ if }}
+    </nav>
+  </div>
+  <svg aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-full h-[7px] w-full">
+    <defs><pattern id="kindred-scallop" width="22" height="7" patternUnits="userSpaceOnUse"><path d="M0 0h22a14 14 0 0 1-22 0z" fill="#fbf5ec"/><path d="M22 0.5a14 14 0 0 1-22 0" fill="none" stroke="#2a1630" stroke-opacity="0.22" stroke-width="1.25"/></pattern></defs>
+    <rect width="100%" height="7" fill="url(#kindred-scallop)"/>
+  </svg>
+</header>

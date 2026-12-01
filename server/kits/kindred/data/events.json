@@ -1,0 +1,9 @@
+{
+  "_comment": "Your coming events, soonest first, on the homepage and Events. day and month show on the calendar page; four fit best.",
+  "items": [
+    { "day": "12", "month": "Dec", "weekday": "Saturday", "time": "10am to 2pm", "kind": "Bake sale", "title": "Christmas bake sale and raffle", "place": "St Mark's church hall", "summary": "Mince pies, cakes and a raffle with prizes from local shops. Every penny goes to the winter appeal.", "sample": true },
+    { "day": "9", "month": "Jan", "weekday": "Saturday", "time": "7pm", "kind": "Quiz night", "title": "New Year quiz night", "place": "The back room at the Railway Arms", "summary": "Teams of up to six, £5 a head, and a round about our own streets. Tell us you're coming so we can set the tables.", "sample": true },
+    { "day": "21", "month": "Feb", "weekday": "Sunday", "time": "9.30am start", "kind": "Sponsored walk", "title": "Sponsored 10k walk", "place": "Meet at the park bandstand", "summary": "A flat, friendly route along the river. Walk it, jog it or push a buggy round it, and ask friends to sponsor you.", "sample": true },
+    { "day": "20", "month": "Mar", "weekday": "Saturday", "time": "11am to 3pm", "kind": "Get together", "title": "Spring clean and picnic", "place": "The community garden", "summary": "Bring gloves and we'll bring lunch: a morning tidying the garden, then food for everyone who helped.", "sample": true }
+  ]
+}

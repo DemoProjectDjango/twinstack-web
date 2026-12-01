@@ -1,0 +1,60 @@
+<footer data-designed="claude" class="relative isolate overflow-hidden border-t border-[#0b1a24]/15 bg-[#eaf0ee] text-[#33444f]">
+  <svg viewBox="0 0 1000 1000" aria-hidden="true" class="pointer-events-none absolute -right-64 -top-40 -z-10 size-[44rem] text-[#0b1a24] opacity-[0.07] sm:-right-40" fill="none" stroke="currentColor" stroke-width="1.5">
+    <circle cx="500" cy="500" r="460"/><ellipse cx="500" cy="500" rx="119" ry="460"/><ellipse cx="500" cy="500" rx="230" ry="460"/><ellipse cx="500" cy="500" rx="325" ry="460"/><ellipse cx="500" cy="500" rx="398" ry="460"/><path d="M500 40v920M40 500h920M56 381h888M56 619h888M102 270h796M102 730h796M175 175h650M175 825h650"/>
+  </svg>
+  <div class="relative mx-auto max-w-7xl px-5 sm:px-8">
+    <div aria-hidden="true" class="absolute inset-y-0 left-5 w-px bg-brand/60 sm:left-8"></div>
+    <div class="grid gap-x-10 gap-y-12 pb-14 pl-6 pt-16 sm:pl-12 md:grid-cols-2 lg:grid-cols-12 lg:pt-20">
+      <div class="relative lg:col-span-5">
+        <span aria-hidden="true" class="absolute -left-6 top-3 size-2.5 -translate-x-1/2 rounded-full border-2 border-brand bg-[#eaf0ee] sm:-left-12"></span>
+        <a href="/" class="inline-flex min-h-11 items-center gap-3 text-[#0b1a24] no-underline">
+          {{# if nav.appearance.footer.logoOnLight }}<img src="{{ nav.appearance.footer.logoOnLight }}" alt="{{ site.brand.logoText }}" class="block h-10 w-auto max-w-56 object-contain">{{ else }}
+          {{# if site.brand.logoMark }}<img src="{{ site.brand.logoMark }}" alt="" width="32" height="32" class="size-8 rounded-full object-cover">{{ else }}<svg viewBox="0 0 32 32" aria-hidden="true" class="size-8 text-brand" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="16" cy="16" r="14"/><ellipse cx="16" cy="16" rx="6" ry="14"/><path d="M2 16h28"/></svg>{{/ if }}
+          <span class="[font-family:Bricolage_Grotesque,Geist,sans-serif] text-2xl font-bold leading-none tracking-[-0.02em]">{{ site.brand.logoText }}</span>{{/ if }}
+        </a>
+        {{# if nav.appearance.footer.showTagline }}{{# if site.footerTagline }}<p class="mt-6 max-w-[38ch] [font-family:Bricolage_Grotesque,Geist,sans-serif] text-xl font-medium leading-snug tracking-[-0.01em] text-[#0b1a24]">{{ site.footerTagline }}{{# if site.foundedYear }} <span class="text-[#4b5b66]">Since {{ site.foundedYear }}.</span>{{/ if }}</p>{{/ if }}{{/ if }}
+        {{# if nav.appearance.footer.showSocial }}{{# if nav.social }}
+        <ul class="mt-8 flex flex-wrap" aria-label="Social media">
+          {{# each nav.social }}
+          <li class="-ml-px first:ml-0"><a href="{{ url }}" target="_blank" rel="noopener" aria-label="{{ label }}" class="inline-flex size-11 items-center justify-center border border-[#0b1a24]/20 text-[#0b1a24] no-underline transition-colors hover:border-brand hover:bg-brand hover:text-white"><svg viewBox="0 0 24 24" aria-hidden="true" class="size-4">{{{ svg }}}</svg></a></li>
+          {{/ each }}
+        </ul>
+        {{/ if }}{{/ if }}
+      </div>
+
+      {{# if nav.appearance.footer.showContact }}{{# if nav.appearance.footer.hasContact }}
+      <div class="lg:col-span-3">
+        <p class="text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-brand">Contact</p>
+        <ul class="mt-5 grid gap-3 text-[0.95rem]">
+          {{# if site.contact.email }}<li><a href="mailto:{{ site.contact.email }}" class="break-all font-semibold text-[#0b1a24] underline decoration-[#0b1a24]/25 underline-offset-4 hover:decoration-brand">{{ site.contact.email }}</a></li>{{/ if }}
+          {{# if site.contact.phone }}<li><a href="tel:{{ site.contact.phone }}" class="font-semibold text-[#0b1a24] no-underline hover:text-brand">{{ site.contact.phone }}</a></li>{{/ if }}
+          {{# if site.contact.whatsappUrl }}<li><a href="{{ site.contact.whatsappUrl }}" class="text-[#0b1a24] no-underline hover:text-brand">WhatsApp {{ site.contact.whatsapp }}</a></li>{{/ if }}
+          {{# if site.contact.address }}<li class="leading-snug">{{ site.contact.address }}</li>{{/ if }}
+          {{# if site.contact.hours }}<li class="leading-snug">{{ site.contact.hours }}</li>{{/ if }}
+        </ul>
+      </div>
+      {{/ if }}{{/ if }}
+
+      <div class="flex flex-wrap gap-x-12 gap-y-10 lg:col-span-4 lg:justify-end">
+        {{# each nav.footer }}
+        <div class="min-w-36">
+          <p class="text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-brand">{{ title }}</p>
+          <ul class="mt-4 border-t border-[#0b1a24]/15">
+            {{# each links }}
+            <li class="border-b border-[#0b1a24]/15"><a href="{{ url }}"{{# if external }} target="_blank" rel="noopener"{{/ if }} class="group/l flex min-h-11 items-center justify-between gap-6 text-[0.95rem] font-medium text-[#0b1a24] no-underline hover:text-brand">{{ label }}<span aria-hidden="true" class="text-[#0b1a24]/30 transition-transform group-hover/l:translate-x-1 group-hover/l:text-brand">→</span></a></li>
+            {{/ each }}
+          </ul>
+        </div>
+        {{/ each }}
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-4 border-t border-[#0b1a24]/15 py-6 pl-6 text-[0.78rem] sm:flex-row sm:items-center sm:justify-between sm:pl-12">
+      <p>© {{ site.year }} {{# if nav.appearance.footer.copyright }}{{ nav.appearance.footer.copyright }}{{ else }}{{ site.name }}. All rights reserved.{{/ if }}</p>
+      <ul class="flex flex-wrap items-center gap-x-6 gap-y-2">
+        {{# each nav.legal }}<li><a href="{{ url }}" class="text-[#33444f] no-underline hover:text-[#0b1a24]">{{ label }}</a></li>{{/ each }}
+        <li><a href="#main" class="inline-flex min-h-11 items-center gap-2 font-semibold uppercase tracking-[0.18em] text-[#0b1a24] no-underline hover:text-brand"><span aria-hidden="true">↑</span> Back to top</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>

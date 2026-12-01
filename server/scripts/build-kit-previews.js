@@ -12,7 +12,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { withDescription } from "../src/kit-text.js";
-import { copyKitFiles } from "../src/kit-files.js";
+import { copyKitFiles, kitAccent, kitButton, writeAccent } from "../src/kit-files.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const KITS_DIR = path.resolve(here, "../kits");
@@ -181,6 +181,11 @@ async function buildKit(name) {
     const navFile = path.join(work, "content/data/navigation.json");
     const nav = JSON.parse(await fs.readFile(navFile, "utf8"));
     nav.header.items = kit.pages.filter((p) => p.menu).map((p) => ({ label: p.title, url: p.url }));
+    // The kit's own button and accent colour, as a new site from it starts (setup-build.js's applyKitLook).
+    const button = kitButton(kit);
+    if (button) nav.header.cta = button;
+    const accent = kitAccent(kit);
+    if (accent) await writeAccent(work, accent);
     nav.footer = (nav.footer ?? []).map((column) => ({ ...column, links: (column.links ?? []).filter((l) => l.url !== "/rss.xml") }));
     await fs.writeFile(navFile, JSON.stringify(nav, null, 2));
 

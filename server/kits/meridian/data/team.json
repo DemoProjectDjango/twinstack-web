@@ -1,0 +1,9 @@
+{
+  "_comment": "Your staff and trustees.",
+  "items": [
+    { "name": "Amara Okello", "role": "Executive Director", "sample": true },
+    { "name": "Farhana Rahman", "role": "Head of Programmes", "sample": true },
+    { "name": "David Mensah", "role": "Finance and Audit", "sample": true },
+    { "name": "Clare Whitfield", "role": "Chair of Trustees", "sample": true }
+  ]
+}

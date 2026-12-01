@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { StarterKit } from "@/lib/setup";
 
 /** Where a template's sample site is served (server/kits/<id>/preview/, built by `npm --prefix server run kits:build`). */
@@ -9,7 +9,153 @@ const previewUrl = (kit: StarterKit) => `/api/kit-preview/${kit.id}/`;
 const ALL = "All";
 // How long "Use a template" shows it's opening before the gallery comes in.
 const OPENING_MS = 450;
-const reducedMotion = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reducedMotion = () =>
+  typeof window !== "undefined" &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// A drag shorter than this (px) is still a click on the chip under the pointer.
+const DRAG_PX = 5;
+
+/**
+ * One row of chips that scrolls sideways without a scrollbar: ‹ › buttons at either end (each shown
+ * only while there's more that way) and the row can be dragged with the mouse. Touch keeps the
+ * browser's own swipe; wheel and keyboard focus still scroll it.
+ */
+function ChipScroller({
+  label,
+  children,
+}: {
+  label: string;
+  children: ReactNode;
+}) {
+  const row = useRef<HTMLDivElement>(null);
+  const [edges, setEdges] = useState({ left: false, right: false });
+  const drag = useRef<{ x: number; scroll: number; moved: boolean } | null>(
+    null,
+  );
+  const [dragging, setDragging] = useState(false);
+
+  useEffect(() => {
+    const el = row.current;
+    if (!el) return;
+    const update = () =>
+      setEdges({
+        left: el.scrollLeft > 1,
+        right: el.scrollLeft + el.clientWidth < el.scrollWidth - 1,
+      });
+    update();
+    el.addEventListener("scroll", update, { passive: true });
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    for (const child of el.children) observer.observe(child);
+    return () => {
+      el.removeEventListener("scroll", update);
+      observer.disconnect();
+    };
+  }, [children]);
+
+  const page = (direction: 1 | -1) => {
+    const el = row.current;
+    if (el)
+      el.scrollBy({
+        left: direction * el.clientWidth * 0.7,
+        behavior: reducedMotion() ? "auto" : "smooth",
+      });
+  };
+
+  const arrow = (direction: 1 | -1) => {
+    const shown = direction === -1 ? edges.left : edges.right;
+    return (
+      <button
+        type="button"
+        tabIndex={-1}
+        aria-hidden={!shown}
+        aria-label={
+          direction === -1
+            ? "Scroll categories left"
+            : "Scroll categories right"
+        }
+        onClick={() => page(direction)}
+        className={`absolute top-1/2 z-10 flex size-8 -translate-y-1/2 items-center justify-center rounded-full border border-zinc-300 bg-background text-zinc-700 shadow-sm transition hover:border-zinc-500 dark:border-zinc-600 dark:text-zinc-200 cursor-pointer ${
+          direction === -1 ? "left-0" : "right-0"
+        } ${shown ? "opacity-100" : "pointer-events-none opacity-0"}`}
+      >
+        <svg
+          viewBox="0 0 16 16"
+          className="size-4"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.75"
+          aria-hidden="true"
+        >
+          <path
+            d={direction === -1 ? "M10 3L5 8l5 5" : "M6 3l5 5-5 5"}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </button>
+    );
+  };
+
+  return (
+    <div className="relative mt-3">
+      {arrow(-1)}
+      <div
+        ref={row}
+        role="group"
+        aria-label={label}
+        className={`flex gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden select-none ${dragging ? "cursor-grabbing" : "cursor-grab"}`}
+        style={{
+          // The chips fade out under the arrows instead of being cut off sharply.
+          maskImage: `linear-gradient(to right, ${edges.left ? "transparent, black 3rem" : "black, black"}, ${edges.right ? "black calc(100% - 3rem), transparent" : "black, black"})`,
+        }}
+        onPointerDown={(e) => {
+          if (e.pointerType !== "mouse" || e.button !== 0) return;
+          drag.current = {
+            x: e.clientX,
+            scroll: row.current!.scrollLeft,
+            moved: false,
+          };
+        }}
+        onPointerMove={(e) => {
+          const d = drag.current;
+          if (!d) return;
+          const dx = e.clientX - d.x;
+          if (!d.moved && Math.abs(dx) < DRAG_PX) return;
+          if (!d.moved) {
+            d.moved = true;
+            setDragging(true);
+            row.current!.setPointerCapture(e.pointerId);
+          }
+          row.current!.scrollLeft = d.scroll - dx;
+        }}
+        onPointerUp={() => {
+          // A real drag ends without a click on the chip it started on (onClickCapture below).
+          setDragging(false);
+          if (!drag.current?.moved) drag.current = null;
+          // Not every drag is followed by a click: forget it once any click would have arrived.
+          else setTimeout(() => (drag.current = null), 0);
+        }}
+        onPointerCancel={() => {
+          drag.current = null;
+          setDragging(false);
+        }}
+        onClickCapture={(e) => {
+          if (drag.current?.moved) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+          drag.current = null;
+        }}
+        onDragStart={(e) => e.preventDefault()}
+      >
+        {children}
+      </div>
+      {arrow(1)}
+    </div>
+  );
+}
 
 /** `value` is the chosen template's id, or null for the AI designing the homepage. */
 export function KitPicker({
@@ -24,9 +170,12 @@ export function KitPicker({
   const [galleryOpen, setGalleryOpen] = useState(false);
   const [opening, setOpening] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  useEffect(() => () => {
-    if (timer.current) clearTimeout(timer.current);
-  }, []);
+  useEffect(
+    () => () => {
+      if (timer.current) clearTimeout(timer.current);
+    },
+    [],
+  );
   /** A moment of "Opening templates…" on the card, then the gallery (at once with reduced motion). */
   function openGallery() {
     if (opening) return;
@@ -219,7 +368,7 @@ function TemplateGallery({
     });
   }, [kits, query, category]);
   const chip = (on: boolean) =>
-    `rounded-full border px-3 py-1 text-sm font-medium transition cursor-pointer ${
+    `shrink-0 whitespace-nowrap rounded-full border px-3 py-1 text-sm font-medium transition cursor-pointer ${
       on
         ? "border-zinc-900 bg-zinc-900 text-white dark:border-white dark:bg-white dark:text-zinc-900"
         : "border-zinc-300 text-zinc-600 hover:border-zinc-500 dark:border-zinc-600 dark:text-zinc-300"
@@ -262,11 +411,7 @@ function TemplateGallery({
               Close
             </button>
           </div>
-          <div
-            className="mt-3 flex flex-wrap gap-2"
-            role="group"
-            aria-label="Category"
-          >
+          <ChipScroller label="Category">
             {categories.map((c) => (
               <button
                 key={c}
@@ -278,7 +423,7 @@ function TemplateGallery({
                 {c}
               </button>
             ))}
-          </div>
+          </ChipScroller>
         </div>
 
         <div className="min-h-0 flex-1 overflow-y-auto px-4 py-5 sm:px-6">
@@ -291,8 +436,12 @@ function TemplateGallery({
                 {matching.map((kit, i) => (
                   <li
                     key={kit.id}
-                    style={{ transitionDelay: shown ? `${Math.min(i, 8) * 60 + 120}ms` : "0ms" }}
-                    className={`${enter} overflow-hidden rounded-xl border bg-white shadow-sm dark:bg-zinc-950 ${
+                    style={{
+                      transitionDelay: shown
+                        ? `${Math.min(i, 8) * 60 + 120}ms`
+                        : "0ms",
+                    }}
+                    className={`${enter} flex flex-col overflow-hidden rounded-xl border bg-white shadow-sm dark:bg-zinc-950 ${
                       value === kit.id
                         ? "border-zinc-900 ring-2 ring-zinc-900 dark:border-white dark:ring-white"
                         : "border-zinc-200 dark:border-zinc-700"
@@ -306,7 +455,7 @@ function TemplateGallery({
                       {/* <button type="button" onClick={() => setPreviewing(kit)} className="block w-full p-3 pb-0" aria-label={`Preview ${kit.label}`}> */}
                       <Thumbnail kit={kit} />
                     </button>
-                    <div className="p-4">
+                    <div className="flex flex-1 flex-col p-4">
                       <div className="flex items-center justify-between gap-2">
                         <p className="font-semibold">{kit.label}</p>
                         {kit.free && (
@@ -318,12 +467,13 @@ function TemplateGallery({
                       <p className="mt-0.5 text-xs font-medium text-zinc-500">
                         {kit.category} · {kit.pages.length} page
                         {kit.pages.length === 1 ? "" : "s"}
-                        {kit.uses > 0 && ` · Used ${kit.uses.toLocaleString()} time${kit.uses === 1 ? "" : "s"}`}
+                        {kit.uses > 0 &&
+                          ` · Used ${kit.uses.toLocaleString()} time${kit.uses === 1 ? "" : "s"}`}
                       </p>
-                      <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+                      <p className="mt-2 line-clamp-4 min-h-[5rem] text-sm text-zinc-600 dark:text-zinc-400">
                         {kit.description}
                       </p>
-                      <div className="mt-4 flex gap-2">
+                      <div className="mt-auto flex gap-2 pt-4">
                         <button
                           type="button"
                           onClick={() => setPreviewing(kit)}

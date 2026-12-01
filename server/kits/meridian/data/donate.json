@@ -1,0 +1,10 @@
+{
+  "_comment": "Your donation button and what each amount pays for. url is your online giving page; leave it empty to send people to Contact.",
+  "label": "Give monthly",
+  "url": "",
+  "items": [
+    { "amount": "$15", "per": "a month", "provides": "keeps one village water point repaired for a year", "sample": true },
+    { "amount": "$40", "per": "a month", "provides": "covers a girl's bursary and school transport", "sample": true },
+    { "amount": "$120", "per": "a month", "provides": "pays a community health worker's monthly wage", "sample": true }
+  ]
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Wrenfield Solar Blog</title>
+  <link>https://example.com</link>
+  <description>Solar panels, home batteries and EV chargers, designed and fitted by our own team, with honest numbers and aftercare for as long as it runs.</description>
+  <language>en</language>
+  <atom:link href="https://example.com/rss.xml" rel="self" type="application/rss+xml"/>
+
+</channel>
+</rss>

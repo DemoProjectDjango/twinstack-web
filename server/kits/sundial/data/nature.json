@@ -1,0 +1,9 @@
+{
+  "_comment": "Environmental work beyond the roof, on the About page.",
+  "items": [
+    { "title": "Meadows under the panels", "text": "Field arrays are sown with native wildflowers and grazed, never gravelled over.", "sample": true },
+    { "title": "Nothing to landfill", "text": "Old panels, packaging and offcuts go to specialist recyclers, and we take away whatever we replace.", "sample": true },
+    { "title": "Community energy at cost", "text": "Village halls, schools and community groups get our design time free and our fitting at cost.", "sample": true },
+    { "title": "Lighter on the road", "text": "Electric vans for local jobs, and surveys by drone or video call wherever we can.", "sample": true }
+  ]
+}

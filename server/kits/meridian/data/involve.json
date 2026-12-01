@@ -1,0 +1,9 @@
+{
+  "_comment": "The ways people and organisations can help.",
+  "items": [
+    { "code": "A", "title": "Partner with us", "summary": "Companies and trusts co-fund a programme, with a named report on what it achieved each year.", "sample": true },
+    { "code": "B", "title": "Give your expertise", "summary": "Engineers, accountants and teachers advise our partners remotely, a few hours a month.", "sample": true },
+    { "code": "C", "title": "Fundraise", "summary": "Run, cycle or host an evening, and we'll send you everything you need to raise money.", "sample": true },
+    { "code": "D", "title": "Leave a gift in your will", "summary": "A legacy gift funds a partner for years to come. We'll talk it through in confidence.", "sample": true }
+  ]
+}

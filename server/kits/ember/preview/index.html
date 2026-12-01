@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ember &amp; Oak</title>
+<meta name="description" content="A small wood-fired kitchen cooking what the season brings, with natural wine and a seat for everyone.">
+<link rel="canonical" href="https://example.com/">
+
+
+
+<meta name="theme-color" content="#FFFFFF">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ember &amp; Oak">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Home">
+<meta property="og:description" content="A small wood-fired kitchen cooking what the season brings, with natural wine and a seat for everyone.">
+<meta property="og:url" content="https://example.com/">
+<meta property="og:image" content="https://example.com/assets/img/og-default.svg">
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Home">
+<meta name="twitter:description" content="A small wood-fired kitchen cooking what the season brings, with natural wine and a seat for everyone.">
+<meta name="twitter:image" content="https://example.com/assets/img/og-default.svg">
+
+
+<link rel="icon" href="/api/kit-preview/ember/assets/img/logo-mark.svg">
+<link rel="alternate" type="application/rss+xml" title="Ember &amp; Oak blog" href="https://example.com/rss.xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&display=swap">
+<link rel="stylesheet" href="/api/kit-preview/ember/assets/css/main.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..800,0..100;1,9..144,300..800,0..100&amp;display=swap">
+
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://example.com/#organization","name":"Ember \u0026 Oak","url":"https://example.com","email":"hello@yourbusiness.com","telephone":"+1 555 0100","address":"123 Main Street, Your Town","description":"A small wood-fired kitchen cooking what the season brings, with natural wine and a seat for everyone.","sameAs":[],"logo":"https://example.com/assets/img/logo-mark.svg"},{"@type":"WebPage","@id":"https://example.com/#webpage","url":"https://example.com/","name":"Ember \u0026 Oak","description":"A small wood-fired kitchen cooking what the season brings, with natural wine and a seat for everyone.","isPartOf":{"@id":"https://example.com/#organization"}}]}</script>
+
+</head>
+<body>
+
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-0 focus:top-0 focus:z-100 focus:bg-zinc-950 focus:px-4 focus:py-3 focus:text-white">Skip to content</a>
+<header data-designed="claude" data-scrolled="false" class="site-header group/hdr sticky top-0 z-50 border-b border-[#f1e9dc]/10 bg-[#14100d] text-[#f1e9dc]">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..800,0..100;1,9..144,300..800,0..100&display=swap">
+  
+  <div class="hidden max-h-10 overflow-hidden transition-[max-height] duration-300 group-data-[scrolled=true]/hdr:max-h-0 lg:block">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-8 border-b border-dotted border-[#f1e9dc]/15 px-8 py-2.5 text-[0.66rem] font-medium uppercase tracking-[0.3em] text-[#b3a593]">
+      <p class="flex items-center gap-3"><span aria-hidden="true" class="relative flex size-1.5"><span class="absolute inset-0 animate-ping rounded-full bg-brand opacity-60"></span><span class="relative size-1.5 rounded-full bg-brand"></span></span><span>Mon–Fri 9am–5pm</span></p>
+      <p class="flex items-center gap-6">
+        <span>123 Main Street, Your Town</span>
+        <a href="tel:+1 555 0100" class="text-[#f1e9dc] no-underline transition-colors hover:text-white">+1 555 0100</a>
+      </p>
+    </div>
+  </div>
+  
+  <div class="mx-auto flex h-[4.5rem] max-w-7xl items-center gap-6 px-5 sm:px-8">
+    <a href="/api/kit-preview/ember/" class="group/logo inline-flex min-h-11 shrink-0 items-center gap-3 text-[#f1e9dc] no-underline">
+      
+      <img src="/api/kit-preview/ember/assets/img/logo-mark.svg" alt="" width="28" height="28" class="size-7 rounded-t-full object-cover ring-1 ring-[#f1e9dc]/20">
+      <span class="[font-family:Fraunces,Georgia,serif] text-[1.45rem] italic leading-none tracking-tight [font-variation-settings:'SOFT'_100] transition-colors group-hover/logo:text-white">Ember &amp; Oak</span>
+    </a>
+
+    <button type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"
+            class="group/t ml-auto inline-flex min-h-11 items-center gap-3 px-1 text-[#f1e9dc] lg:hidden">
+      <span aria-hidden="true" class="[font-family:Fraunces,Georgia,serif] text-lg italic group-aria-expanded/t:hidden">Menu</span>
+      <span aria-hidden="true" class="hidden [font-family:Fraunces,Georgia,serif] text-lg italic group-aria-expanded/t:inline">Close</span>
+      <span aria-hidden="true" class="relative grid size-9 place-items-center rounded-t-full border border-[#f1e9dc]/30 transition-colors group-aria-expanded/t:border-brand group-aria-expanded/t:bg-brand">
+        <span class="absolute h-px w-3.5 bg-current transition-transform duration-300 -translate-y-[3px] group-aria-expanded/t:translate-y-0 group-aria-expanded/t:rotate-45"></span>
+        <span class="absolute h-px w-3.5 bg-current transition-transform duration-300 translate-y-[3px] group-aria-expanded/t:translate-y-0 group-aria-expanded/t:-rotate-45"></span>
+      </span>
+    </button>
+
+    <nav id="primary-nav" data-open="false" aria-label="Primary"
+         class="ml-auto max-lg:absolute max-lg:inset-x-0 max-lg:top-full max-lg:max-h-[calc(100dvh-4.5rem)] max-lg:overflow-y-auto max-lg:border-t max-lg:border-[#f1e9dc]/10 max-lg:bg-[#14100d] max-lg:px-5 max-lg:pb-10 max-lg:pt-2 max-lg:shadow-[0_30px_60px_-20px_rgb(0_0_0/0.7)] max-lg:data-[open=false]:hidden sm:max-lg:px-8">
+      <ul class="flex items-center gap-0.5 max-lg:flex-col max-lg:items-stretch max-lg:gap-0">
+        
+        <li class="group relative">
+          <a href="/api/kit-preview/ember/menu.html"
+             class="flex items-baseline gap-1.5 whitespace-nowrap px-2 py-2 [font-family:Fraunces,Georgia,serif] text-[0.98rem] italic xl:px-3 xl:text-[1.06rem] text-[#e3d8c6] no-underline decoration-brand decoration-[1.5px] underline-offset-[10px] transition-colors hover:text-white aria-[current=page]:text-white aria-[current=page]:underline
+                    max-lg:min-h-16 max-lg:items-center max-lg:gap-4 max-lg:border-b max-lg:border-dotted max-lg:border-[#f1e9dc]/20 max-lg:px-0 max-lg:py-3 max-lg:text-[1.9rem] max-lg:leading-none max-lg:not-italic">
+            <span aria-hidden="true" class="text-[0.6rem] font-sans not-italic tracking-[0.2em] text-[#b3a593] max-lg:w-7 max-lg:text-[0.7rem] lg:-translate-y-2">1</span>
+            <span>Menu</span>
+            
+          </a>
+          
+        </li>
+        
+        <li class="group relative">
+          <a href="/api/kit-preview/ember/story.html"
+             class="flex items-baseline gap-1.5 whitespace-nowrap px-2 py-2 [font-family:Fraunces,Georgia,serif] text-[0.98rem] italic xl:px-3 xl:text-[1.06rem] text-[#e3d8c6] no-underline decoration-brand decoration-[1.5px] underline-offset-[10px] transition-colors hover:text-white aria-[current=page]:text-white aria-[current=page]:underline
+                    max-lg:min-h-16 max-lg:items-center max-lg:gap-4 max-lg:border-b max-lg:border-dotted max-lg:border-[#f1e9dc]/20 max-lg:px-0 max-lg:py-3 max-lg:text-[1.9rem] max-lg:leading-none max-lg:not-italic">
+            <span aria-hidden="true" class="text-[0.6rem] font-sans not-italic tracking-[0.2em] text-[#b3a593] max-lg:w-7 max-lg:text-[0.7rem] lg:-translate-y-2">2</span>
+            <span>Our story</span>
+            
+          </a>
+          
+        </li>
+        
+        <li class="group relative">
+          <a href="/api/kit-preview/ember/private-dining.html"
+             class="flex items-baseline gap-1.5 whitespace-nowrap px-2 py-2 [font-family:Fraunces,Georgia,serif] text-[0.98rem] italic xl:px-3 xl:text-[1.06rem] text-[#e3d8c6] no-underline decoration-brand decoration-[1.5px] underline-offset-[10px] transition-colors hover:text-white aria-[current=page]:text-white aria-[current=page]:underline
+                    max-lg:min-h-16 max-lg:items-center max-lg:gap-4 max-lg:border-b max-lg:border-dotted max-lg:border-[#f1e9dc]/20 max-lg:px-0 max-lg:py-3 max-lg:text-[1.9rem] max-lg:leading-none max-lg:not-italic">
+            <span aria-hidden="true" class="text-[0.6rem] font-sans not-italic tracking-[0.2em] text-[#b3a593] max-lg:w-7 max-lg:text-[0.7rem] lg:-translate-y-2">3</span>
+            <span>Private dining</span>
+            
+          </a>
+          
+        </li>
+        
+        <li class="group relative">
+          <a href="/api/kit-preview/ember/reservations.html"
+             class="flex items-baseline gap-1.5 whitespace-nowrap px-2 py-2 [font-family:Fraunces,Georgia,serif] text-[0.98rem] italic xl:px-3 xl:text-[1.06rem] text-[#e3d8c6] no-underline decoration-brand decoration-[1.5px] underline-offset-[10px] transition-colors hover:text-white aria-[current=page]:text-white aria-[current=page]:underline
+                    max-lg:min-h-16 max-lg:items-center max-lg:gap-4 max-lg:border-b max-lg:border-dotted max-lg:border-[#f1e9dc]/20 max-lg:px-0 max-lg:py-3 max-lg:text-[1.9rem] max-lg:leading-none max-lg:not-italic">
+            <span aria-hidden="true" class="text-[0.6rem] font-sans not-italic tracking-[0.2em] text-[#b3a593] max-lg:w-7 max-lg:text-[0.7rem] lg:-translate-y-2">4</span>
+            <span>Reservations</span>
+            
+          </a>
+          
+        </li>
+        
+        <li class="group relative">
+          <a href="/api/kit-preview/ember/contact.html"
+             class="flex items-baseline gap-1.5 whitespace-nowrap px-2 py-2 [font-family:Fraunces,Georgia,serif] text-[0.98rem] italic xl:px-3 xl:text-[1.06rem] text-[#e3d8c6] no-underline decoration-brand decoration-[1.5px] underline-offset-[10px] transition-colors hover:text-white aria-[current=page]:text-white aria-[current=page]:underline
+                    max-lg:min-h-16 max-lg:items-center max-lg:gap-4 max-lg:border-b max-lg:border-dotted max-lg:border-[#f1e9dc]/20 max-lg:px-0 max-lg:py-3 max-lg:text-[1.9rem] max-lg:leading-none max-lg:not-italic">
+            <span aria-hidden="true" class="text-[0.6rem] font-sans not-italic tracking-[0.2em] text-[#b3a593] max-lg:w-7 max-lg:text-[0.7rem] lg:-translate-y-2">5</span>
+            <span>Visit us</span>
+            
+          </a>
+          
+        </li>
+        
+        
+        <li class="max-lg:mt-8 lg:ml-3 xl:ml-5">
+          <a href="/api/kit-preview/ember/reservations.html"
+             class="group/cta inline-flex min-h-11 items-center justify-center gap-3 whitespace-nowrap bg-brand px-4 py-2.5 xl:px-5 text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-white no-underline shadow-[inset_0_0_0_3px_#14100d,inset_0_0_0_4px_rgb(255_255_255/0.45)] transition hover:brightness-110 max-lg:w-full max-lg:py-4">
+            Book a table<span aria-hidden="true" class="transition-transform group-hover/cta:translate-x-1">→</span>
+          </a>
+        </li>
+        
+      </ul>
+      
+      <div class="mt-10 grid gap-1 text-[0.7rem] uppercase tracking-[0.28em] text-[#b3a593] lg:hidden">
+        <p>Mon–Fri 9am–5pm</p>
+        <p>123 Main Street, Your Town</p>
+        <a href="tel:+1 555 0100" class="mt-2 [font-family:Fraunces,Georgia,serif] text-2xl normal-case italic tracking-normal text-[#f1e9dc] no-underline">+1 555 0100</a>
+      </div>
+      
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="relative isolate overflow-hidden bg-[#14100d] text-[#f1e9dc]">
+  <div aria-hidden="true" class="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-[radial-gradient(ellipse_at_50%_100%,rgb(214_110_50/0.16),transparent_65%)]"></div>
+  <div class="mx-auto max-w-7xl px-5 pb-16 pt-8 sm:px-8 sm:pt-12 lg:pb-20">
+    <p class="text-center text-[0.66rem] font-medium uppercase tracking-[0.34em] text-[#b3a593]">Wood-fired kitchen · Natural wine</p>
+    <div class="mt-8 grid items-end gap-10 lg:mt-10 lg:grid-cols-[1fr_minmax(0,26rem)_1fr] lg:gap-8 xl:grid-cols-[1fr_minmax(0,33rem)_1fr] xl:gap-12">
+      <div class="order-3 lg:order-1 lg:pb-48">
+        <p class="max-w-[17ch] [font-family:Fraunces,Georgia,serif] text-[1.7rem] italic leading-[1.15] text-[#e3d8c6] [font-variation-settings:'SOFT'_100] max-lg:mx-auto max-lg:text-center sm:text-3xl">Cooked over fire, served at the table.</p>
+        <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4 max-lg:justify-center">
+          <a href="/api/kit-preview/ember/reservations.html" class="inline-flex min-h-12 items-center gap-3 whitespace-nowrap bg-brand px-6 text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-white no-underline shadow-[inset_0_0_0_3px_#14100d,inset_0_0_0_4px_rgb(255_255_255/0.45)] transition hover:brightness-110 focus-visible:outline-[#f1e9dc]">Book a table <span aria-hidden="true">→</span></a>
+          <a href="/api/kit-preview/ember/menu.html" class="inline-flex min-h-12 items-center whitespace-nowrap border-b border-[#f1e9dc]/40 text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-[#f1e9dc] no-underline transition-colors hover:border-[#f1e9dc]">See the menu</a>
+        </div>
+      </div>
+      <div class="relative order-1 mx-auto w-full max-w-[33rem] lg:order-2 lg:max-w-[min(33rem,calc((100svh-15rem)*0.8))]">
+        <div aria-hidden="true" class="absolute -inset-3 rounded-t-full border border-[#f1e9dc]/15 sm:-inset-5"></div>
+        <div aria-hidden="true" class="absolute -inset-6 hidden rounded-t-full border border-dashed border-[#f1e9dc]/10 sm:-inset-10 sm:block"></div>
+        <div class="relative aspect-[4/5] overflow-hidden rounded-t-full bg-[#201a16]">
+          <img data-photo="hero" src="/api/kit-preview/ember/assets/img/kit/ember/hero.webp" alt="A pizza sliding out of the wood-fired oven on a peel" width="1536" height="1024" class="h-full w-full object-cover object-[68%_50%]">
+          <div aria-hidden="true" class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#14100d] via-[#14100d]/50 to-transparent"></div>
+        </div>
+        <a href="/api/kit-preview/ember/reservations.html" class="group absolute -right-4 top-[38%] grid size-28 place-items-center text-[#f1e9dc] no-underline sm:-right-12 sm:size-36">
+          <span class="sr-only">Book a table</span>
+          <svg viewBox="0 0 120 120" aria-hidden="true" class="absolute inset-0 animate-spin [animation-duration:28s] motion-reduce:animate-none">
+            <defs><path id="ember-badge-ring" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs>
+            <circle cx="60" cy="60" r="59" fill="#14100d" stroke="currentColor" stroke-opacity="0.2"/>
+            <text fill="currentColor" font-size="9.5" font-weight="600" letter-spacing="2.5"><textPath href="#ember-badge-ring" textLength="292" lengthAdjust="spacing">BOOK A TABLE · BY THE FIRE · BOOK A TABLE · BY THE FIRE ·</textPath></text>
+          </svg>
+          <span aria-hidden="true" class="relative grid size-12 place-items-center rounded-full bg-brand text-lg text-white transition-transform group-hover:rotate-45 sm:size-14">↗</span>
+        </a>
+      </div>
+      <div class="order-4 hidden lg:order-3 lg:block lg:pb-48">
+        <dl class="ml-auto max-w-[16rem] space-y-5 text-right text-sm">
+          <div><dt class="text-[0.62rem] font-semibold uppercase tracking-[0.32em] text-[#b3a593]">The oven is lit</dt><dd class="mt-1.5 [font-family:Fraunces,Georgia,serif] text-xl italic text-[#f1e9dc]">Mon–Fri 9am–5pm</dd></div>
+          <div><dt class="text-[0.62rem] font-semibold uppercase tracking-[0.32em] text-[#b3a593]">Find us</dt><dd class="mt-1.5 [font-family:Fraunces,Georgia,serif] text-xl italic text-[#f1e9dc]">123 Main Street, Your Town</dd></div>
+        </dl>
+      </div>
+      <h1 class="relative z-10 mx-auto -mt-20 sm:-mt-24 max-w-6xl text-balance text-center [font-family:Fraunces,Georgia,serif] text-[clamp(3.4rem,12.5vw,12rem)] font-light leading-[0.88] tracking-[-0.035em] text-[#f1e9dc] [font-variation-settings:'SOFT'_100] order-2 lg:order-4 lg:col-span-3 lg:-mt-48">Ember &amp; Oak</h1>
+    </div>
+  </div>
+</section>
+<section class="bg-[#f1e9dc] text-[#2a211b]">
+  <div class="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
+    <div class="flex items-center gap-4 text-[0.66rem] font-semibold uppercase tracking-[0.34em] text-[#6b5d50]">
+      <span>The kitchen</span><span aria-hidden="true" class="h-px w-16 bg-[#2a211b]/25"></span>
+    </div>
+    <h2 class="mt-8 max-w-6xl [font-family:Fraunces,Georgia,serif] text-[clamp(2.3rem,5.6vw,5.2rem)] font-light leading-[1.02] tracking-[-0.025em] [font-variation-settings:'SOFT'_50]"><img data-photo="bread" src="/api/kit-preview/ember/assets/img/kit/ember/bread.webp" alt="" width="1024" height="1024" loading="lazy" class="mr-3 inline-block h-[0.78em] w-[1.6em] rounded-full object-cover align-[-0.06em]">A short menu that changes with the week&#39;s deliveries.</h2>
+    <div class="mt-14 grid gap-10 border-t border-[#2a211b]/15 pt-10 md:grid-cols-12">
+      <p class="text-lg leading-relaxed text-[#4a3d33] md:col-span-6 lg:col-span-5">We buy from a handful of farms and day boats, light the oven at noon and cook until the produce runs out. Nothing is complicated; everything is done with care.</p>
+      <div class="md:col-span-5 md:col-start-8 lg:col-span-4 lg:col-start-9">
+        <p class="[font-family:Fraunces,Georgia,serif] text-lg italic leading-snug text-[#6b5d50]">Plates are made to share. We suggest two or three small plates and one large plate between two.</p>
+        <a href="/api/kit-preview/ember/story.html" class="mt-6 inline-flex min-h-11 items-center gap-3 border-b border-brand text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-[#2a211b] no-underline transition-colors hover:text-brand">Read our story <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="relative overflow-hidden bg-[#e7dcc9] text-[#2a211b]">
+  <div class="mx-auto grid max-w-7xl items-center gap-16 px-5 py-24 sm:px-8 sm:py-32 lg:grid-cols-12">
+    <div class="relative mx-auto w-full max-w-[34rem] lg:col-span-6">
+      <svg viewBox="0 0 400 400" aria-hidden="true" class="absolute -inset-[7%] h-[114%] w-[114%] text-[#2a211b]">
+        <defs><path id="ember-plate-ring" d="M200,200 m-186,0 a186,186 0 1,1 372,0 a186,186 0 1,1 -372,0"/></defs>
+        <circle cx="200" cy="200" r="199" fill="none" stroke="currentColor" stroke-opacity="0.18"/>
+        <circle cx="200" cy="200" r="172" fill="none" stroke="currentColor" stroke-opacity="0.18" stroke-dasharray="1 5"/>
+        <text class="uppercase" fill="currentColor" fill-opacity="0.7" font-size="11" font-weight="600" letter-spacing="3"><textPath href="#ember-plate-ring" textLength="1160" lengthAdjust="spacing">Charred in the embers · peeled at the pass · dressed with romesco · finished with toasted hazelnut ·</textPath></text>
+      </svg>
+      <div class="relative mx-auto aspect-square w-[86%] overflow-hidden rounded-full shadow-[0_40px_70px_-35px_rgb(42_33_27/0.7)]">
+        <img data-photo="dish" src="/api/kit-preview/ember/assets/img/kit/ember/dish.webp" alt="Charred leek on romesco with toasted hazelnuts, on a speckled stoneware plate" width="1024" height="1536" loading="lazy" class="h-full w-full scale-[1.18] object-cover object-[50%_45%]">
+      </div>
+    </div>
+    <div class="lg:col-span-5 lg:col-start-8">
+      <p class="flex items-center gap-3 [font-family:Fraunces,Georgia,serif] text-lg italic text-brand"><span aria-hidden="true" class="h-px w-10 bg-brand"></span>Always on the menu</p>
+      <h2 class="mt-6 [font-family:Fraunces,Georgia,serif] text-[clamp(2.2rem,4.4vw,3.9rem)] font-light leading-[1.02] tracking-[-0.02em] [font-variation-settings:'SOFT'_100]">Charred leek, romesco, toasted hazelnut</h2>
+      <p class="mt-6 max-w-md text-lg leading-relaxed text-[#4a3d33]">The dish that has never left the menu. Leeks blackened in the embers, peeled at the pass and dressed with a smoky pepper sauce.</p>
+      <a href="/api/kit-preview/ember/menu.html" class="mt-10 inline-flex min-h-11 items-center gap-3 border-b border-brand text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-[#2a211b] no-underline transition-colors hover:text-brand">The whole menu <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+<section class="relative isolate overflow-hidden bg-[#14100d] px-5 py-24 sm:px-8 sm:py-32">
+  <div aria-hidden="true" class="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_50%_0%,rgb(214_110_50/0.12),transparent_55%)]"></div>
+  <div class="mx-auto max-w-5xl lg:rotate-[-0.8deg]">
+    <div class="bg-[#f1e9dc] p-2 text-[#2a211b] shadow-[0_50px_90px_-40px_rgb(0_0_0/0.95)] sm:p-3">
+      <div class="border border-[#2a211b]/35 p-1">
+        <div class="border border-[#2a211b]/35 px-5 py-12 sm:px-14 sm:py-16">
+          <div class="text-center">
+            <p class="text-[0.64rem] font-semibold uppercase tracking-[0.4em] text-[#6b5d50]">From the oven</p>
+            <h2 class="mt-4 [font-family:Fraunces,Georgia,serif] text-[clamp(2.4rem,6vw,4.6rem)] italic leading-none tracking-[-0.02em] [font-variation-settings:'SOFT'_100]">Tonight's small plates</h2>
+            <p aria-hidden="true" class="mt-6 flex items-center justify-center gap-3 text-brand"><span class="h-px w-12 bg-current"></span>✦<span class="h-px w-12 bg-current"></span></p>
+          </div>
+          <ul class="mt-10 grid gap-x-14 md:grid-cols-2">
+            
+            <li data-sample class="py-4">
+              <div class="flex items-baseline gap-3">
+                <p class="[font-family:Fraunces,Georgia,serif] text-xl leading-tight sm:text-[1.4rem]">Fire-baked sourdough</p>
+                <span aria-hidden="true" class="min-w-6 flex-1 translate-y-[-0.2em] border-b border-dotted border-[#2a211b]/40"></span>
+                <p class="[font-family:Fraunces,Georgia,serif] text-xl tabular-nums">6</p>
+              </div>
+              <p class="mt-1 text-sm italic text-[#6b5d50]">Cultured butter, flaky salt</p>
+            </li>
+            
+            <li data-sample class="py-4">
+              <div class="flex items-baseline gap-3">
+                <p class="[font-family:Fraunces,Georgia,serif] text-xl leading-tight sm:text-[1.4rem]">Charred leek</p>
+                <span aria-hidden="true" class="min-w-6 flex-1 translate-y-[-0.2em] border-b border-dotted border-[#2a211b]/40"></span>
+                <p class="[font-family:Fraunces,Georgia,serif] text-xl tabular-nums">11</p>
+              </div>
+              <p class="mt-1 text-sm italic text-[#6b5d50]">Romesco, toasted hazelnut</p>
+            </li>
+            
+            <li data-sample class="py-4">
+              <div class="flex items-baseline gap-3">
+                <p class="[font-family:Fraunces,Georgia,serif] text-xl leading-tight sm:text-[1.4rem]">Burrata</p>
+                <span aria-hidden="true" class="min-w-6 flex-1 translate-y-[-0.2em] border-b border-dotted border-[#2a211b]/40"></span>
+                <p class="[font-family:Fraunces,Georgia,serif] text-xl tabular-nums">13</p>
+              </div>
+              <p class="mt-1 text-sm italic text-[#6b5d50]">Blood orange, fennel pollen, olive oil</p>
+            </li>
+            
+            <li data-sample class="py-4">
+              <div class="flex items-baseline gap-3">
+                <p class="[font-family:Fraunces,Georgia,serif] text-xl leading-tight sm:text-[1.4rem]">Grilled squid</p>
+                <span aria-hidden="true" class="min-w-6 flex-1 translate-y-[-0.2em] border-b border-dotted border-[#2a211b]/40"></span>
+                <p class="[font-family:Fraunces,Georgia,serif] text-xl tabular-nums">14</p>
+              </div>
+              <p class="mt-1 text-sm italic text-[#6b5d50]">Smoked paprika, lemon, parsley</p>
+            </li>
+            
+            <li data-sample class="py-4">
+              <div class="flex items-baseline gap-3">
+                <p class="[font-family:Fraunces,Georgia,serif] text-xl leading-tight sm:text-[1.4rem]">Beetroot from the embers</p>
+                <span aria-hidden="true" class="min-w-6 flex-1 translate-y-[-0.2em] border-b border-dotted border-[#2a211b]/40"></span>
+                <p class="[font-family:Fraunces,Georgia,serif] text-xl tabular-nums">10</p>
+              </div>
+              <p class="mt-1 text-sm italic text-[#6b5d50]">Whipped feta, dill, walnut</p>
+            </li>
+            
+          </ul>
+          <div class="mt-12 flex flex-col items-center gap-5 border-t border-[#2a211b]/20 pt-8 text-center sm:flex-row sm:justify-between sm:text-left">
+            <p class="max-w-md text-sm leading-relaxed text-[#6b5d50]">Our menu changes often. Tell us about allergies when you book and we&#39;ll cook around them.</p>
+            <a href="/api/kit-preview/ember/menu.html" class="inline-flex min-h-11 shrink-0 items-center gap-3 bg-[#14100d] px-6 text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-[#f1e9dc] no-underline transition-colors hover:bg-brand">Full menu <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="bg-[#f1e9dc] text-[#2a211b]">
+  <div class="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
+    <p aria-hidden="true" class="[font-family:Fraunces,Georgia,serif] text-[9rem] leading-[0.5] text-brand sm:text-[12rem]">“</p>
+    <div class="mt-2 grid gap-16">
+      
+      <figure data-sample class="max-w-4xl even:ml-auto even:text-right">
+        <blockquote class="[font-family:Fraunces,Georgia,serif] text-[clamp(1.8rem,3.8vw,3.3rem)] font-light italic leading-[1.12] tracking-[-0.015em] [font-variation-settings:'SOFT'_100]">The kind of place you plan to visit once and end up calling your local.</blockquote>
+        <figcaption class="mt-5 text-[0.66rem] font-semibold uppercase tracking-[0.32em] text-[#6b5d50]">— A regular since opening night</figcaption>
+      </figure>
+      
+      <figure data-sample class="max-w-4xl even:ml-auto even:text-right">
+        <blockquote class="[font-family:Fraunces,Georgia,serif] text-[clamp(1.8rem,3.8vw,3.3rem)] font-light italic leading-[1.12] tracking-[-0.015em] [font-variation-settings:'SOFT'_100]">That leek. I still think about that leek.</blockquote>
+        <figcaption class="mt-5 text-[0.66rem] font-semibold uppercase tracking-[0.32em] text-[#6b5d50]">— Guest review</figcaption>
+      </figure>
+      
+    </div>
+  </div>
+</section>
+<section class="relative overflow-hidden bg-[#14100d] text-[#f1e9dc]">
+  <div class="mx-auto grid max-w-7xl items-end gap-12 px-5 py-24 sm:px-8 sm:py-32 lg:grid-cols-12">
+    <div class="relative lg:col-span-7">
+      <div class="aspect-[4/5] overflow-hidden rounded-t-full sm:aspect-[6/5]">
+        <img data-photo="room" src="/api/kit-preview/ember/assets/img/kit/ember/room.webp" alt="The dining room by candlelight, a table laid by the brick wall" width="1536" height="1024" loading="lazy" class="h-full w-full object-cover object-[70%_50%]">
+      </div>
+      <div aria-hidden="true" class="pointer-events-none absolute -inset-3 rounded-t-full border border-[#f1e9dc]/15"></div>
+    </div>
+    <div class="lg:col-span-5 lg:pb-8">
+      <p class="text-[0.66rem] font-semibold uppercase tracking-[0.34em] text-[#b3a593]">Private dining</p>
+      <h2 class="mt-5 [font-family:Fraunces,Georgia,serif] text-[clamp(2.2rem,4.2vw,3.8rem)] font-light leading-[1.02] tracking-[-0.02em] [font-variation-settings:'SOFT'_100]">The whole room, or the table under the arch.</h2>
+      <p class="mt-6 max-w-md text-lg leading-relaxed text-[#cfc3b1]">Birthdays, rehearsal dinners, team suppers. We set a feasting menu for your group and look after the rest.</p>
+      <ul class="mt-10 border-t border-[#f1e9dc]/15">
+        
+        <li data-sample class="flex items-baseline gap-4 border-b border-[#f1e9dc]/15 py-4">
+          <span class="[font-family:Fraunces,Georgia,serif] text-xl italic">The arch table</span>
+          <span aria-hidden="true" class="flex-1 border-b border-dotted border-[#f1e9dc]/20"></span>
+          <span class="text-right text-[0.66rem] uppercase tracking-[0.24em] text-[#b3a593]">Up to 14 guests</span>
+        </li>
+        
+        <li data-sample class="flex items-baseline gap-4 border-b border-[#f1e9dc]/15 py-4">
+          <span class="[font-family:Fraunces,Georgia,serif] text-xl italic">The whole room</span>
+          <span aria-hidden="true" class="flex-1 border-b border-dotted border-[#f1e9dc]/20"></span>
+          <span class="text-right text-[0.66rem] uppercase tracking-[0.24em] text-[#b3a593]">Up to 40 seated, 60 standing</span>
+        </li>
+        
+        <li data-sample class="flex items-baseline gap-4 border-b border-[#f1e9dc]/15 py-4">
+          <span class="[font-family:Fraunces,Georgia,serif] text-xl italic">Long lunch</span>
+          <span aria-hidden="true" class="flex-1 border-b border-dotted border-[#f1e9dc]/20"></span>
+          <span class="text-right text-[0.66rem] uppercase tracking-[0.24em] text-[#b3a593]">Up to 24 guests</span>
+        </li>
+        
+      </ul>
+      <a href="/api/kit-preview/ember/private-dining.html" class="mt-10 inline-flex min-h-11 items-center gap-3 border-b border-brand text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-[#f1e9dc] no-underline transition-colors hover:text-white">Plan a gathering <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+<section class="bg-[#f1e9dc] text-[#2a211b]">
+  <div class="mx-auto grid max-w-7xl gap-14 px-5 py-24 sm:px-8 sm:py-32 lg:grid-cols-12 lg:items-end">
+    <h2 class="[font-family:Fraunces,Georgia,serif] text-[clamp(3rem,8vw,7.5rem)] font-light italic leading-[0.9] tracking-[-0.035em] [font-variation-settings:'SOFT'_100] lg:col-span-7">The oven&#39;s lit. Come hungry.</h2>
+    <div class="lg:col-span-4 lg:col-start-9">
+      <dl class="border-t border-[#2a211b]/20">
+        <div class="flex items-baseline gap-4 border-b border-[#2a211b]/20 py-4"><dt class="shrink-0 text-[0.64rem] font-semibold uppercase tracking-[0.3em] text-[#6b5d50]">Hours</dt><dd class="ml-auto text-right [font-family:Fraunces,Georgia,serif] text-lg">Mon–Fri 9am–5pm</dd></div>
+        <div class="flex items-baseline gap-4 border-b border-[#2a211b]/20 py-4"><dt class="shrink-0 text-[0.64rem] font-semibold uppercase tracking-[0.3em] text-[#6b5d50]">Address</dt><dd class="ml-auto text-right [font-family:Fraunces,Georgia,serif] text-lg">123 Main Street, Your Town</dd></div>
+        <div class="flex items-baseline gap-4 border-b border-[#2a211b]/20 py-4"><dt class="shrink-0 text-[0.64rem] font-semibold uppercase tracking-[0.3em] text-[#6b5d50]">Call us</dt><dd class="ml-auto"><a href="tel:+1 555 0100" class="[font-family:Fraunces,Georgia,serif] text-lg text-[#2a211b] no-underline hover:text-brand">+1 555 0100</a></dd></div>
+      </dl>
+      <a href="/api/kit-preview/ember/reservations.html" class="mt-8 flex min-h-14 w-full items-center justify-between gap-3 bg-[#14100d] px-6 text-[0.7rem] font-semibold uppercase tracking-[0.3em] text-[#f1e9dc] no-underline transition-colors hover:bg-brand">Book a table <span aria-hidden="true" class="text-base">→</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer data-designed="claude" class="relative isolate overflow-hidden bg-[#14100d] text-[#b3a593]">
+  <div aria-hidden="true" class="mx-auto flex max-w-7xl items-center gap-4 px-5 pt-16 sm:px-8 sm:pt-20">
+    <span class="h-px flex-1 bg-[#f1e9dc]/15"></span>
+    <svg viewBox="0 0 48 30" class="h-6 w-10 text-brand" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 29V17a20 20 0 0 1 40 0v12"/><path d="M12 29V18a12 12 0 0 1 24 0v11"/><path d="M20 29v-6c0-2.2 1.8-4 4-4s4 1.8 4 4v6"/></svg>
+    <span class="h-px flex-1 bg-[#f1e9dc]/15"></span>
+  </div>
+
+  <div class="mx-auto grid max-w-7xl gap-12 px-5 pb-12 pt-14 sm:px-8 md:grid-cols-2 lg:grid-cols-12 lg:gap-10">
+    <div class="flex flex-col gap-6 lg:col-span-4">
+      <a href="/api/kit-preview/ember/" class="inline-flex min-h-11 w-fit items-center gap-3 text-[#f1e9dc] no-underline">
+        
+        <img src="/api/kit-preview/ember/assets/img/logo-mark.svg" alt="" width="32" height="32" class="size-8 rounded-t-full object-cover ring-1 ring-[#f1e9dc]/20">
+        <span class="[font-family:Fraunces,Georgia,serif] text-3xl italic leading-none tracking-tight [font-variation-settings:'SOFT'_100]">Ember &amp; Oak</span>
+      </a>
+      
+      
+    </div>
+
+    
+    <div class="lg:col-span-4">
+      <p class="text-[0.66rem] font-semibold uppercase tracking-[0.32em] text-[#f1e9dc]">Find the fire</p>
+      <dl class="mt-5 grid gap-3 text-sm">
+        <div class="flex items-baseline gap-3"><dt class="shrink-0 uppercase tracking-[0.2em] text-[0.68rem]">Hours</dt><span aria-hidden="true" class="flex-1 border-b border-dotted border-[#f1e9dc]/25"></span><dd class="text-right text-[#e3d8c6]">Mon–Fri 9am–5pm</dd></div>
+        <div class="flex items-baseline gap-3"><dt class="shrink-0 uppercase tracking-[0.2em] text-[0.68rem]">Address</dt><span aria-hidden="true" class="flex-1 border-b border-dotted border-[#f1e9dc]/25"></span><dd class="text-right text-[#e3d8c6]">123 Main Street, Your Town</dd></div>
+        <div class="flex items-baseline gap-3"><dt class="shrink-0 uppercase tracking-[0.2em] text-[0.68rem]">Telephone</dt><span aria-hidden="true" class="flex-1 border-b border-dotted border-[#f1e9dc]/25"></span><dd><a href="tel:+1 555 0100" class="text-[#e3d8c6] no-underline hover:text-white">+1 555 0100</a></dd></div>
+        <div class="flex items-baseline gap-3"><dt class="shrink-0 uppercase tracking-[0.2em] text-[0.68rem]">Email</dt><span aria-hidden="true" class="flex-1 border-b border-dotted border-[#f1e9dc]/25"></span><dd class="min-w-0"><a href="mailto:hello@yourbusiness.com" class="break-all text-[#e3d8c6] no-underline hover:text-white">hello@yourbusiness.com</a></dd></div>
+        
+      </dl>
+    </div>
+    
+
+    <div class="flex flex-wrap gap-x-14 gap-y-10 lg:col-span-4 lg:justify-end">
+      
+      <div>
+        <p class="text-[0.66rem] font-semibold uppercase tracking-[0.32em] text-[#f1e9dc]">Pages</p>
+        <ul class="mt-4 grid gap-1">
+          
+          <li><a href="/api/kit-preview/ember/contact.html" class="inline-flex min-h-9 items-center [font-family:Fraunces,Georgia,serif] text-lg italic text-[#e3d8c6] no-underline decoration-brand underline-offset-4 transition-colors hover:text-white hover:underline">Contact</a></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </div>
+
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+    <div class="flex flex-col gap-4 border-t border-[#f1e9dc]/15 py-6 text-[0.72rem] tracking-wide sm:flex-row sm:items-center sm:justify-between">
+      <p>© 2026 Ember &amp; Oak. All rights reserved.</p>
+      <ul class="flex flex-wrap gap-x-6 gap-y-2">
+        
+      </ul>
+    </div>
+  </div>
+
+  <p aria-hidden="true" class="pointer-events-none -mb-[0.24em] select-none overflow-hidden whitespace-nowrap px-3 text-center [font-family:Fraunces,Georgia,serif] text-[clamp(4rem,17vw,15rem)] italic leading-[0.9] tracking-tight text-transparent [-webkit-text-stroke:1px_rgb(241_233_220/0.18)] [font-variation-settings:'SOFT'_100]">Ember &amp; Oak</p>
+</footer>
+
+
+<script src="/api/kit-preview/ember/assets/js/site.js" defer></script>
+
+
+
+</body>
+</html>

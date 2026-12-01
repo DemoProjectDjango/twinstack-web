@@ -1,0 +1,9 @@
+{
+  "_comment": "Questions people ask before they give, on Donate. Make sure every answer is true for you.",
+  "items": [
+    { "question": "Can I choose which appeal my gift goes to?", "answer": "Yes. Tell us when you give or by email, and every penny goes to that appeal. Otherwise it goes where it's needed most.", "sample": true },
+    { "question": "What happens if an appeal raises more than its target?", "answer": "The extra goes to the next most urgent appeal, and we say so in our yearly report.", "sample": true },
+    { "question": "Is it safe to give online?", "answer": "Online gifts go through our giving page, which a payment provider runs. We never see or keep your card details.", "sample": true },
+    { "question": "Can I give in someone's memory?", "answer": "Yes. Add their name when you give and, if you'd like, we'll send a card to their family.", "sample": true }
+  ]
+}

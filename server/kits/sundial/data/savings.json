@@ -1,0 +1,8 @@
+{
+  "_comment": "Where the savings come from, for an example home on the Savings page. share is a percentage; the three should add up to 100.",
+  "items": [
+    { "label": "Used as it's made", "share": 45, "text": "Power the house uses the moment the roof makes it: the cheapest electricity you'll ever have.", "sample": true },
+    { "label": "Stored for the evening", "share": 33, "text": "Midday surplus kept in the battery and used after dark, instead of bought at the evening rate.", "sample": true },
+    { "label": "Sold to the grid", "share": 22, "text": "Whatever is left over is exported, and your energy supplier pays you for it.", "sample": true }
+  ]
+}

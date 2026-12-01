@@ -1,0 +1,9 @@
+{
+  "_comment": "How you work: the promises on the About page.",
+  "items": [
+    { "title": "Our own team, every time", "text": "The people who survey your roof are the people who fit it. We don't hand jobs on to subcontractors.", "sample": true },
+    { "title": "Honest numbers", "text": "Output estimates from local weather records and your real usage, never a sunny-day best case.", "sample": true },
+    { "title": "One fixed price", "text": "Every part listed on the quote, and the price doesn't change once you've said yes.", "sample": true },
+    { "title": "Here for the long run", "text": "Yearly health checks and one number to call for the life of the system, whoever holds the warranty.", "sample": true }
+  ]
+}
