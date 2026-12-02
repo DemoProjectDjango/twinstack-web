@@ -226,6 +226,8 @@ export async function getOverview(key) {
       proposalPreview: buildScript.includes("--proposal="),
       // Copies made before Claude could design the header and footer (edit-page.js --chrome).
       chromeDesign: editScript.includes("--chrome"),
+      // Copies whose scripts/translate.js can add languages and translate pages (the Languages tab).
+      languages: existsSync(path.join(dir, "scripts/translate.js")),
       // Copies made before knowledge/ existed have no notes or work log for Claude.
       memory: existsSync(path.join(dir, KNOWLEDGE_SCRIPT)),
     },

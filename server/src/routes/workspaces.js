@@ -86,6 +86,7 @@ import { planSetup, saveSetup } from "../site-setup.js";
 import { pendingBuild } from "../setup-build.js";
 import { APPEARANCE_MARKER, HEADER_FOOTER_FILES, HEADER_FOOTER_MARKERS, getNavigation, saveNavigation, setPageMenu } from "../navigation.js";
 import { SEO_FILES, SEO_MARKERS, installSeo, readSeo } from "../seo.js";
+import { readLanguages, readTranslation, saveTranslation } from "../languages.js";
 import { readCheckReport } from "../site-check.js";
 import { readMissingPages } from "../missing-pages.js";
 import { editPreviewText, replacePreviewImage, stylePreviewText } from "../text-edit.js";
@@ -1360,6 +1361,28 @@ workspacesRouter.put(
     const section = staticInfoSection(req.params.section);
     await logOwnerEdit(key, { command: "owner:business-info", file: section.file, instruction: `The owner updated ${section.label}` });
     res.json(info);
+  }),
+);
+
+// The Languages tab: whether the copy can translate, and the last translation status (languages.js).
+workspacesRouter.get(
+  "/:owner/:repo/languages",
+  handle(async (req, res) => res.json(await readLanguages(keyFor(req)))),
+);
+
+// A page and its translation, for writing the translation by hand (languages.js).
+workspacesRouter.get(
+  "/:owner/:repo/languages/page",
+  handle(async (req, res) => res.json(await readTranslation(keyFor(req), req.query.code, req.query.file))),
+);
+
+workspacesRouter.put(
+  "/:owner/:repo/languages/page",
+  handle(async (req, res) => {
+    const key = keyFor(req);
+    const saved = await saveTranslation(key, req.body ?? {});
+    await logOwnerEdit(key, { command: "owner:translate", file: saved.translation, instruction: `The owner translated ${saved.file} by hand` });
+    res.json({ ...saved, status: await getStatus(key) });
   }),
 );
 

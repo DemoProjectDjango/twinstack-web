@@ -60,7 +60,7 @@ export function AskClaude({ placeholder, suggestions }: { placeholder?: string; 
 
   if (!claude.ready) {
     return (
-      <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center gap-2.5 rounded-[18px] bg-background p-3 text-sm text-zinc-600 shadow-[0_1px_2px_rgba(0,0,0,.06),0_10px_30px_rgba(21,21,26,.08)] dark:text-zinc-400">
+      <div className="pointer-events-auto mx-auto flex w-full max-w-3xl flex-wrap items-center gap-2.5 rounded-[18px] bg-background p-3 text-sm text-zinc-600 shadow-[0_1px_2px_rgba(0,0,0,.06),0_10px_30px_rgba(21,21,26,.08)] dark:text-zinc-400">
         {mark}
         <span>The AI can make changes for you: just describe what you want.</span>
         <Link href={claude.setupHref} className="font-semibold text-foreground underline">
@@ -87,7 +87,7 @@ export function AskClaude({ placeholder, suggestions }: { placeholder?: string; 
       ref={boxRef}
       {...drop.handlers}
       onFocus={() => setExpanded(true)}
-      className={`mx-auto w-full rounded-[18px] bg-background shadow-[0_1px_2px_rgba(0,0,0,.06),0_10px_30px_rgba(21,21,26,.08)] transition-[max-width,padding] duration-300 ease-out motion-reduce:transition-none ${open ? "max-w-3xl p-3" : "max-w-md cursor-text p-2 ring-2 ring-indigo-400/70 shadow-[0_0_0_6px_rgba(99,102,241,.12),0_10px_30px_rgba(79,70,229,.25)] hover:ring-indigo-500 dark:ring-indigo-500/70"} ${drop.over ? "outline-2 outline-dashed outline-indigo-400" : ""}`}
+      className={`pointer-events-auto mx-auto w-full rounded-[18px] bg-background shadow-[0_1px_2px_rgba(0,0,0,.06),0_10px_30px_rgba(21,21,26,.08)] transition-[max-width,padding] duration-300 ease-out motion-reduce:transition-none ${open ? "max-w-3xl p-3" : "max-w-md cursor-text p-2 ring-2 ring-indigo-400/70 shadow-[0_0_0_6px_rgba(99,102,241,.12),0_10px_30px_rgba(79,70,229,.25)] hover:ring-indigo-500 dark:ring-indigo-500/70"} ${drop.over ? "outline-2 outline-dashed outline-indigo-400" : ""}`}
     >
       {/* Opens upward (the bar sits at the foot of the window) by its row growing from 0 to its height. */}
       <div

@@ -24,6 +24,7 @@ export type SiteSection =
   | "sections"
   | "tree"
   | "schedule"
+  | "languages"
   | "memory"
   | "files"
   | "styles"

@@ -34,6 +34,7 @@ import { PublishClashes } from "./PublishClashes";
 import { PublishNote } from "./PublishNote";
 import { PublishedPages } from "./PublishedPages";
 import { SchedulePanel } from "./SchedulePanel";
+import { LanguagesPanel } from "./LanguagesPanel";
 import { SeoPanel } from "./SeoPanel";
 import { SiteContext, useSite, type PageEditMode, type SiteContextValue, type SiteSection } from "./site-context";
 import { usePublishNow, usePublishing, useSiteTools, useSiteUpdate } from "./site-hooks";
@@ -169,7 +170,7 @@ const MAX_LOG_CHARS = 500_000;
 // The preview rebuilds this long after the last change, so a burst of saves builds once.
 const AUTO_PREVIEW_DELAY_MS = 1500;
 /** Commands that never change the site's files, so they don't make the preview out of date. */
-const READ_ONLY_COMMANDS = new Set(["preview", "check", "proposal-preview", "seo-audit", "changelog"]);
+const READ_ONLY_COMMANDS = new Set(["preview", "check", "proposal-preview", "seo-audit", "changelog", "languages-status"]);
 
 function runningJob(active: NonNullable<WorkspaceStatus["activeJob"]>): Job {
   return { ...active, status: "running", exitCode: null, output: "", truncated: false, next: 0 };
@@ -969,6 +970,7 @@ export function SiteManager({ owner, repo, account, links }: { owner: string; re
               {section === "sections" && <StaticInfoPanel view="sections" />}
               {section === "tree" && <TreePanel />}
               {section === "schedule" && <SchedulePanel />}
+              {section === "languages" && <LanguagesPanel />}
               {section === "memory" && <MemoryPanel />}
               {section === "files" && <FilesPanel />}
               {section === "styles" && (
@@ -987,8 +989,9 @@ export function SiteManager({ owner, repo, account, links }: { owner: string; re
             </div>
 
             {withAiBar && (
-              // Stays at the bottom of the window as the screen scrolls, with the status strip above it.
-              <div className="sticky bottom-3 z-30 space-y-2 pt-2">
+              // Stays at the bottom of the window as the screen scrolls, with the status strip above it. The row is
+              // as wide as the screen, so it lets clicks through to what's under it; only the bar and strip take them.
+              <div className="pointer-events-none sticky bottom-3 z-30 space-y-2 pt-2">
                 <StatusStrip inline onShowLog={() => showSection("tools")} />
                 <AiBar />
               </div>

@@ -227,6 +227,8 @@ export type Overview = {
     pageMenus?: boolean;
     /** Its base.html loads the visit counter (assets/js/analytics.js) when site.config.json → analytics has a key. */
     analytics?: boolean;
+    /** It has scripts/translate.js: languages can be added and pages translated (the Languages tool). */
+    languages?: boolean;
     /** Its base.html shows the code content/data/scripts.json gives a page. */
     customScripts?: boolean;
   };

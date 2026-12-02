@@ -28,6 +28,9 @@ import {
   OFF_TOPIC_ANSWER,
   PACES,
   passagesFor,
+  fitsWhole,
+  stem,
+  WHOLE_SITE_CHARS,
   paceOf,
   declinedBefore,
   foldVisit,
@@ -566,6 +569,34 @@ describe("reading the whole site", () => {
     assert.ok(picked.length <= 700);
     assert.ok(picked.includes("last Thursday"));
     assert.equal(passagesFor("Short page.", "anything", 700), "Short page.");
+  });
+
+  it("sends a small site whole and a big one in pieces", () => {
+    const page = (n, length) => ({ url: `/${n}.html`, title: `Page ${n}`, description: "", text: "x".repeat(length) });
+    assert.equal(fitsWhole([page(1, 2_000), page(2, 3_000)]), true);
+    assert.equal(fitsWhole([page(1, WHOLE_SITE_CHARS - 1_000), page(2, 2_000)]), false);
+    assert.equal(fitsWhole([]), true);
+  });
+
+  it("matches word forms and everyday synonyms", () => {
+    assert.equal(stem("bookings"), "book");
+    assert.equal(stem("shipping"), "ship");
+    assert.equal(stem("prices"), "price");
+    const pages = [
+      { url: "/about.html", title: "About us", description: "Our story", text: "We started in 2010 and love what we do." },
+      { url: "/pets.html", title: "Pet policy", description: "Animals in the shop", text: "Well-behaved animals are welcome on a lead." },
+      { url: "/delivery.html", title: "Delivery", description: "Shipping options", text: "We ship across the UK in two days." },
+    ];
+    assert.equal(relevantPages(pages, "Can I bring my dog?", 1)[0].url, "/pets.html");
+    assert.equal(relevantPages(pages, "how much is shipping", 1)[0].url, "/delivery.html");
+  });
+
+  it("ranks a rare word above words every page uses", () => {
+    const pages = [
+      { url: "/a.html", title: "Books", description: "", text: "books books books books new books" },
+      { url: "/b.html", title: "Events", description: "", text: "books and a poetry evening" },
+    ];
+    assert.equal(relevantPages(pages, "poetry books", 1)[0].url, "/b.html");
   });
 });
 

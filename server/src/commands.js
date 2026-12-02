@@ -24,6 +24,7 @@ import { MAX_REFERENCES, copyReference, referencePath } from "./assistant/attach
 import { saveCheckReport } from "./site-check.js";
 import { buildSteps } from "./setup-build.js";
 import { scanMissingPages } from "./missing-pages.js";
+import { LANGUAGES_REPORT, languageCode, languageLabel } from "./languages.js";
 
 // Every command the site manager can run, mapped to the same scripts the
 // site's package.json runs. User input only ever becomes separate argv
@@ -75,6 +76,10 @@ async function renameRetrying(from, to) {
       await new Promise((resolve) => setTimeout(resolve, 200));
     }
   }
+}
+
+function languagesStatus() {
+  return script("translate.js", ["--status", `--json=${LANGUAGES_REPORT}`]);
 }
 
 function previewBuild() {
@@ -508,6 +513,65 @@ export const COMMANDS = {
       return [script("seo.js", [...args, `--report=${SEO_REPORT}`])];
     },
     prepare: (key, input) => (flag(input, "dryRun") && !flag(input, "all") ? clearProposal(key, [input.page]) : undefined),
+  },
+
+  // Multilingual sites (the copy's scripts/translate.js): each ends by saving the translation
+  // status where the Languages tab reads it (readLanguages in languages.js).
+  "languages-status": {
+    label: "Check translations",
+    steps: () => [languagesStatus()],
+  },
+
+  "language-add": {
+    label: "Add a language",
+    steps: (input) => {
+      const args = [`--add=${languageCode(input?.code)}`];
+      const label = languageLabel(input?.label);
+      if (label) args.push(`--label=${label}`);
+      return [script("translate.js", args), languagesStatus()];
+    },
+  },
+
+  // Shown to visitors, or kept for previews only (the language and its translations stay).
+  "language-show": {
+    label: "Show a language",
+    steps: (input) => [script("translate.js", [`--show=${languageCode(input?.code)}`]), languagesStatus()],
+  },
+
+  "language-hide": {
+    label: "Hide a language",
+    steps: (input) => [script("translate.js", [`--hide=${languageCode(input?.code)}`]), languagesStatus()],
+  },
+
+  // The language menu on the site: shown on every page or left out, and remembering a visitor's choice.
+  "language-menu": {
+    label: "Change the language menu",
+    steps: (input) => {
+      const args = [];
+      if (typeof input?.show === "boolean") args.push(`--menu=${input.show ? "on" : "off"}`);
+      if (typeof input?.remember === "boolean") args.push(`--remember=${input.remember ? "on" : "off"}`);
+      if (!args.length) throw new WorkspaceError("Say what to change: show or remember.", 400);
+      return [script("translate.js", args), languagesStatus()];
+    },
+  },
+
+  "language-remove": {
+    label: "Remove a language",
+    steps: (input) => [script("translate.js", [`--remove=${languageCode(input?.code)}`]), languagesStatus()],
+  },
+
+  // Every page missing in that language (update: true, the outdated ones too), or one page.
+  translate: {
+    label: "Translate pages with the AI",
+    claude: true,
+    needsKey: () => true,
+    steps: (input) => {
+      const args = [languageCode(input?.code)];
+      if (input?.page !== undefined) args.push(markdownPage(input));
+      if (flag(input, "update")) args.push("--update");
+      // A request per page, and a correction when its checks fail.
+      return [script("translate.js", args, 30 * MINUTE), languagesStatus()];
+    },
   },
 
   scaffold: {
