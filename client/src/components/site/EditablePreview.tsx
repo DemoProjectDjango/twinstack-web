@@ -227,9 +227,14 @@ export function EditablePreview({ dimmed, phone, onPath }: { dimmed: boolean; ph
     };
   });
 
+  // A page another screen asked for ("See it", "Edit on site"), kept until the frame has arrived
+  // there: a rebuild that reloads the frame meanwhile resets `restore` to where the frame was,
+  // which lost the request whenever the AI's work was rebuilding the preview.
+  const wantedPage = useRef<{ path: string; tries: number } | null>(null);
   function go(url: string) {
     if (!base) return;
     const path = `${base}${url}`;
+    wantedPage.current = { path, tries: 0 };
     // If the frame is still loading, it goes there once it's ready.
     restore.current = { path, y: 0, went: false };
     post(frameRef.current, { type: "go", path });
@@ -365,6 +370,15 @@ export function EditablePreview({ dimmed, phone, onPath }: { dimmed: boolean; ph
       if (data.type === "ready") {
         readySinceLoad.current = true;
         setSilent(false);
+        const asked = wantedPage.current;
+        if (asked) {
+          // Three tries: a page that isn't there (its 404) never matches.
+          if (bare(asked.path) !== bare(data.path) && asked.tries++ < 3) {
+            post(frameRef.current, { type: "go", path: asked.path });
+            return;
+          }
+          wantedPage.current = null;
+        }
         const wanted = restore.current;
         if (wanted && !wanted.went && bare(wanted.path) !== bare(data.path)) {
           wanted.went = true;

@@ -52,6 +52,10 @@ export const SUGGESTIONS: Record<SiteSection | "page", { placeholder: string; it
     placeholder: "Plan pages for later…",
     items: ["Schedule a blog post for next Monday about our summer menu", "What's scheduled at the moment?"],
   },
+  languages: {
+    placeholder: "Ask about your site's languages…",
+    items: ["Which pages still need translating?", "Check the French homepage reads naturally"],
+  },
   memory: {
     placeholder: "Tell the AI something to always remember…",
     items: ["Always write in British English", "Our audience is busy parents; keep it simple", "What do you know about my site so far?"],
