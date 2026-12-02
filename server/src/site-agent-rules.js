@@ -682,7 +682,7 @@ export const FULL_TEXT_MAX = 12_000;
 
 /**
  * The parts of a page's `text` that matter for `query`, in page order, at most `max` characters:
- * the text split into passages of a few sentences, the ones sharing the most words with the query
+ * the text split into passages of a few sentences, the ones that rank highest for the query (BM25)
  * kept (the page's opening always, for context). The whole text when it's short enough.
  */
 export function passagesFor(text, query, max = 1_500) {
@@ -699,13 +699,9 @@ export function passagesFor(text, query, max = 1_500) {
     current += sentence;
   }
   if (current.trim()) passages.push(current.trim());
-  const words = new Set(String(query ?? "").toLowerCase().match(WORD) ?? []);
-  const scored = passages.map((passage, i) => {
-    const lower = passage.toLowerCase();
-    let score = i === 0 ? 0.5 : 0;
-    for (const word of words) if (lower.includes(word)) score += 1;
-    return { passage, i, score };
-  });
+  // BM25 across the page's own passages; the opening gets a little extra, for context.
+  const ranks = bm25(passages.map(terms), queryTerms(query));
+  const scored = passages.map((passage, i) => ({ passage, i, score: ranks[i] + (i === 0 ? 0.5 : 0) }));
   const chosen = [];
   let used = 0;
   for (const p of [...scored].sort((a, b) => b.score - a.score || a.i - b.i)) {
@@ -719,22 +715,117 @@ export function passagesFor(text, query, max = 1_500) {
     .join(" ");
 }
 
-const WORD = /[a-z0-9]{3,}/g;
+// The most page text (titles, descriptions and text, in characters, about 4 a token) sent whole
+// with every answer. Past it, the agent picks pages and passages (relevantPages, passagesFor).
+export const WHOLE_SITE_CHARS = 24_000;
 
-/** The `limit` pages that best match `text` (shared words in title, description and text), in order. */
-export function relevantPages(pages, text, limit = 8) {
-  const words = new Set(String(text ?? "").toLowerCase().match(WORD) ?? []);
-  const scored = pages.map((page, i) => {
-    const title = page.title.toLowerCase();
-    const body = `${page.description} ${page.text}`.toLowerCase();
-    let score = 0;
-    for (const word of words) {
-      if (title.includes(word)) score += 3;
-      if (body.includes(word)) score += 1;
+/** Whether every page of the site, in full, fits in one answer's prompt. */
+export function fitsWhole(pages) {
+  let total = 0;
+  for (const p of pages) {
+    total += p.title.length + p.url.length + (p.description?.length ?? 0) + (p.text?.length ?? 0) + 8;
+    if (total > WHOLE_SITE_CHARS) return false;
+  }
+  return true;
+}
+
+/* ------------------------------------------------------------ ranking (BM25) */
+
+// Words that say nothing about what a visitor wants.
+const STOPWORDS = new Set(
+  "the and for are but not you your yours our ours can could would should will what when where which who whom why how does did doe has have had was were been being this that these those with from into onto about there here they them their its it's i'm just any some all get got want need like please tell know there's".split(" "),
+);
+
+// A few everyday ways visitors ask for what a site calls something else. Both directions; keep it small.
+const SYNONYMS = [
+  ["open", "hour", "opening", "closed", "close", "time"],
+  ["price", "cost", "fee", "pricing", "charge", "rate", "much"],
+  ["contact", "email", "phone", "call", "reach", "touch"],
+  ["donate", "donation", "give", "gift", "support"],
+  ["book", "booking", "appointment", "reserve", "reservation", "schedule"],
+  ["deliver", "delivery", "shipping", "ship", "post"],
+  ["job", "career", "vacancy", "hiring", "work"],
+  ["refund", "return", "exchange"],
+  ["location", "address", "where", "find", "direction"],
+  ["pet", "dog", "cat", "animal"],
+];
+const SYNONYM_OF = new Map();
+for (const group of SYNONYMS) {
+  const stems = group.map(stem);
+  for (const s of stems) SYNONYM_OF.set(s, [...new Set([...(SYNONYM_OF.get(s) ?? []), ...stems.filter((x) => x !== s)])]);
+}
+
+/** A light English stemmer: enough to match "bookings" with "booking" and "book", "prices" with "price". */
+export function stem(word) {
+  let w = String(word).toLowerCase();
+  if (w.length <= 3) return w;
+  if (w.endsWith("ies") && w.length > 4) w = `${w.slice(0, -3)}y`;
+  else if (w.endsWith("sses")) w = w.slice(0, -2);
+  else if (w.endsWith("s") && !w.endsWith("ss") && !w.endsWith("us")) w = w.slice(0, -1);
+  for (const suffix of ["ing", "ed", "ly"]) {
+    if (w.endsWith(suffix) && w.length - suffix.length >= 3) {
+      w = w.slice(0, -suffix.length);
+      if (/([^aeiouls])\1$/.test(w)) w = w.slice(0, -1); // "shipping" → "shipp" → "ship"
+      break;
     }
-    return { page, score, i };
+  }
+  return w;
+}
+
+/** The stemmed words of `text` that carry meaning, in order (repeats kept). */
+export function terms(text) {
+  return (String(text ?? "").toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [])
+    .filter((w) => (w.length >= 3 || /^\d+$/.test(w)) && !STOPWORDS.has(w))
+    .map(stem);
+}
+
+/** A query's terms, each with a weight: 1 for the visitor's own words, SYNONYM_WEIGHT for related ones. */
+function queryTerms(query) {
+  const weights = new Map();
+  for (const t of terms(query)) weights.set(t, 1);
+  for (const t of [...weights.keys()]) for (const s of SYNONYM_OF.get(t) ?? []) if (!weights.has(s)) weights.set(s, SYNONYM_WEIGHT);
+  return weights;
+}
+const SYNONYM_WEIGHT = 0.4;
+const BM25_K1 = 1.2;
+const BM25_B = 0.75;
+
+/** BM25 scores of `docs` (arrays of terms) for `query`'s weighted terms, one per doc. */
+function bm25(docs, query) {
+  const n = docs.length;
+  if (!n || !query.size) return docs.map(() => 0);
+  const avg = docs.reduce((sum, d) => sum + d.length, 0) / n || 1;
+  const counts = docs.map((d) => {
+    const c = new Map();
+    for (const t of d) c.set(t, (c.get(t) ?? 0) + 1);
+    return c;
   });
-  return scored
+  const df = new Map();
+  for (const t of query.keys()) df.set(t, counts.reduce((k, c) => k + (c.has(t) ? 1 : 0), 0));
+  return counts.map((c, i) => {
+    let score = 0;
+    for (const [t, weight] of query) {
+      const tf = c.get(t);
+      if (!tf) continue;
+      const idf = Math.log(1 + (n - df.get(t) + 0.5) / (df.get(t) + 0.5));
+      score += weight * idf * ((tf * (BM25_K1 + 1)) / (tf + BM25_K1 * (1 - BM25_B + (BM25_B * docs[i].length) / avg)));
+    }
+    return score;
+  });
+}
+
+/** The `limit` pages that best match `text` (BM25 over title, description and text; the title counts three times), in order. */
+export function relevantPages(pages, text, limit = 8) {
+  const query = queryTerms(text);
+  const scores = bm25(
+    pages.map((page) => {
+      const title = terms(page.title);
+      return [...title, ...title, ...title, ...terms(`${page.description} ${page.text}`)];
+    }),
+    query,
+  );
+  return pages
+    .map((page, i) => ({ page, score: scores[i], i }))
     .sort((a, b) => b.score - a.score || a.i - b.i)
     .slice(0, limit)
     .map((s) => s.page);
