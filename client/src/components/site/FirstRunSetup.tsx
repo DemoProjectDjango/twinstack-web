@@ -6,10 +6,9 @@ import { creditsFailedSnapshot, creditsSnapshot, subscribeCredits } from "@/lib/
 import { TEMPLATE_SITE_NAME as TEMPLATE_NAME } from "@/lib/repos";
 import { clearPendingSetup, peekPendingSetup, readAsBase64, setupBody, type SetupAnswers } from "@/lib/setup";
 import { clearSiteEntry, readSiteEntry } from "@/lib/site-entry";
-import { SetupFlow } from "../setup/SetupFlow";
 import { markVisited } from "./HomePanel";
 import { useSite } from "./site-context";
-import { Button, ErrorText } from "./ui";
+import { Button, ErrorText, inputClass } from "./ui";
 
 // A new site's setup. Create a new site asks its questions before the site exists (setup/SetupFlow:
 // what the business does, a brief, the AI's analysis and the questions it chose, then a review), and
@@ -18,11 +17,10 @@ import { Button, ErrorText } from "./ui";
 // header's name and logo, the notes' site profile), makes the pages to write and saves the build's
 // plan; then the server builds the site as one job (site-build, server/src/setup-build.js): the
 // homepage, a matching header and footer, and the pages the owner chose to have made now.
-// A site entered from the dashboard without those answers (a repo brought in, or the editor reloaded
-// after creating) gets the same questions here instead, with its name first, until it has a real
-// name and says what the business does (site.config.json `description`, which Business info also
-// sets). Never on a reload (lib/site-entry.ts), and SiteManager mounts it, so moving between screens
-// doesn't bring it back. Skipping hides it for this visit.
+// A site entered from the dashboard without those answers (one made before, or a repo brought in) is
+// only asked what the business does (DescribeSite), until it says (site.config.json `description`,
+// which Business info also sets). Never on a reload (lib/site-entry.ts), and SiteManager mounts it,
+// so moving between screens doesn't bring it back. Skipping hides it for this visit.
 
 export function FirstRunSetup() {
   const { owner, repo, overview } = useSite();
@@ -38,13 +36,11 @@ export function FirstRunSetup() {
 
   if (hidden || !overview) return null;
   if (pending) return <AutoSetup setup={pending} onDone={() => setHidden(true)} />;
-  const siteName = overview.site.name?.trim();
-  const named = Boolean(siteName) && siteName !== TEMPLATE_NAME;
-  // Servers from before `description` was sent: the old rule, the name the site was created with.
-  const described = overview.site.description === undefined ? named && siteName !== overview.displayName : Boolean(overview.site.description.trim());
-  if (named && described) return null;
+  // A site that's already made is only asked what the business does (its name is set when it's
+  // created, and Business info changes it). Servers from before `description` was sent: never asked.
+  if (overview.site.description === undefined || overview.site.description.trim()) return null;
 
-  return <AskSetup onDone={() => setHidden(true)} />;
+  return <DescribeSite onDone={() => setHidden(true)} />;
 }
 
 /** Saves the setup's answers into the site, then starts its build. Throws when a save fails. */
@@ -171,25 +167,68 @@ function AutoSetup({ setup, onDone }: { setup: SetupAnswers; onDone: () => void 
   );
 }
 
-/** The setup questions for a site that opened without answers, its name first. */
-function AskSetup({ onDone }: { onDone: () => void }) {
-  const { owner, repo, overview, claude } = useSite();
-  const apply = useApplySetup();
+/**
+ * For a site that exists but doesn't say what the business does: that one question, saved as
+ * site.config.json `description` (Business info's About, the same route). The rest of the setup
+ * (templates, the brief, the AI's questions and plan) belongs to Create a new site.
+ */
+function DescribeSite({ onDone }: { onDone: () => void }) {
+  const { owner, repo, overview, refresh } = useSite();
+  const [text, setText] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<unknown>(null);
+  const description = text.trim();
+
+  async function save(e: React.FormEvent) {
+    e.preventDefault();
+    if (!description || saving) return;
+    setSaving(true);
+    setError(null);
+    try {
+      await api(workspacePath(owner, repo, "/static-info/site"), { method: "PUT", body: { data: { description } } });
+      await refresh();
+      onDone();
+    } catch (err) {
+      setError(err);
+      setSaving(false);
+    }
+  }
+
   const siteName = overview?.site.name?.trim();
-  const name = siteName && siteName !== TEMPLATE_NAME ? siteName : (overview?.displayName ?? "");
+  const name = siteName && siteName !== TEMPLATE_NAME ? siteName : overview?.displayName?.trim();
   return (
-    <SetupFlow
-      name={name}
-      askName
-      title="Set up your site"
-      planUrl={workspacePath(owner, repo, "/setup/plan")}
-      finishLabel={claude.ready ? "Build my site" : "Save my answers"}
-      finishNote={claude.ready ? "Then the AI builds your site from your answers." : undefined}
-      onCancel={onDone}
-      onDone={async (setup) => {
-        await apply(setup);
-        onDone();
-      }}
-    />
+    <SetupWindow onCancel={onDone}>
+      <form onSubmit={save} className="p-6 sm:p-8">
+        <h2 id="first-run-heading" className="text-2xl font-semibold tracking-tight">
+          What does {name || "your business"} do?
+        </h2>
+        <p className="mt-2 text-sm text-zinc-500">
+          One or two sentences, the way you&apos;d tell a customer. It goes under your name on the homepage and in search results.
+        </p>
+        <textarea
+          autoFocus
+          rows={3}
+          maxLength={300}
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          placeholder="A family bakery making sourdough, pastries and celebration cakes every morning."
+          aria-labelledby="first-run-heading"
+          className={`${inputClass} mt-5 w-full resize-none`}
+        />
+        {error ? (
+          <div className="mt-3">
+            <ErrorText error={error} />
+          </div>
+        ) : null}
+        <div className="mt-6 flex items-center gap-2">
+          <Button type="button" variant="ghost" onClick={onDone} className="px-4 py-2 text-zinc-500">
+            Skip
+          </Button>
+          <Button type="submit" variant="primary" disabled={!description || saving} className="ml-auto px-5 py-2">
+            {saving ? "Saving…" : "Save"}
+          </Button>
+        </div>
+      </form>
+    </SetupWindow>
   );
 }
