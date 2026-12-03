@@ -1,21 +1,24 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { api, workspacePath, type WorkspaceStatus } from "@/lib/site-api";
 import { toast } from "@/lib/toast";
-import { BRING_IN_ALL_EVENT } from "./OriginalPages";
+import { BRING_IN_ALL_EVENT, type BringInRequest } from "./OriginalPages";
 import { useSite } from "./site-context";
-import { ErrorText } from "./ui";
+import { Button, ErrorText } from "./ui";
+import { ZipReview, type ZipChoice, type ZipReviewData } from "./ZipReview";
 
 // Upload a website (.zip) (server/src/site-zip.js): a whole website's files, from a zip of its
 // folder. It goes up in pieces (the server in front takes 16 MB a request), is unpacked on the
-// server with strict limits, and its pages are then brought in looking as they did, by "Pages from
-// your old site" (OriginalPages), which this starts.
+// server with strict limits beside the site (not into it), and the owner then chooses what to add
+// (ZipReview): new pages and files start ticked, anything that would replace what the site has
+// starts unticked. The chosen pages are then brought in looking as they did, by "Pages from your
+// old site" (OriginalPages), which this starts.
 
 const MAX_MB = 200;
 const PIECE_BYTES = 6 * 1024 * 1024;
 
-type Finished = { pages: string[]; files: number; replaced?: number; skipped: { name: string; reason: string }[]; status: WorkspaceStatus };
+type Applied = { pages: string[]; files: number; replaced: number; left: number; status: WorkspaceStatus };
 
 /** A slice of the file as base64 (without the data: prefix). */
 function piece(blob: Blob): Promise<string> {
@@ -32,11 +35,27 @@ export function SiteZipUpload() {
   const [progress, setProgress] = useState<number | null>(null);
   const [stage, setStage] = useState<"uploading" | "unpacking" | null>(null);
   const [error, setError] = useState<unknown>(null);
-  const [result, setResult] = useState<Finished | null>(null);
+  const [review, setReview] = useState<ZipReviewData | null>(null);
+  // Errors from adding or cancelling: shown in the window while it's open, under the notice otherwise.
+  const [reviewError, setReviewError] = useState<unknown>(null);
+  const waiting = useRef<HTMLDivElement>(null);
+  const [applying, setApplying] = useState(false);
+  // The review window is open (it opens after an upload; a waiting upload found on load waits for a press).
+  const [open, setOpen] = useState(false);
+
+  // An upload still waiting for a choice (from before a reload) comes back.
+  useEffect(() => {
+    let cancelled = false;
+    api<{ review: ZipReviewData | null }>(workspacePath(owner, repo, "/site-zip/review"))
+      .then((data) => !cancelled && setReview(data.review))
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [owner, repo]);
 
   async function upload(file: File) {
     setError(null);
-    setResult(null);
     if (!/\.zip$/i.test(file.name)) {
       setError(new Error("Choose a .zip file: the website's folder, compressed."));
       return;
@@ -45,6 +64,7 @@ export function SiteZipUpload() {
       setError(new Error(`${file.name} is over ${MAX_MB} MB. Leave out videos and very large files, then compress the folder again.`));
       return;
     }
+    setReview(null);
     try {
       setStage("uploading");
       setProgress(0);
@@ -56,14 +76,8 @@ export function SiteZipUpload() {
         setProgress(Math.round(((index + 1) / pieces) * 100));
       }
       setStage("unpacking");
-      const finished = await api<Finished>(workspacePath(owner, repo, "/site-zip/finish"), { method: "POST", body: { id, name: file.name } });
-      setStatus(finished.status);
-      setResult(finished);
-      await refresh();
-      const updated = finished.replaced ? ` (${finished.replaced} replaced their earlier versions)` : "";
-      toast.success(`Added ${finished.pages.length} ${finished.pages.length === 1 ? "page" : "pages"} and ${finished.files} files from ${file.name}${updated}. Bringing the pages in now.`);
-      // The list below brings every page in, looking as it did.
-      window.dispatchEvent(new Event(BRING_IN_ALL_EVENT));
+      setReview(await api<ZipReviewData>(workspacePath(owner, repo, "/site-zip/finish"), { method: "POST", body: { id, name: file.name } }));
+      setOpen(true);
     } catch (err) {
       setError(err);
     } finally {
@@ -72,7 +86,48 @@ export function SiteZipUpload() {
     }
   }
 
-  const working = stage !== null;
+  async function apply({ paths, useChrome }: ZipChoice) {
+    setReviewError(null);
+    setApplying(true);
+    try {
+      const applied = await api<Applied>(workspacePath(owner, repo, "/site-zip/apply"), { method: "POST", body: { paths } });
+      setStatus(applied.status);
+      setReview(null);
+      setOpen(false);
+      await refresh();
+      const kept = applied.left ? ` Kept ${applied.left} of your own.` : "";
+      const pages = applied.pages.length;
+      const others = applied.files - pages;
+      const added = [pages && `${pages} ${pages === 1 ? "page" : "pages"}`, others && `${others} ${others === 1 ? "file" : "files"}`].filter(Boolean).join(" and ");
+      toast.success(`Added ${added || "nothing new"}.${kept}${pages ? ` Bringing ${pages === 1 ? "the page" : "the pages"} in now.` : ""}`);
+      // The list below brings the chosen pages in, looking as they did.
+      if (pages) window.dispatchEvent(new CustomEvent<BringInRequest>(BRING_IN_ALL_EVENT, { detail: { files: applied.pages, useChrome } }));
+    } catch (err) {
+      setReviewError(err);
+    } finally {
+      setApplying(false);
+    }
+  }
+
+  async function cancel() {
+    setReviewError(null);
+    try {
+      await api(workspacePath(owner, repo, "/site-zip/review"), { method: "DELETE" });
+      setReview(null);
+      setOpen(false);
+    } catch (err) {
+      setReviewError(err);
+    }
+  }
+
+  function closeReview() {
+    setOpen(false);
+    setReviewError(null);
+    // On a phone the "not on your website yet" card sits at the bottom: keep the notice above it.
+    requestAnimationFrame(() => waiting.current?.scrollIntoView({ block: "center", behavior: "smooth" }));
+  }
+
+  const working = stage !== null || applying;
   return (
     <section aria-label="Upload a website" className="rounded-lg border border-dashed border-zinc-300 p-4 dark:border-zinc-700">
       <div className="flex flex-wrap items-center gap-3">
@@ -107,20 +162,32 @@ export function SiteZipUpload() {
       )}
       {!claude.ready && <p className="mt-2 text-xs text-zinc-500">{claude.reason}</p>}
       {error ? <ErrorText error={error} /> : null}
-      {result && result.skipped.length > 0 && (
-        <details className="mt-3 text-sm">
-          <summary className="cursor-pointer text-zinc-600 dark:text-zinc-400">
-            {result.skipped.length} {result.skipped.length === 1 ? "file was" : "files were"} left out
-          </summary>
-          <ul className="mt-2 max-h-48 space-y-1 overflow-y-auto text-xs text-zinc-500">
-            {result.skipped.map((s) => (
-              <li key={s.name} className="break-all">
-                {s.name}: {s.reason}
-              </li>
-            ))}
-          </ul>
-        </details>
+      {review && !open && (
+        <div ref={waiting} className="mt-3 flex flex-wrap items-center gap-2 rounded-md bg-zinc-50 px-3 py-2 text-sm dark:bg-zinc-900">
+          <span className="min-w-0 flex-1 basis-56">
+            <span className="font-medium">{review.name}</span> is uploaded and waiting: nothing is added until you choose.
+          </span>
+          {reviewError ? <div className="basis-full"><ErrorText error={reviewError} /></div> : null}
+          <Button variant="primary" disabled={busy} onClick={() => setOpen(true)}>
+            Choose what to add
+          </Button>
+          <Button variant="ghost" disabled={busy} onClick={() => void cancel()}>
+            Cancel upload
+          </Button>
+        </div>
       )}
+      {review && open && (
+        <ZipReview
+          key={`${review.name}:${review.items.length}`}
+          review={review}
+          working={applying || busy}
+          onApply={(choice) => void apply(choice)}
+          onCancel={() => void cancel()}
+          onClose={closeReview}
+          error={reviewError}
+        />
+      )}
+
     </section>
   );
 }

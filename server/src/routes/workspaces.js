@@ -7,7 +7,7 @@ import { describeTaskSize, taskSize } from "../task-size.js";
 import { usageTarget } from "../usage-history.js";
 import { publicJobView } from "../model-words.js";
 import { listOriginalPages, prepareOriginalPage } from "../original-pages.js";
-import { importZip, newZipUpload, receiveZipChunk } from "../site-zip.js";
+import { applyZipReview, discardZipReview, importZip, newZipUpload, readZipReview, receiveZipChunk } from "../site-zip.js";
 import { DEFAULT_PAGES, MAX_PAGES, clearCopiedWebsite, copiedPageShot, copyWebsiteStep, finishCopiedWebsite, normaliseStartUrl, prepareCopiedPage, readCopiedWebsite } from "../copy-website.js";
 import { config } from "../config.js";
 import { getClaudeModel, getSiteDisplayName, noteSetupPublished, noteSetupSignal } from "../db.js";
@@ -661,14 +661,43 @@ workspacesRouter.post(
   handle(async (req, res) => res.json(await receiveZipChunk(keyFor(req), req.body ?? {}))),
 );
 
+// Unpacks the zip beside the site and answers what's in it compared with the site: nothing is added yet.
 workspacesRouter.post(
   "/:owner/:repo/site-zip/finish",
+  handle(async (req, res) => res.json(await importZip(keyFor(req), req.body ?? {}))),
+);
+
+// The upload waiting for the owner's choice (after a reload), or null.
+workspacesRouter.get(
+  "/:owner/:repo/site-zip/review",
+  handle(async (req, res) => res.json({ review: await readZipReview(keyFor(req)) })),
+);
+
+workspacesRouter.delete(
+  "/:owner/:repo/site-zip/review",
+  handle(async (req, res) => {
+    await discardZipReview(keyFor(req));
+    res.json({ ok: true });
+  }),
+);
+
+const count = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+// Adds the files the owner chose; the client then brings the chosen pages in.
+workspacesRouter.post(
+  "/:owner/:repo/site-zip/apply",
   handle(async (req, res) => {
     const key = keyFor(req);
-    const result = await importZip(key, req.body ?? {});
-    // The pages are brought in next, with the newest converter.
-    await updateCopyTools(key, templateToken(req.user, await getAccessToken(req, res)));
-    await logOwnerEdit(key, { command: "owner:files", file: "static/", instruction: `The owner uploaded a website as a zip: ${result.pages.length} pages and ${result.files} files` });
+    const result = await applyZipReview(key, req.body ?? {});
+    if (result.files) {
+      // The pages are brought in next, with the newest converter.
+      if (result.pages.length) await updateCopyTools(key, templateToken(req.user, await getAccessToken(req, res)));
+      await logOwnerEdit(key, {
+        command: "owner:files",
+        file: "static/",
+        instruction: `The owner added ${count(result.pages.length, "page")} and ${count(result.files - result.pages.length, "other file")} from an uploaded website (${result.name})${result.left ? `, keeping ${result.left} of the site's own` : ""}`,
+      });
+    }
     res.json({ ...result, status: await getStatus(key) });
   }),
 );

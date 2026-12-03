@@ -24,6 +24,9 @@ const MAX_PASSES = 3;
 const RETRY_PAUSE_MS = 15_000;
 // How long to wait for a command still running (from before a reload, or another tab) to finish.
 const FREE_WAIT_MS = 15 * 60_000;
+// How often, and how far apart, preparing a page is tried while the site is busy.
+const PREPARE_TRIES = 6;
+const PREPARE_RETRY_MS = 2000;
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 // What's left of a "Bring in", per site and tab, so a reload or a visit to another page carries on
@@ -37,12 +40,24 @@ function readSavedQueue(owner: string, repo: string): string[] {
     return [];
   }
 }
-function saveQueue(owner: string, repo: string, files: string[]) {
+// Whether the run may give the site the pages' header and footer ("keep" when the owner said no,
+// after uploading a zip), kept beside the queue so a resumed run honours it.
+const chromeKey = (owner: string, repo: string) => `${queueKey(owner, repo)}:chrome`;
+function saveQueue(owner: string, repo: string, files: string[], useChrome?: boolean) {
   try {
     if (files.length) window.sessionStorage.setItem(queueKey(owner, repo), JSON.stringify(files));
     else window.sessionStorage.removeItem(queueKey(owner, repo));
+    if (files.length && useChrome === false) window.sessionStorage.setItem(chromeKey(owner, repo), "keep");
+    else window.sessionStorage.removeItem(chromeKey(owner, repo));
   } catch {
     // It just won't carry on after a reload.
+  }
+}
+function savedUseChrome(owner: string, repo: string) {
+  try {
+    return window.sessionStorage.getItem(chromeKey(owner, repo)) === "keep" ? false : undefined;
+  } catch {
+    return undefined;
   }
 }
 
@@ -79,8 +94,12 @@ function rawReason(output: string) {
   return lines.slice(-3).join(" ") || "It stopped without saying why.";
 }
 
-/** Asks the list to bring in every page not in yet (after a website was uploaded as a zip). */
+/**
+ * Asks the list to bring pages in (after a website was uploaded as a zip): `files` only those (every
+ * page not in yet when missing), `useChrome: false` never giving the site their header and footer.
+ */
 export const BRING_IN_ALL_EVENT = "twinstack:original-pages-bring-in-all";
+export type BringInRequest = { files?: string[]; useChrome?: boolean };
 
 export function OriginalPages() {
   // Once everything is in and live, the list folds to one line; this opens it again.
@@ -142,24 +161,33 @@ export function OriginalPages() {
   }
 
   /** Brings one page in; throws why it didn't work. */
-  async function bringInOne(file: string) {
+  async function bringInOne(file: string, useChrome?: boolean) {
     // What was running may have been this very page (its conversion carried on while the page
     // reloaded): then it's in already, and converting it again would only spend credits.
     if (await waitUntilFree()) {
       const latest = await api<{ pages: OriginalPage[] }>(workspacePath(owner, repo, "/original-pages")).catch(() => null);
       if (latest?.pages.find((p) => p.file === file)?.broughtIn) return;
     }
-    let prepared: Prepared;
-    try {
-      prepared = await api<Prepared>(workspacePath(owner, repo, "/original-pages/prepare"), { method: "POST", body: { file } });
-    } catch (err) {
-      if (err instanceof ApiError && (err.status === 401 || err.status === 403)) throw new StopAll(err.message);
-      throw err;
+    let prepared: Prepared | null = null;
+    // The site can be busy for a moment when this starts (the automatic preview, cancelled for it,
+    // still letting go of the site): a busy answer is waited out instead of counting as a failure.
+    for (let attempt = 1; !prepared; attempt++) {
+      try {
+        prepared = await api<Prepared>(workspacePath(owner, repo, "/original-pages/prepare"), { method: "POST", body: { file } });
+      } catch (err) {
+        if (err instanceof ApiError && (err.status === 401 || err.status === 403)) throw new StopAll(err.message);
+        if (err instanceof ApiError && err.status === 409 && /busy/i.test(err.message) && attempt < PREPARE_TRIES && !stopRef.current) {
+          await sleep(PREPARE_RETRY_MS);
+          continue;
+        }
+        throw err;
+      }
     }
     setStatus(prepared.status);
     // The header and footer most pages share become the site's (older servers: the homepage's).
     // A page with different ones keeps its own, so every page looks as it did.
-    const chrome = (prepared.chromeSource ?? prepared.address === "/") && overview?.features.pageConvertChrome;
+    // A run that was told which page gives them (or none) decides; otherwise the server's choice.
+    const chrome = (useChrome ?? prepared.chromeSource ?? prepared.address === "/") && overview?.features.pageConvertChrome;
     let job;
     try {
       job = await runAndWait("page-convert", {
@@ -184,9 +212,24 @@ export function OriginalPages() {
   // One page failing doesn't stop the others: the failed ones are tried again after the rest, and
   // a reason stays on a row only once every try has failed. The page the site's header and footer
   // come from goes first: the others are compared with what it gives the site.
-  async function bringIn(chosen: string[]) {
+  // `useChrome`: undefined as before (the page most share gives the site its header and footer,
+  // brought in first even when not chosen); false never; true from one of the chosen pages only.
+  async function bringIn(chosen: string[], useChrome?: boolean) {
     const source = pages?.find((p) => p.chromeSource && !p.broughtIn);
-    let files = source && !chosen.includes(source.file) ? [source.file, ...chosen] : chosen;
+    let chromeFile: string | null | undefined;
+    if (useChrome === false) chromeFile = null;
+    else if (useChrome) {
+      const fromChosen = (p: OriginalPage) => chosen.includes(p.file);
+      chromeFile = (pages?.find((p) => p.chromeSource && fromChosen(p)) ?? pages?.find((p) => p.address === "/" && fromChosen(p)) ?? null)?.file ?? chosen[0];
+    }
+    let files =
+      chromeFile !== undefined
+        ? chromeFile
+          ? [chromeFile, ...chosen.filter((f) => f !== chromeFile)]
+          : chosen
+        : source && !chosen.includes(source.file)
+          ? [source.file, ...chosen]
+          : chosen;
     const total = files.length;
     let done = 0;
     const reasons: Record<string, string> = {};
@@ -210,9 +253,9 @@ export function OriginalPages() {
           const rest = files.slice(index + 1);
           setWorking(file);
           setQueue([...rest, ...failedNow]);
-          saveQueue(owner, repo, [file, ...rest, ...failedNow]);
+          saveQueue(owner, repo, [file, ...rest, ...failedNow], useChrome);
           try {
-            await bringInOne(file);
+            await bringInOne(file, chromeFile === undefined ? undefined : file === chromeFile);
             delete reasons[file];
             setProgress({ done: ++done, total });
           } catch (err) {
@@ -251,12 +294,13 @@ export function OriginalPages() {
     bringInRef.current = bringIn;
   });
   useEffect(() => {
-    const onRequest = () => {
+    const onRequest = (event: Event) => {
+      const request = (event as CustomEvent<BringInRequest | null>).detail ?? {};
       void api<{ pages: OriginalPage[] }>(workspacePath(owner, repo, "/original-pages"))
         .then((data) => {
           setPages(data.pages);
-          const files = data.pages.filter((p) => !p.broughtIn).map((p) => p.file);
-          if (files.length) void bringInRef.current(files);
+          const files = data.pages.filter((p) => !p.broughtIn && (!request.files || request.files.includes(p.file))).map((p) => p.file);
+          if (files.length) void bringInRef.current(files, request.useChrome);
         })
         .catch((err) => setError(err));
     };
@@ -272,7 +316,9 @@ export function OriginalPages() {
       resumed.current = true;
       const waiting = new Set(pages.filter((p) => !p.broughtIn).map((p) => p.file));
       const rest = readSavedQueue(owner, repo).filter((file) => waiting.has(file));
-      if (rest.length) void bringIn(rest);
+      // The header and footer were given (or kept) by the first page of the run, before the reload.
+      const keep = savedUseChrome(owner, repo);
+      if (rest.length) void bringIn(rest, keep === false ? false : undefined);
       else saveQueue(owner, repo, []);
     }, 0);
     return () => clearTimeout(timer);

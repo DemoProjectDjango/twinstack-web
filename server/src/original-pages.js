@@ -58,7 +58,7 @@ const decodeEntities = (text) =>
     return ENTITIES[code.toLowerCase()] ?? whole;
   });
 
-const titleOf = (html) =>
+export const titleOf = (html) =>
   decodeEntities(html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? "").replace(/\s+/g, " ").trim().slice(0, 120) || null;
 
 // A page's header and footer as markup, roughly as the conversion finds them: the first <header>

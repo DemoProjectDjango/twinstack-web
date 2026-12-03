@@ -433,8 +433,9 @@ export async function workingTreeFingerprint(key) {
 }
 
 // What a signed preview URL serves: "site" is the last build (dist/), "proposal" the site built
-// with the pending Claude proposal applied (the proposal-preview command in commands.js).
-export const PREVIEW_ROOTS = { site: "dist", proposal: ".git/twinstack-proposal-site" };
+// with the pending Claude proposal applied (the proposal-preview command in commands.js), "upload"
+// an uploaded website's files waiting for the owner to choose what to add (site-zip.js).
+export const PREVIEW_ROOTS = { site: "dist", proposal: ".git/twinstack-proposal-site", upload: ".git/twinstack-zip-review/files" };
 
 export function previewPath(key, kind = "site") {
   // The site's signature is unchanged from before there were two kinds, so its URLs keep working.
