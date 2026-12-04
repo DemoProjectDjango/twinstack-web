@@ -49,9 +49,10 @@ app.set("trust proxy", 1);
 app.post("/api/stripe/webhook", express.raw({ type: "application/json", limit: "1mb" }), stripeWebhook);
 const json = express.json();
 // Keeping a proposal sends the whole page back, and converted pages with their
-// inline styles and scripts pass 100kb. 10mb matches Nginx's client_max_body_size.
+// inline styles and scripts pass 100kb, as does saving a translation of such a page
+// (languages.js caps it at 512kb). 10mb matches Nginx's client_max_body_size.
 const largeJson = express.json({ limit: "10mb" });
-const LARGE_JSON_PATH = /^\/api\/workspaces\/[^/]+\/[^/]+\/proposal\/apply$/;
+const LARGE_JSON_PATH = /^\/api\/workspaces\/[^/]+\/[^/]+\/(proposal\/apply|languages\/page)$/;
 const UPLOAD_PATH = /^\/api\/workspaces\/[^/]+\/[^/]+\/(uploads|files|files\/page|html-source|css\/source|scripts|brand\/image|assistant\/attachments|site-zip\/chunk)$/;
 app.use((req, res, next) => {
   if (UPLOAD_PATH.test(req.path)) return next();

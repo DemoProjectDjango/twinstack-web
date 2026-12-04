@@ -567,7 +567,7 @@ export class ApiError extends Error {
 }
 
 // Requests that may start Claude: the credits badge follows the run from then on.
-const STARTS_CLAUDE = /\/(commands\/[^/]+|assistant\/messages|site-update)$/;
+const STARTS_CLAUDE = /\/(commands\/[^/]+|assistant\/messages|site-update|languages\/text)$/;
 
 // Runs before every request that changes something (not job polling or cancelling): the site
 // editor uses it to stop its own preview rebuild, which would otherwise hold the workspace lock.
