@@ -27,7 +27,8 @@ type Report = {
   orphans: { file: string; lang: string }[];
 };
 /** `stale`: the site's tools, settings or pages changed after the report was made (a site update, say). */
-type Languages = { available: boolean; report: Report | null; stale?: boolean };
+/** `google`: Google's free website translator (site.config.json → googleTranslate); missing from older servers. */
+type Languages = { available: boolean; report: Report | null; stale?: boolean; google?: { supported: boolean; on: boolean } };
 
 // Common choices; any other code can be typed.
 const SUGGESTED = [
@@ -68,7 +69,8 @@ function ownName(code: string) {
 }
 
 export function LanguagesPanel() {
-  const { owner, repo, busy, run, version, overview } = useSite();
+  const { owner, repo, busy, run, version, overview, refresh } = useSite();
+  const [googleSaving, setGoogleSaving] = useState(false);
   const [data, setData] = useState<Languages | null>(null);
   const [error, setError] = useState<unknown>(null);
   // The language picked in the form; null until the owner picks one (then the first one the site doesn't have).
@@ -130,6 +132,20 @@ export function LanguagesPanel() {
   }
 
   const disabled = busy || !data;
+
+  async function setGoogle(on: boolean) {
+    setGoogleSaving(true);
+    setError(null);
+    try {
+      const google = await api<{ supported: boolean; on: boolean }>(workspacePath(owner, repo, "/languages/google"), { method: "PUT", body: { on } });
+      setData((d) => (d ? { ...d, google } : d));
+      await refresh();
+    } catch (err) {
+      setError(err);
+    } finally {
+      setGoogleSaving(false);
+    }
+  }
 
   return (
     <div className="space-y-6">
@@ -234,6 +250,28 @@ export function LanguagesPanel() {
             </div>
           ) : (
             <Notice tone="warning">Your site needs the latest site tools for these settings. Install the site update on Edit site, then come back here.</Notice>
+          )}
+        </Section>
+      )}
+
+      {data?.google && (
+        <Section
+          title="Google Translate"
+          description="Google's free translator: visitors pick any language from a small box in the bottom-left corner, and Google translates the page in their browser."
+        >
+          {data.google.supported ? (
+            <label className="flex cursor-pointer items-start gap-3" data-testid="google-translate">
+              <input type="checkbox" className="mt-1" checked={data.google.on} disabled={disabled || googleSaving} onChange={(e) => setGoogle(e.target.checked)} />
+              <span>
+                <span className="block text-sm font-medium">Let visitors translate with Google Translate</span>
+                <span className="block text-sm text-zinc-500">
+                  Free and in over 100 languages, but the translations are Google&apos;s own: you can&apos;t edit them, and search engines don&apos;t see them. It works
+                  alongside your own translations above. Publish to put it on your live site.
+                </span>
+              </span>
+            </label>
+          ) : (
+            <Notice tone="warning">Your site needs the latest site update for this. Install it on Edit site, then come back here.</Notice>
           )}
         </Section>
       )}
@@ -461,6 +499,28 @@ function HandTranslation({ code, label, page, onClose }: { code: string; label: 
     }
   }
 
+  // One text translated by the AI, put in its box (not saved until "Save translation").
+  const [lineBusy, setLineBusy] = useState<Set<number>>(() => new Set());
+  async function translateLine(i: number, original: string, kind: string) {
+    setLineBusy((s) => new Set(s).add(i));
+    setError(null);
+    try {
+      const { translation } = await api<{ translation: string }>(workspacePath(owner, repo, "/languages/text"), {
+        method: "POST",
+        body: { code, label, text: original, kind },
+      });
+      setValues((list) => Object.assign([...list], { [i]: translation }));
+    } catch (err) {
+      setError(err);
+    } finally {
+      setLineBusy((s) => {
+        const next = new Set(s);
+        next.delete(i);
+        return next;
+      });
+    }
+  }
+
   function switchTo(next: "texts" | "file") {
     // Carry the typing over: the texts view's result becomes the file, the file's texts the list.
     if (next === "file") setText(result);
@@ -533,15 +593,26 @@ function HandTranslation({ code, label, page, onClose }: { code: string; label: 
                   <span className="rounded bg-zinc-100 px-1.5 py-0.5 text-[11px] text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">{row.kind}</span>
                   <p className="text-sm text-zinc-700 dark:text-zinc-300">{row.original}</p>
                 </div>
+                <div className="flex items-start gap-2">
                 <textarea
                   value={row.value}
                   onChange={(e) => setValues((list) => Object.assign([...list], { [row.i]: e.target.value }))}
                   lang={code}
                   rows={Math.min(6, Math.max(1, Math.ceil(row.original.length / 70)))}
                   aria-label={`${row.kind}: ${row.original.slice(0, 60)}`}
-                  className={`${inputClass} text-sm ${row.value.trim() === row.original.trim() ? "bg-amber-50! dark:bg-amber-950/40!" : ""}`}
-                  disabled={saving}
+                  className={`${inputClass} min-w-0 flex-1 text-sm ${row.value.trim() === row.original.trim() ? "bg-amber-50! dark:bg-amber-950/40!" : ""}`}
+                  disabled={saving || lineBusy.has(row.i)}
                 />
+                <Button
+                  variant="ghost"
+                  className="shrink-0 text-xs"
+                  disabled={saving || translating || lineBusy.has(row.i) || !claude.ready}
+                  onClick={() => translateLine(row.i, row.original, row.kind)}
+                  title={`Translate this text into ${label} with the AI`}
+                >
+                  {lineBusy.has(row.i) ? "Translating…" : "Translate"}
+                </Button>
+                </div>
               </li>
             ))}
             {rows.length === 0 && <li className="px-3 py-6 text-center text-sm text-zinc-500">No text matches.</li>}

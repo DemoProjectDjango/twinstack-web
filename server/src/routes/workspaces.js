@@ -86,7 +86,8 @@ import { planSetup, saveSetup } from "../site-setup.js";
 import { pendingBuild } from "../setup-build.js";
 import { APPEARANCE_MARKER, HEADER_FOOTER_FILES, HEADER_FOOTER_MARKERS, getNavigation, saveNavigation, setPageMenu } from "../navigation.js";
 import { SEO_FILES, SEO_MARKERS, installSeo, readSeo } from "../seo.js";
-import { readLanguages, readTranslation, saveTranslation } from "../languages.js";
+import { languageCode, languageLabel, readLanguages, readTranslation, saveTranslation, setGoogleTranslate } from "../languages.js";
+import { translateText } from "../translate-text.js";
 import { readCheckReport } from "../site-check.js";
 import { readMissingPages } from "../missing-pages.js";
 import { editPreviewText, replacePreviewImage, stylePreviewText } from "../text-edit.js";
@@ -1412,6 +1413,36 @@ workspacesRouter.put(
     const saved = await saveTranslation(key, req.body ?? {});
     await logOwnerEdit(key, { command: "owner:translate", file: saved.translation, instruction: `The owner translated ${saved.file} by hand` });
     res.json({ ...saved, status: await getStatus(key) });
+  }),
+);
+
+// Google's free website translator on the published site (site.config.json → googleTranslate).
+workspacesRouter.put(
+  "/:owner/:repo/languages/google",
+  handle(async (req, res) => {
+    const key = keyFor(req);
+    const result = await setGoogleTranslate(key, req.body?.on);
+    await logOwnerEdit(key, { command: "owner:details", file: "site.config.json", instruction: `The owner turned Google's website translator ${result.on ? "on" : "off"}` });
+    res.json(result);
+  }),
+);
+
+// One text translated by the AI (the Languages screen's per-text "Translate" button). Nothing is
+// saved: the browser puts the translation in the box, and the owner saves the page as usual.
+workspacesRouter.post(
+  "/:owner/:repo/languages/text",
+  handle(async (req, res) => {
+    const key = keyFor(req);
+    const { code, label, text, kind } = req.body ?? {};
+    const lang = languageCode(code);
+    const siteId = await siteIdFor(key).catch(() => null);
+    try {
+      const translation = await translateText({ userId: req.user.id, siteId, code: lang, label: languageLabel(label), text, kind: typeof kind === "string" ? kind.slice(0, 40) : null });
+      res.json({ translation });
+    } catch (err) {
+      if (!(err instanceof ClaudeAccessError)) throw err;
+      res.status(err.status).json({ error: err.code, message: err.message });
+    }
   }),
 );
 

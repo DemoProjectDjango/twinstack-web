@@ -73,7 +73,8 @@ export function cleanLanguagesReport(raw) {
 export async function readLanguages(key) {
   const dir = workspaceDir(key);
   const available = existsSync(path.join(dir, LANGUAGES_SCRIPT));
-  if (!available) return { available, report: null };
+  const google = await readGoogleTranslate(key);
+  if (!available) return { available, report: null, google };
   let report = null;
   let stale = false;
   try {
@@ -86,7 +87,7 @@ export async function readLanguages(key) {
   } catch {
     report = null;
   }
-  return { available, report, stale };
+  return { available, report, stale, google };
 }
 
 const WATCHED = [LANGUAGES_SCRIPT, "scripts/lib/i18n.js", "scripts/lib/content.js", "site.config.json"];
@@ -180,4 +181,44 @@ export async function saveTranslation(key, { code, file, content, version }) {
     release();
   }
   return readTranslation(key, code, file);
+}
+
+/* ------------------------------------------------------------- Google's free translator */
+
+// site.config.json → googleTranslate: the template's base.html then adds Google's website
+// translator (templates/partials/google-translate.html). Copies whose base.html predates it
+// don't read the key (`supported`), and need the site update first.
+const GOOGLE_MARKER = "site.googleTranslate";
+
+/** Whether the copy supports Google's translator, and whether it's on. */
+export async function readGoogleTranslate(key) {
+  const dir = workspaceDir(key);
+  const base = (await readText(path.join(dir, "templates/partials/base.html"))) ?? "";
+  let on = false;
+  try {
+    on = JSON.parse(await fs.readFile(path.join(dir, "site.config.json"), "utf8")).googleTranslate === true;
+  } catch {
+    on = false;
+  }
+  return { supported: base.includes(GOOGLE_MARKER), on };
+}
+
+/** Turns Google's translator on or off, keeping the rest of site.config.json as it is. */
+export async function setGoogleTranslate(key, on) {
+  if (typeof on !== "boolean") throw new WorkspaceError("Say whether to turn it on or off.", 400);
+  if (!(await readGoogleTranslate(key)).supported) throw new WorkspaceError("Your site needs the latest site update first.", 409);
+  const file = path.join(workspaceDir(key), "site.config.json");
+  const release = acquire(key, "saving site.config.json");
+  try {
+    const raw = await fs.readFile(file, "utf8");
+    const data = JSON.parse(raw);
+    if (on) data.googleTranslate = true;
+    else if ("googleTranslate" in data) delete data.googleTranslate;
+    else return readGoogleTranslate(key);
+    const newline = raw.includes("\r\n") ? "\r\n" : "\n";
+    await fs.writeFile(file, `${JSON.stringify(data, null, 2)}\n`.replace(/\n/g, newline));
+  } finally {
+    release();
+  }
+  return readGoogleTranslate(key);
 }

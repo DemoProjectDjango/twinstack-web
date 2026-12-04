@@ -25,6 +25,7 @@ export function usagePurpose({ kind, command = null }) {
   if (kind === "assistant") return "Answering your message";
   if (kind === "site-update") return "Updating your site to the latest version";
   if (kind === "publish-combine") return "Combining changes before publishing";
+  if (kind === "translate-text") return "Translating a text";
   if (kind === "setup") return command === "site-build" ? "Building your site" : "Planning your site";
   return (command && COMMAND_PURPOSES[command]) ?? "Working on your site";
 }
@@ -72,6 +73,7 @@ export function usagePart({ kind, command = null, target = null, pictures = 0 })
   if (kind === "assistant") return withPictures("Chat with the AI");
   if (kind === "site-update") return "Whole site";
   if (kind === "publish-combine") return "Changes waiting to be published";
+  if (kind === "translate-text") return "Translations";
   if (kind === "setup") return withPictures("Site setup");
   switch (command) {
     case "page-edit":
