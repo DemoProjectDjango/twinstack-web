@@ -179,3 +179,48 @@ describe("languages: an out-of-date status", async () => {
     }
   });
 });
+
+describe("languages: Google's free translator switch", () => {
+  it("reads and writes site.config.json → googleTranslate, keeping the rest, only when base.html supports it", async () => {
+    const fs = await import("node:fs/promises");
+    const path = await import("node:path");
+    const { workspaceDir } = await import("../src/workspace.js");
+    const { readGoogleTranslate, setGoogleTranslate } = await import("../src/languages.js");
+    const key = "aaaaaaaaaaaaaaaaaaaaaaaa/test/google-switch";
+    const dir = workspaceDir(key);
+    await fs.rm(dir, { recursive: true, force: true });
+    await fs.mkdir(path.join(dir, "templates/partials"), { recursive: true });
+    await fs.writeFile(path.join(dir, "site.config.json"), '{\r\n  "name": "Shop",\r\n  "language": "en"\r\n}\r\n');
+    try {
+      // An older base.html: not supported, and turning it on is refused.
+      await fs.writeFile(path.join(dir, "templates/partials/base.html"), "<body></body>");
+      assert.deepEqual(await readGoogleTranslate(key), { supported: false, on: false });
+      await assert.rejects(setGoogleTranslate(key, true), /site update/);
+
+      await fs.writeFile(path.join(dir, "templates/partials/base.html"), "{{# if site.googleTranslate }}{{> google-translate }}{{/ if }}");
+      assert.deepEqual(await setGoogleTranslate(key, true), { supported: true, on: true });
+      const on = await fs.readFile(path.join(dir, "site.config.json"), "utf8");
+      assert.deepEqual(JSON.parse(on), { name: "Shop", language: "en", googleTranslate: true });
+      assert.ok(on.includes("\r\n"), "keeps the file's line endings");
+
+      assert.deepEqual(await setGoogleTranslate(key, false), { supported: true, on: false });
+      assert.deepEqual(JSON.parse(await fs.readFile(path.join(dir, "site.config.json"), "utf8")), { name: "Shop", language: "en" });
+      await assert.rejects(setGoogleTranslate(key, "yes"), /on or off/);
+    } finally {
+      await fs.rm(dir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("languages: saving a large translation", () => {
+  it("gets the 10mb JSON limit, not the default 100kb", async () => {
+    const fs = await import("node:fs/promises");
+    const source = await fs.readFile(new URL("../src/index.js", import.meta.url), "utf8");
+    const match = source.match(/^const LARGE_JSON_PATH = (\/.*\/);$/m);
+    assert.ok(match, "index.js still defines LARGE_JSON_PATH");
+    const pattern = eval(match[1]);
+    assert.ok(pattern.test("/api/workspaces/me/site/languages/page"));
+    assert.ok(pattern.test("/api/workspaces/me/site/proposal/apply"));
+    assert.ok(!pattern.test("/api/workspaces/me/site/languages"));
+  });
+});
