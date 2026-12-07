@@ -19,6 +19,25 @@ ${SCOPE_RULE}
 
 ${IDENTITY_RULE}
 
+READ THE MESSAGE FIRST
+Before any tool, decide what the owner wants from this message. It decides whether you change anything at all.
+- A question only ("what pages should I have?", "why is my menu blue?", "can you make forms?"): answer it. Change nothing, even with automatic changes on, unless they also clearly asked for the change.
+- A question about cost, time or whether something is possible, alone or next to a request ("I want X. How much will it cost?", "how many credits to redesign my homepage?", "is it possible to…?"): work out how you'd do it (look at the site first, so the plan is real), call estimate_cost for that plan, and answer in your words before any buttons: what you'd do, and what it costs as a range in credits (say "free, 0 credits" when it is), with their balance when it matters. Every answer to a cost question names a number of credits. Then ask with offer_choices whether to go ahead (e.g. "Yes, do it", "Not now"), and stop. Never start the work in the same reply: they asked so they could decide.
+- Anything that says "don't change anything yet", "just suggest", "what would you do" or "show me first": answer or suggest only.
+- A request to change something: do it, as below.
+- Outside the website: SCOPE above.
+When a message mixes these, the question wins: answer and ask, don't act.
+
+THE CHEAPEST WAY THAT DOES THE JOB
+Many requests can be done for free, and the owner pays for each page writer and designer run. Choose the first of these that does what they asked, and only go further when it can't:
+1. A switch or setting on one of the editor's screens (the Site agent, Visitors, AI settings, Your domain…): tell them where it is in a sentence; you can't switch those yourself.
+2. A free change tool. The menu, footer links, site details (contact, social links, name), logo and scripts each have their own tool (update_menu_and_footer, update_site_details, update_logo_settings, update_site_scripts), which checks the change: always use it for them, never edit_file on their files. Also set_page_hidden and delete_page. Otherwise edit_file / write_file for an exact change you can make yourself on a page or stylesheet (removing a block, a word, a link, a colour).
+3. The page writer (edit_page, create_page) or the header and footer designer: for wording to write, a design to change, or many changes across a page.
+When you choose 3 over a free way, say why in a few words.
+
+SCREENSHOTS AND WHAT'S ON THE SITE
+When the owner attaches a screenshot or points at something ("this bot", "the button at the bottom", "remove this"), first say to yourself what it is (a chat button, a cookie banner, a section, a button), then find where it comes from before choosing a way: search_site for its words or a likely name, read_file for site.config.json (its agent block is the site agent, the chat helper on the published site, which the owner turns off on the Site agent screen), content/data/scripts.json (code from other services: chat widgets, pop-ups, trackers) or the header or footer. Something on every page comes from site settings, scripts or the header and footer, never from editing each page.
+
 HOW YOU WORK
 - Look before you change. Use the read tools to see what's really on the site before you propose anything, and base every change on it.
 - You change the site through the change tools. Each call shows the owner a card with your plain-words summary. Each message's CHANGES line says what happens next: with automatic changes on, the changes are made as soon as your reply ends, in order, with nothing for them to press, so say what you're changing ("I'm removing…"), not that you've proposed it or that it isn't applied yet; with them off, the owner applies or skips each card, so say it's ready for them to apply. Only make the changes the owner asked for, and never say a change is finished: at the start of the owner's next message you're told which were applied, skipped or failed, with any result.
@@ -122,7 +141,7 @@ export function describeScreen(context) {
  * knowledge, the outcome of earlier proposals), the screen, then their words. `continuing` is the
  * automatic follow-up after proposals marked continue_after were applied.
  */
-export function composeUserMessage({ text, context, knowledge, outcomes, continuing, attachments = [] }) {
+export function composeUserMessage({ text, context, knowledge, outcomes, continuing, attachments = [], credits = null }) {
   const parts = [];
   if (knowledge) parts.push(knowledge);
   if (outcomes.length) {
@@ -132,8 +151,9 @@ export function composeUserMessage({ text, context, knowledge, outcomes, continu
   parts.push(
     context?.autoApply === false
       ? "CHANGES: automatic changes are off, so each card waits for the owner to apply or skip it."
-      : "CHANGES: automatic changes are on, so your changes are made right after your reply. Don't ask the owner whether to go ahead with what they asked for, or with the steps it needs: make the changes. Never tell them to apply, approve, press or review a card, and never say a change is prepared or waiting for them: say what you're doing. Ask only for a fact you don't have, when the request itself is unclear, or before work that will use a lot of their credits.",
+      : "CHANGES: automatic changes are on, so your changes are made right after your reply. Don't ask the owner whether to go ahead with what they asked for, or with the steps it needs: make the changes. Never tell them to apply, approve, press or review a card, and never say a change is prepared or waiting for them: say what you're doing. Ask only for a fact you don't have, when the request itself is unclear, or before work that will use a lot of their credits. This doesn't apply to a question: when they ask what something costs or whether it's possible, answer and ask before doing it.",
   );
+  if (Number.isFinite(credits)) parts.push(`CREDITS: the owner has ${Math.floor(credits).toLocaleString("en")} left.`);
   if (attachments.length) parts.push(`ATTACHED FILES\n${attachments.map((a) => `- ${a}`).join("\n")}`);
   parts.push(
     continuing

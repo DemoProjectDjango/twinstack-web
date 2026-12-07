@@ -17,11 +17,15 @@ import { runTool, toolInfo } from "./tools.js";
 const TOOL = "edit_page";
 
 // Questions want an answer, not a change.
-const QUESTION = /^(?:what|why|how|where|when|which|who|whose|is|are|was|were|does|do|did|should|shall|would it|will it|have|has)\b/;
+const QUESTION = /^(?:what|why|how|where|when|which|who|whose|is|are|was|were|does|do|did|should|shall|would it|will it|have|has|can you|could you tell)\b/;
+// A question anywhere in the message ("Remove X. How much will it cost?"), or asking to see first:
+// the owner wants an answer before anything changes, so Claude takes it.
+const ASKS_FIRST =
+  /\?|\b(?:how much|credits?|(?:will|would|does) (?:it|that|this) cost|expensive|estimate|is it possible|possible to|don'?t change|do not change|just suggest|suggest only|what would you|before you|show me first|first tell me)\b/;
 
 // Other parts of the site, which have tools of their own.
 const ELSEWHERE =
-  /\b(?:header|footer|menus?|navigation|nav bar|navbar|logo|favicon|publish\w*|go live|live site|search results?|seo|google|meta (?:title|description)|site ?plan|schedul\w*|stylesheets?|css|every page|all (?:the |my |our )?pages|other pages|whole (?:site|website)|site-?wide|each page|new page|another page|create (?:a |an )?page|add (?:a |an )?page|redirects?|blog posts?|undo|revert|restore|files?|folders?|documents?|downloads?|pdfs?|csv|spreadsheets?|robots|sitemap|scripts?|pixels?|tracking|analytics|widgets?|hide|hidden|unhide|rename)\b|\b[\w-]+\.[a-z][a-z0-9]{1,4}\b/;
+  /\b(?:header|footer|menus?|navigation|nav bar|navbar|logo|favicon|publish\w*|go live|live site|search results?|seo|google|meta (?:title|description)|site ?plan|schedul\w*|stylesheets?|css|every page|all (?:the |my |our )?pages|other pages|whole (?:site|website)|site-?wide|each page|new pages?|pages|another page|create (?:a |an )?page|add (?:a |an )?page|redirects?|blog posts?|undo|revert|restore|files?|folders?|documents?|downloads?|pdfs?|csv|spreadsheets?|robots|sitemap|scripts?|pixels?|tracking|analytics|widgets?|hide|hidden|unhide|rename)\b|\b[\w-]+\.[a-z][a-z0-9]{1,4}\b/;
 
 // Facts kept in the site details, which pages show from there: changing them on one page would
 // leave the rest of the site out of step, so Claude decides (update_site_details).
@@ -81,7 +85,7 @@ export function pageOf(text, pages, openPage) {
 export function isQuickEdit(text) {
   const message = text.toLowerCase().trim();
   if (!message || message.length > 600) return false;
-  if (QUESTION.test(message) || ELSEWHERE.test(message)) return false;
+  if (QUESTION.test(message) || ASKS_FIRST.test(message) || ELSEWHERE.test(message)) return false;
   if (taskSize({ instruction: text }).size !== "small") return false;
   const clauses = clausesOf(text).map(scoreClause);
   // Deleting the page itself is delete_page's ("remove the about page").

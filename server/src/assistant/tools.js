@@ -42,6 +42,7 @@ import { checkStaticInfo, getStaticInfo, saveStaticInfo } from "../static-info.j
 import { WorkspaceError, commitAndPush, discardChanges, getStatus, readMeta, siteIdFor, workspaceDir } from "../workspace.js";
 import { watchDeploy } from "../publishing.js";
 import { SYSTEM_PROMPT } from "./prompt.js";
+import { estimateCost } from "./estimate.js";
 
 // The assistant's tools. Read tools run on the server as soon as Claude calls them. Change tools
 // never change anything when called: they're checked, the site's current state is captured for
@@ -251,6 +252,30 @@ const TOOLS = [
     },
     ["text"],
     { kind: "read", activity: (input) => (input.text ? `Searching your site for "${input.text}"` : "Searching your site") },
+  ),
+  tool(
+    "estimate_cost",
+    "What planned work will cost the owner in credits, from what the same kind of work has really cost lately, with their balance. Call it before answering any question about cost (\"how much will it cost?\", \"is it expensive?\") and before work that may use a lot of credits. List the change tools you'd use, cheapest way first; nothing runs.",
+    {
+      steps: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            tool: { type: "string", description: "A change tool you'd use, e.g. edit_page, create_page, edit_file, create_image." },
+            count: { type: "integer", description: "How many times (pages, pictures). Default 1." },
+            task_size: { type: "string", enum: ["small", "standard", "complex"], description: "For edit_page, create_page and design_header_and_footer." },
+            picture: { type: "boolean", description: "create_image: true for a picture the image model makes, false for a drawn SVG." },
+            quality: { type: "string", enum: QUALITIES },
+          },
+          required: ["tool"],
+          additionalProperties: false,
+        },
+      },
+      replies: { type: "integer", description: "How many of your own answers the work takes (more for work in several steps). Default 1." },
+    },
+    ["steps"],
+    { kind: "read", activity: () => "Working out the cost" },
   ),
   tool(
     "read_attachment",
@@ -1030,6 +1055,10 @@ async function runRead(name, input, key, context) {
     }
     case "read_attachment":
       return readAttachmentPart(input, key);
+    case "estimate_cost": {
+      if (!Array.isArray(input.steps) || !input.steps.length) throw new ToolInputError("List at least one step.");
+      return estimateCost({ steps: input.steps.slice(0, 30), replies: input.replies }, { userId: context.userId, imageModel: context.imageModel });
+    }
     default:
       throw new ToolInputError(`Unknown tool ${name}.`);
   }

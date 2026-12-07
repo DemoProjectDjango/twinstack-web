@@ -28,6 +28,7 @@ import {
   noteSetupSignal,
   reopenConversation,
   updateConversation,
+  getCredits,
 } from "../db.js";
 import { AI_BUSY, AiUnavailableError, OWN_KEY_REFUSED } from "../ai-errors.js";
 import { ClaudeAccessError, beginClaudeActivity, beginSpend, claudeFilesKeyFor, claudeKeyFor } from "../credits.js";
@@ -356,6 +357,8 @@ assistantRouter.post(
       outcomes: outcomes.lines,
       continuing,
       attachments: attachments.map(describeAttachment),
+      // On credits, the balance, so the AI can warn before a big job and answer "can I afford it?".
+      credits: claude.charged ? ((await getCredits(userId).catch(() => null))?.balance ?? null) : null,
     });
     const blocks = attachments.map(attachmentBlock).filter(Boolean);
     const userMessage = { role: "user", content: blocks.length ? [{ type: "text", text: composed }, ...blocks] : composed };

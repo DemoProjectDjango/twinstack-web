@@ -2107,3 +2107,18 @@ export async function agentCreditsSince(userId, siteId, since, until = null) {
     .toArray();
   return row?.credits ?? 0;
 }
+
+/**
+ * What finished jobs and assistant answers cost across every account since `since`, for the
+ * assistant's estimate_cost: one row per job (runId), with its credits and whether a fast model
+ * (DeepSeek or OpenAI, through the proxy) did it. Recomputed by assistant/estimate.js at most hourly.
+ */
+export async function recentJobCosts(since) {
+  return claudeUsage()
+    .aggregate([
+      { $match: { createdAt: { $gte: since }, kind: { $in: ["command", "assistant"] }, runId: { $ne: null } } },
+      { $group: { _id: { runId: "$runId", kind: "$kind", command: "$command" }, credits: { $sum: "$credits" }, models: { $addToSet: "$model" } } },
+      { $project: { _id: 0, kind: "$_id.kind", command: "$_id.command", credits: 1, models: 1 } },
+    ])
+    .toArray();
+}
