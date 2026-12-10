@@ -50,11 +50,17 @@ export class WorkspaceError extends Error {
     this.status = status;
     this.code = code;
   }
+
+  /** Marks a message written for owners that names GitHub's own screens, so ownerMessage keeps it. */
+  shown() {
+    this.ownerSafe = true;
+    return this;
+  }
 }
 
 export function assertRepoRef(owner, repo) {
   if (!OWNER_PATTERN.test(owner ?? "") || !isValidRepoName(repo)) {
-    throw new WorkspaceError("Invalid repository.", 400);
+    throw new WorkspaceError("We couldn't find this site. Go back to your sites and open it again.", 400);
   }
 }
 
@@ -102,7 +108,7 @@ const busy = new Map();
 /** Marks the workspace busy with `label`; returns the release function. */
 export function acquire(key, label) {
   if (busy.has(key)) {
-    throw new WorkspaceError(`The workspace is busy (${busy.get(key)}). Wait for it to finish.`, 409);
+    throw new WorkspaceError("Your site is still finishing something else. Wait a moment, then try again.", 409, "workspace_busy");
   }
   busy.set(key, label);
   return () => busy.delete(key);
@@ -123,7 +129,8 @@ export async function git(dir, args, { accessToken, maxBuffer = 10 * 1024 * 1024
     const detail = err.killed ? "timed out" : summarizeGitError(stderr || err.message);
     // Name the subcommand, skipping `-c key=value` options before it.
     const subcommand = args.find((a, i) => !a.startsWith("-") && args[i - 1] !== "-c");
-    throw new WorkspaceError(`git ${subcommand} failed: ${detail}`, 502);
+    console.warn(`git ${subcommand} failed: ${detail}`);
+    throw new WorkspaceError("We couldn't save that change just now. Please try again in a moment.", 502);
   }
 }
 
@@ -147,7 +154,7 @@ export async function readMeta(dir) {
   try {
     return JSON.parse(await fs.readFile(metaPath(dir), "utf8"));
   } catch {
-    throw new WorkspaceError("This site hasn't been opened yet.", 404);
+    throw new WorkspaceError("This site isn't ready yet. Go back to your sites and open it again.", 404);
   }
 }
 
@@ -209,19 +216,19 @@ export async function openWorkspace({ accessToken, userId, owner, repo, editor =
   assertRepoRef(owner, repo);
   const repoPath = `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
   const res = await githubFetch(repoPath, accessToken);
-  if (res.status === 404) throw new WorkspaceError("Repository not found.", 404);
+  if (res.status === 404) throw new WorkspaceError("We couldn't find this site. It may have been removed or renamed on GitHub.", 404);
   if (!res.ok) throw new Error(`GitHub GET repo failed with ${res.status}`);
   const info = await res.json();
   if (!info.permissions?.push) {
-    throw new WorkspaceError("You need write access to this repository to manage it.", 403);
+    throw new WorkspaceError("You don't have permission to edit this site. Ask its owner to give you access.", 403);
   }
   // Checked on GitHub's canonical name too, in case the URL used an old name that redirects.
   const repoRef = { id: info.id, fullName: info.full_name, name: info.name };
   if (isTemplate(repoRef.fullName)) {
-    throw new WorkspaceError("This is the site template. Duplicate it, then manage your copy.", 403);
+    throw new WorkspaceError("This is the starting template, so it can't be edited. Create a new site from it instead.", 403);
   }
   if (!(await isSiteCopy(repoRef))) {
-    throw new WorkspaceError(`Only sites duplicated from ${config.siteTemplate} in this app can be managed here.`, 403);
+    throw new WorkspaceError("Only sites created in Twinstack can be edited here.", 403);
   }
 
   for (const file of SITE_MARKERS) {
@@ -230,7 +237,7 @@ export async function openWorkspace({ accessToken, userId, owner, repo, editor =
       accessToken,
     );
     if (marker.status === 404) {
-      throw new WorkspaceError(`This isn't a TwinStack site repository (no ${file} on ${info.default_branch}).`, 422);
+      throw new WorkspaceError("This doesn't look like a Twinstack site, so it can't be edited here.", 422);
     }
   }
 
@@ -488,7 +495,7 @@ export async function getStatus(key) {
 /** Resolves a repo-relative path, refusing anything that escapes the working copy. */
 function insideDir(dir, relative) {
   const full = path.resolve(dir, relative);
-  if (full !== dir && !full.startsWith(dir + path.sep)) throw new WorkspaceError("Invalid path.", 400);
+  if (full !== dir && !full.startsWith(dir + path.sep)) throw new WorkspaceError("That file can't be changed here.", 400);
   return full;
 }
 
@@ -522,7 +529,7 @@ export async function discardChanges(key, paths) {
     const byPath = new Map((await listChanges(dir)).map((c) => [c.path, c]));
     const selected = paths.map((p) => {
       const change = byPath.get(p);
-      if (!change) throw new WorkspaceError(`No change to discard at ${p}.`, 400);
+      if (!change) throw new WorkspaceError("There's nothing to undo there anymore.", 400);
       return change;
     });
     const tracked = selected.filter((c) => !c.untracked).map((c) => c.path);
@@ -560,7 +567,7 @@ async function ensurePullRequest(meta, branch, title, accessToken) {
     const [pr] = existing.ok ? await existing.json() : [];
     if (pr) return { number: pr.number, url: pr.html_url };
   }
-  throw new WorkspaceError(`Pushed ${branch}, but GitHub refused to open a pull request (${res.status}).`, 502);
+  throw new WorkspaceError("Your changes were saved, but we couldn't open a review request for them. Please try again in a moment.", 502);
 }
 
 /**
@@ -611,17 +618,17 @@ export async function commitAndPush({ key, accessToken, user, message, mode, bra
     const meta = await readMeta(dir);
     const current = (await git(dir, ["rev-parse", "--abbrev-ref", "HEAD"])).trim();
     const changes = await listChanges(dir);
-    if (changes.length && !message) throw new WorkspaceError("Write a commit message.", 400);
+    if (changes.length && !message) throw new WorkspaceError("Add a short note about what you changed.", 400);
     let target = current;
 
     if (mode === "pr" && current === meta.defaultBranch) {
-      if (!changes.length) throw new WorkspaceError("There are no changes to commit.", 400);
+      if (!changes.length) throw new WorkspaceError("There are no changes to publish.", 400);
       target = branch?.trim() || defaultWorkBranch();
       if (target === meta.defaultBranch) {
-        throw new WorkspaceError("Pick a branch name other than the default branch.", 400);
+        throw new WorkspaceError("Pick a different name for this review copy.", 400);
       }
       if ((await tryGit(dir, ["check-ref-format", "--branch", target])) === null) {
-        throw new WorkspaceError(`"${target}" isn't a valid branch name.`, 400);
+        throw new WorkspaceError("That name can't be used. Use letters, numbers and dashes only.", 400);
       }
       await git(dir, ["switch", "--quiet", "-c", target]);
     }
@@ -652,7 +659,7 @@ export async function resetToDefault({ key, accessToken }) {
     const dir = workspaceDir(key);
     const meta = await readMeta(dir);
     if ((await listChanges(dir)).length) {
-      throw new WorkspaceError("Commit or discard your changes first.", 409);
+      throw new WorkspaceError("Publish or undo your unpublished changes first.", 409);
     }
     await git(dir, ["fetch", "--quiet", "--prune", "origin"], { accessToken });
     await git(dir, ["checkout", "--quiet", "-B", meta.defaultBranch, `origin/${meta.defaultBranch}`]);

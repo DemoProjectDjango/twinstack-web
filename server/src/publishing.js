@@ -22,8 +22,10 @@ async function json(path, accessToken, options) {
 }
 
 /** GitHub's own explanation of a refused request, e.g. a plan without Pages for private repos. */
+// GitHub's own wording stays in the server log; owners get the plain fallback.
 function githubMessage(body, fallback) {
-  return body?.message ? `GitHub: ${body.message}` : fallback;
+  if (body?.message) console.warn(`GitHub refused: ${body.message}`);
+  return fallback;
 }
 
 /**
@@ -74,7 +76,7 @@ export async function getSiteSummary(accessToken, fullName) {
 
 export async function getPublishing(accessToken, fullName) {
   const repo = await json(`/repos/${fullName}`, accessToken);
-  if (repo.res.status === 404) throw new WorkspaceError("Repository not found.", 404);
+  if (repo.res.status === 404) throw new WorkspaceError("We couldn't find this site. It may have been removed or renamed on GitHub.", 404);
   if (!repo.res.ok) throw new Error(`GitHub GET repo failed with ${repo.res.status}`);
   const branch = repo.body.default_branch;
 
@@ -127,7 +129,7 @@ export async function enablePages(accessToken, fullName) {
     result = await json(`/repos/${fullName}/pages`, accessToken, { method: "PUT", body: { build_type: "workflow" } });
   }
   if (!result.res.ok) {
-    throw new WorkspaceError(githubMessage(result.body, `GitHub refused to turn on Pages (${result.res.status}).`), 422);
+    throw new WorkspaceError(githubMessage(result.body, "We couldn't turn on publishing for this site. Please try again in a moment."), 422);
   }
 }
 
@@ -151,7 +153,7 @@ export function normalizeDomain(input) {
 export async function setDomain(accessToken, fullName, domain) {
   const result = await json(`/repos/${fullName}/pages`, accessToken, { method: "PUT", body: { cname: domain } });
   if (!result.res.ok) {
-    throw new WorkspaceError(githubMessage(result.body, `GitHub refused the domain (${result.res.status}).`), 422);
+    throw new WorkspaceError(githubMessage(result.body, "We couldn't save that domain. Check it's spelled correctly, then try again."), 422);
   }
   const after = await getPublishing(accessToken, fullName);
   let redeployed = false;
@@ -169,7 +171,7 @@ export async function setHttps(accessToken, fullName, enforced) {
     body: { https_enforced: Boolean(enforced) },
   });
   if (!result.res.ok) {
-    throw new WorkspaceError(githubMessage(result.body, `GitHub refused to change HTTPS (${result.res.status}).`), 422);
+    throw new WorkspaceError(githubMessage(result.body, "We couldn't change the secure connection setting yet. If you just added your domain, wait a little while, then try again."), 422);
   }
   return getPublishing(accessToken, fullName);
 }
@@ -182,7 +184,7 @@ export async function checkDomain(accessToken, fullName) {
   const result = await json(`/repos/${fullName}/pages/health`, accessToken);
   if (result.res.status === 202) return { pending: true };
   if (!result.res.ok) {
-    throw new WorkspaceError(githubMessage(result.body, `GitHub couldn't check the domain (${result.res.status}).`), 422);
+    throw new WorkspaceError(githubMessage(result.body, "We couldn't check your domain just now. Please try again in a moment."), 422);
   }
   const summary = (d) =>
     d && {
@@ -227,7 +229,7 @@ export async function startDeploy(accessToken, fullName, branch) {
   throw new WorkspaceError(
     "GitHub didn't start publishing. On GitHub, open this site's repository, then Settings → Actions → General, choose \"Allow all actions\" and save; then publish again.",
     422,
-  );
+  ).shown();
 }
 
 // Sites checked for a first deploy recently (fullName → time): the status is polled often.

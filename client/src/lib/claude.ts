@@ -21,7 +21,7 @@ export const BUY_CREDITS_HREF = "/credits";
 
 /** A job's or request's output saying the account's AI credits ran out (the proxy's 402 billing_error). */
 export const OUT_OF_CREDITS_OUTPUT = /used all your (?:Claude |AI )?credits|billing_error/i;
-export const OUT_OF_CREDITS_WORDS = "You've used all your AI credits, so this wasn't done. Buy more credits, then press Try again.";
+export const OUT_OF_CREDITS_WORDS = "You're out of AI credits, so this wasn't done. Add more credits, then press Try again.";
 /** Where the account connects GitHub, which also brings its free credits. */
 export const CONNECT_GITHUB_HREF = "/settings#github";
 
@@ -42,7 +42,7 @@ export function claudeAccess(credits: Credits | null): ClaudeAccess {
   if (credits.source === "none") {
     return {
       ready: false,
-      reason: "The AI isn't available right now. Try again later.",
+      reason: "The AI is taking a short break. Please try again in a little while.",
       setupHref: BUY_CREDITS_HREF,
       setupLabel: "AI credits",
       costNote: "",
@@ -60,7 +60,7 @@ export function claudeAccess(credits: Credits | null): ClaudeAccess {
       }
     : {
         ready: false,
-        reason: "You've used all your AI credits. Buy more to let the AI write and change pages for you.",
+        reason: "You're out of AI credits. Add more and the AI can keep writing and changing your pages.",
         setupHref: BUY_CREDITS_HREF,
         setupLabel: "Buy credits",
         costNote,

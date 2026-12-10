@@ -305,7 +305,7 @@ async function mergeWithClaude(client, model, conflict, beginSpend) {
     } catch (err) {
       if (spend.stopped) throw new Error(outOfCredits);
       if (err instanceof AiUnavailableError) {
-        throw new Error(`The AI is busy right now (short maintenance), so ${file} couldn't be combined. Please try the update again in about 10 minutes. Nothing on your site has changed.`);
+        throw new Error(`The AI is busy right now (short maintenance), so ${file} couldn't be combined. Please try the update again after a few moments. Nothing on your site has changed.`);
       }
       if (err?.status && appKey) noteProviderError("claude", err.status, err.message);
       // Never the provider's own words: they name it and carry raw JSON.

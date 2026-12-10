@@ -35,7 +35,7 @@ export const SESSION_COOKIE = "session";
 /** The API couldn't say who's signed in (it's restarting, or its database is unreachable): not the same as signed out. */
 export class SessionUnavailableError extends Error {
   constructor() {
-    super("Twinstack's server isn't answering right now, so your account couldn't be loaded.");
+    super("We couldn't load your account just now. Please try again in a moment.");
     this.name = "SessionUnavailableError";
   }
 }

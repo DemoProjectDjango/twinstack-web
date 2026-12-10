@@ -46,7 +46,7 @@ export function AuthForm({ mode, next }: { mode: "login" | "register"; next?: st
     try {
       if ((await action()) === true) return;
     } catch {
-      setError("Network error. Check your connection and try again.");
+      setError("We couldn't reach Twinstack. Check your internet connection, then try again.");
     }
     setWorking(false);
   }

@@ -265,7 +265,7 @@ export function SiteManager({ owner, repo, account, links }: { owner: string; re
             started = (await api<{ job: Job }>(workspacePath(owner, repo, `/commands/${command}`), { method: "POST", body: { input } })).job;
             break;
           } catch (err) {
-            if (quiet || !(err instanceof ApiError && err.status === 409 && /workspace is busy/i.test(err.message)) || attempt >= BUSY_RETRIES) throw err;
+            if (quiet || !(err instanceof ApiError && err.status === 409 && (err.code === "workspace_busy" || /workspace is busy/i.test(err.message))) || attempt >= BUSY_RETRIES) throw err;
             await stopAutoPreviewRef.current();
             await new Promise((r) => setTimeout(r, BUSY_RETRY_MS));
           }

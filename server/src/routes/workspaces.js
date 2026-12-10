@@ -170,9 +170,9 @@ workspacesRouter.post(
     const key = keyFor(req);
     const { message, mode, branch } = req.body ?? {};
     // May be empty when only retrying a push; commitAndPush requires it when there's something to commit.
-    if (typeof message !== "string" || message.length > 5000) throw new WorkspaceError("Invalid commit message.", 400);
+    if (typeof message !== "string" || message.length > 5000) throw new WorkspaceError("That note is too long. Keep it under 5,000 characters.", 400);
     if (mode !== "pr" && mode !== "direct") throw new WorkspaceError("Choose how to publish the changes.", 400);
-    if (branch !== undefined && typeof branch !== "string") throw new WorkspaceError("Invalid branch name.", 400);
+    if (branch !== undefined && typeof branch !== "string") throw new WorkspaceError("That name can't be used. Use letters, numbers and dashes only.", 400);
     const accessToken = await getAccessToken(req, res);
     const result = await commitAndPush({ key, accessToken, user: req.user.github, message: message.trim(), mode, branch });
     // Straight to the live branch: make sure GitHub really deploys it.

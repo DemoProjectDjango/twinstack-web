@@ -604,19 +604,21 @@ export async function api<T>(path: string, { method = "GET", body }: { method?: 
     if (reached || method !== "GET" || attempt >= READ_RETRY_DELAYS_MS.length) break;
     await new Promise((resolve) => setTimeout(resolve, READ_RETRY_DELAYS_MS[attempt]));
   }
-  if (!res) throw new ApiError("Network error. Check your connection and try again.", 0);
+  if (!res) throw new ApiError("We couldn't reach Twinstack. Check your internet connection, then try again.", 0);
   if (method !== "GET" && STARTS_CLAUDE.test(path) && (res.ok || res.status === 402)) claudeStarted();
   if (!res.ok) {
     const code = typeof data.error === "string" && /^[a-z_]+$/.test(data.error) ? data.error : undefined;
+    // Owners never see a raw status or error code: a code without its own message gets plain words.
+    const text = typeof data.error === "string" && !code ? data.error : undefined;
     const message =
       data.message ??
       (code === "reauth_required"
-        ? "Your GitHub access has expired."
-        : (data.error ??
+        ? "Twinstack needs you to reconnect your GitHub account. It only takes a moment."
+        : (text ??
           // No answer from the API itself: the proxy in front of it (Nginx, Next.js) answered instead.
           (res.status >= 500
-            ? "The app is restarting for a moment. Wait a few seconds, then try again. Anything already saved is kept."
-            : `Request failed (${res.status}).`)));
+            ? "Twinstack is taking a short break. Wait a few seconds, then try again. Your saved work is safe."
+            : "That didn't work. Please try again in a moment.")));
     throw new ApiError(message, res.status, code);
   }
   return data as T;

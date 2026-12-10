@@ -158,7 +158,7 @@ export function CreateSite({ template, login, onCreated, onCancel }: { template:
       router.push(`/sites/${encodeURIComponent(data.repo.owner)}/${encodeURIComponent(data.repo.name)}`);
     } catch (err) {
       if (err instanceof ApiError) throw err;
-      fail("Network error. The site may still have been created: refresh this page to check.");
+      fail("We lost the connection, but your site may still have been created. Refresh this page to check.");
     }
   }
 

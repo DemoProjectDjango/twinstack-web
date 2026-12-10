@@ -6,7 +6,7 @@
 // API key that's refused. No imports: jobs.js and the tests use it on its own.
 
 /** The app's providers are all out or unavailable, but the account still has credits. */
-export const AI_BUSY = "The AI is busy right now (short maintenance). Please try again in about 10 minutes. Your credits weren't used.";
+export const AI_BUSY = "The AI is busy right now (short maintenance). Please try again after a few moments. Your credits weren't used.";
 
 /** The account's own API key (Settings) was refused: theirs to fix. */
 export const OWN_KEY_REFUSED = "Your own API key in Settings was refused. Check it, or remove it to use your credits.";

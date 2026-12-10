@@ -12,9 +12,9 @@ export default function ErrorPage({ error, retry }: { error: Error & { digest?: 
 
   return (
     <main className="mx-auto w-full max-w-xl flex-1 px-4 py-16">
-      <h1 className="text-2xl font-semibold tracking-tight">This page couldn&apos;t load</h1>
+      <h1 className="text-2xl font-semibold tracking-tight">This page didn&apos;t load</h1>
       <p className="mt-2 text-zinc-600 dark:text-zinc-400">
-        Twinstack&apos;s server didn&apos;t answer in time. You&apos;re still signed in and nothing was lost. Try again in a moment.
+        Something got in the way for a moment. You&apos;re still signed in and your work is safe. Please try again.
       </p>
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <button

@@ -33,7 +33,7 @@ export async function deleteSite({ user, scopes, accessToken, owner, repo, delet
   const removeRepo = Boolean(deleteRepo && onGithub);
   if (removeRepo) {
     if (!scopes.includes(DELETE_REPO_SCOPE)) throw new DeletePermissionError("Deleting a repository needs one more GitHub permission.");
-    if (!onGithub.permissions?.admin) throw new WorkspaceError("Only an admin of the repository on GitHub can delete it.", 403);
+    if (!onGithub.permissions?.admin) throw new WorkspaceError("Only the site's owner on GitHub can delete it.", 403);
   }
 
   // Clones may sit under the name it has now and the one it was created with.
@@ -53,7 +53,7 @@ export async function deleteSite({ user, scopes, accessToken, owner, repo, delet
       const del = await githubFetch(`/repos/${onGithub.full_name}`, accessToken, { method: "DELETE" });
       if (!del.ok && del.status !== 404) {
         const { message } = await del.json().catch(() => ({}));
-        throw new WorkspaceError(`GitHub didn't delete the repository${message ? ` (${message})` : ""}. Nothing was deleted.`, 502);
+        throw new WorkspaceError("We couldn't delete this site on GitHub, so nothing was deleted. Please try again in a moment.", 502);
       }
     }
     await deleteSiteRecords(record._id);

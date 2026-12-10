@@ -212,7 +212,7 @@ function images(input) {
       return url.href;
     }
     if (!IMAGE_PATH.test(value) || value.split("/").includes("..")) {
-      throw new WorkspaceError(`"${value}" must be an image under assets/img/ or an http(s) URL.`, 400);
+      throw new WorkspaceError("Pick one of your site's pictures, or paste a picture's web address starting with https://.", 400);
     }
     return value;
   });
@@ -241,10 +241,10 @@ function seoFieldFlags(input) {
     if (clean.length > spec.max) throw new WorkspaceError(`${spec.label} must be at most ${spec.max} characters.`, 400);
     if (clean.includes("\0")) throw new WorkspaceError(`${spec.label} has an invalid character.`, 400);
     if (name === "ogImage" && clean && !/^(\/(?!\/)|https?:\/\/)\S+$/.test(clean)) {
-      throw new WorkspaceError("Social image must be a site path (/assets/img/…) or an http(s) URL.", 400);
+      throw new WorkspaceError("Pick one of your site's pictures for sharing, or paste a picture's web address starting with https://.", 400);
     }
     if (name === "canonical" && clean && !/^(\/(?!\/)|https?:\/\/)\S+$/.test(clean)) {
-      throw new WorkspaceError("Canonical URL must start with / or http(s)://.", 400);
+      throw new WorkspaceError("The main address must be one of your pages (starting with /) or a full web address starting with https://.", 400);
     }
     // One argv entry: the value can't be read as a separate flag whatever it starts with.
     args.push(`--${spec.flag}=${clean}`);
@@ -320,7 +320,7 @@ export const COMMANDS = {
       const label = text(input, "label", "Label", { max: 60 });
       const url = text(input, "url", "URL", { max: 300 });
       if (!url.startsWith("/") && !/^https?:\/\//.test(url)) {
-        throw new WorkspaceError("URL must start with /, http:// or https://.", 400);
+        throw new WorkspaceError("Enter one of your pages (starting with /) or a full web address starting with https://.", 400);
       }
       const args = [label, url];
       const collection = text(input, "collection", "Collection", { optional: true, max: 60 });

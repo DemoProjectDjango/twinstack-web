@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import { CheckoutReturn } from "@/components/CheckoutReturn";
 import { HideInSiteEditor } from "@/components/HideInSiteEditor";
 import { Navbar } from "@/components/Navbar";
@@ -32,7 +33,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         {/* The chosen colours, applied before the first paint (ThemeToggle.tsx). */}
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <Script id="theme" strategy="beforeInteractive">
+          {THEME_SCRIPT}
+        </Script>
       </head>
       <body className="min-h-full flex flex-col">
         <HideInSiteEditor>

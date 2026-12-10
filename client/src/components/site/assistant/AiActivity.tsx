@@ -20,8 +20,7 @@ import { RichText } from "./RichText";
 // Contact page") and lists the changes of this stretch of work with how far each has got, so a
 // long first build shows its progress. A stretch ends a few seconds after the work stops, which
 // keeps a continuing answer's changes in the same list.
-// While it only works, the conversation panel (z-50) stays above it, so "See what it's doing" just
-// opens the panel; a question covers the whole window, above everything, on a phone too.
+// While it only works, the conversation panel (z-50) stays above it; a question covers the whole window, above everything, on a phone too.
 
 type Question = { context: string; question: string | null; choices: string[] };
 
@@ -426,9 +425,6 @@ export function AiActivity() {
                   Keep working in the background
                 </Button>
                 <div className="flex justify-center gap-1">
-                  <Button variant="ghost" className="text-zinc-500" onClick={() => setOpen(true)} tabIndex={shown ? 0 : -1}>
-                    See what it&apos;s doing
-                  </Button>
                   {running && (
                     <Button variant="ghost" className="text-zinc-500" onClick={() => void stop()} tabIndex={shown ? 0 : -1}>
                       Stop

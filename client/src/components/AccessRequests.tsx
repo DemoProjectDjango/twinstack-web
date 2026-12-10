@@ -58,7 +58,7 @@ export function AccessRequests() {
       setState({ status: "ready", requests: data.requests });
       toast.success(`GitHub was removed from ${request.email}'s account.`);
     } catch {
-      toast.error("Network error. Refresh to see whether it was saved.");
+      toast.error("We couldn't reach Twinstack. Refresh the page to see whether it was saved.");
     } finally {
       setBusy(null);
     }
@@ -96,7 +96,7 @@ export function AccessRequests() {
       if (data.emailed) toast.success(`${done} They've been emailed.`);
       else toast.warning(`${done} The email couldn't be sent: check RESEND_API_KEY and EMAIL_FROM in the server's log.`);
     } catch {
-      toast.error("Network error. Refresh to see whether it was saved.");
+      toast.error("We couldn't reach Twinstack. Refresh the page to see whether it was saved.");
     } finally {
       setBusy(null);
     }

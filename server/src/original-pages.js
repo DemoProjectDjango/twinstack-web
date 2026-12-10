@@ -253,7 +253,7 @@ const SCRIPT = /<script\b[^>]*\bsrc\s*=\s*["']([^"']+)["'][^>]*>/gi;
  */
 export async function prepareOriginalPage(key, file) {
   const original = (await listOriginalPages(key)).find((p) => p.file === file);
-  if (!original) throw new WorkspaceError("That page isn't one of the repository's own pages.", 404);
+  if (!original) throw new WorkspaceError("That page isn't one of your old site's own pages.", 404);
   const dir = workspaceDir(key);
   const asSaved = await fs.readFile(path.join(dir, file), "utf8");
   // The page as a browser shows it once its scripts have run (settleLocalPage), when this server has
